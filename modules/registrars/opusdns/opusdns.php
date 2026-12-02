@@ -911,12 +911,7 @@ function opusdns_GetTldPricing(array $params): ResultsList | array
                 continue;
             }
 
-            foreach ($tldGroup->getTlds() as $tld) {
-                $tldName = $tld['name'] ?? null;
-                if (!$tldName) {
-                    continue;
-                }
-
+            foreach ($tldGroup->getTldNames() as $tldName) {
                 if (!isset($pricesByTld[$tldName])) {
                     continue;
                 }

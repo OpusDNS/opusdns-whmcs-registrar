@@ -66,10 +66,8 @@ class Tlds
     public function getTld(string $tldName, bool $useCache = true): ?Tld
     {
         foreach ($this->getTlds($useCache) as $tldGroup) {
-            foreach ($tldGroup->getTlds() as $tld) {
-                if (($tld['name'] ?? null) === $tldName) {
-                    return $tldGroup;
-                }
+            if (in_array($tldName, $tldGroup->getTldNames(), true)) {
+                return $tldGroup;
             }
         }
 
