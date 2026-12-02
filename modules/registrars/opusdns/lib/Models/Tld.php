@@ -79,6 +79,23 @@ class Tld
         return $this->tlds;
     }
 
+    public function getTldNames(): array
+    {
+        $tldNames = [];
+
+        foreach ($this->tlds as $tld) {
+            if (!empty($tld['name'])) {
+                $tldNames[] = $tld['name'];
+            }
+
+            foreach ($tld['third_level_structure'] ?? [] as $thirdLevelName) {
+                $tldNames[] = $thirdLevelName;
+            }
+        }
+
+        return $tldNames;
+    }
+
     public function getPartnerManagement(): array
     {
         return $this->partner_management;
