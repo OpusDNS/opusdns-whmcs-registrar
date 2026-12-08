@@ -30,6 +30,22 @@ class ClientAreaRequest
     }
 
     /**
+     * Whether the logged in client can manage the domain and the domain has the DNS Management addon.
+     *
+     * @param array<string, mixed> $params
+     */
+    public static function canManageDnsZone(array $params): bool
+    {
+        $client = (new CurrentUser())->client();
+
+        return $client !== null
+            && Domain::ofClient($client->id)
+                ->isConsideredActive()
+                ->where('dnsmanagement', 1)
+                ->find($params['domainid']) !== null;
+    }
+
+    /**
      * Whether this is a POST request with a valid CSRF token.
      */
     public static function hasValidToken(): bool
