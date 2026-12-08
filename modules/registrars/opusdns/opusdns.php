@@ -192,6 +192,7 @@ function opusdns_RegisterDomain(array $params): array
         attributes: $attributes ?: null,
         expectedPrice: PremiumPricingHelper::expectedPrice($params),
         nameservers: NameserverHelper::extractFromParams($params),
+        createZone: !empty($params['dnsmanagement']),
     );
 
     try {
@@ -948,6 +949,14 @@ function opusdns_GetTldPricing(array $params): ResultsList | array
     }
 }
 
+/**
+ * Returns no records.
+ */
+function opusdns_GetDNS(array $params): array
+{
+    return [];
+}
+
 function opusdns_ClientAreaCustomButtonArray(array $params): array
 {
     if (!ClientAreaRequest::canManageDomain($params)) {
@@ -955,7 +964,6 @@ function opusdns_ClientAreaCustomButtonArray(array $params): array
     }
 
     $lang = opusdns_loadLanguage();
-    $dns_zone_label = $lang['opusdns']['dns_zone']['menu_label'] ?? 'Manage DNS Zone';
     $buttons = [];
 
     try {
@@ -967,8 +975,6 @@ function opusdns_ClientAreaCustomButtonArray(array $params): array
     if ($tldInfo && $tldInfo->supportsDnssec()) {
         $buttons[$lang['opusdns']['dnssec']['menu_label'] ?? 'DNSSEC Management'] = 'dnssec';
     }
-
-    $buttons[$dns_zone_label] = 'dns_zone';
 
     return $buttons;
 }
@@ -1004,9 +1010,14 @@ function opusdns_ClientAreaAllowedFunctions(array $params): array
 function opusdns_requirePageAccess(array $params): void
 {
     if (!ClientAreaRequest::canManageDomain($params)) {
-        header('Location: clientarea.php?action=domaindetails&id=' . $params['domainid']);
-        exit;
+        opusdns_redirectToDomainDetails($params);
     }
+}
+
+function opusdns_redirectToDomainDetails(array $params): void
+{
+    header('Location: clientarea.php?action=domaindetails&id=' . $params['domainid']);
+    exit;
 }
 
 /**
@@ -1014,7 +1025,9 @@ function opusdns_requirePageAccess(array $params): void
  */
 function opusdns_dns_zone(array $params): array
 {
-    opusdns_requirePageAccess($params);
+    if (!ClientAreaRequest::canManageDnsZone($params)) {
+        opusdns_redirectToDomainDetails($params);
+    }
 
     $lang = opusdns_loadLanguage();
     $domainId = $params['domainid'];
@@ -1084,7 +1097,7 @@ function opusdns_api_json_wrapper(array $params, callable $handler): array
 {
     header('Content-Type: application/json');
 
-    if (!ClientAreaRequest::hasValidToken() || !ClientAreaRequest::canManageDomain($params)) {
+    if (!ClientAreaRequest::hasValidToken() || !ClientAreaRequest::canManageDnsZone($params)) {
         http_response_code(403);
         echo json_encode(['error' => 'You are not allowed to manage this domain']);
         exit;
