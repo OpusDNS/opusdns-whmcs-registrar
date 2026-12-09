@@ -102,15 +102,18 @@
                             <template x-for="(value, idx) in formData.records" :key="idx">
                                 <div class="input-group mb-2">
                                     <template x-if="formData.type === DNS_ZONE_RECORD_TYPES.TXT">
-                                        <textarea x-model="formData.records[idx]" :placeholder="DNS_ZONE_RECORD_DEFINITIONS[formData.type].placeholder" class="form-control" rows="3"></textarea>
+                                        <textarea x-model="formData.records[idx]" :placeholder="DNS_ZONE_RECORD_DEFINITIONS[formData.type].placeholder" class="form-control" rows="3" :disabled="isFormRecordProtected(idx)"></textarea>
                                     </template>
                                     <template x-if="formData.type !== DNS_ZONE_RECORD_TYPES.TXT">
-                                        <input type="text" x-model="formData.records[idx]" :placeholder="DNS_ZONE_RECORD_DEFINITIONS[formData.type].placeholder" class="form-control">
+                                        <input type="text" x-model="formData.records[idx]" :placeholder="DNS_ZONE_RECORD_DEFINITIONS[formData.type].placeholder" class="form-control" :disabled="isFormRecordProtected(idx)">
                                     </template>
                                     <div class="input-group-append">
-                                        <button type="button" x-on:click="removeRecordValue(idx)" :disabled="formData.records.length <= 1" class="btn btn-outline-danger">
+                                        <button type="button" x-show="!isFormRecordProtected(idx)" x-on:click="removeRecordValue(idx)" :disabled="formData.records.length <= 1" class="btn btn-outline-danger">
                                             <i class="far fa-trash fa-sm"></i>
                                         </button>
+                                        <template x-if="isFormRecordProtected(idx)">
+                                            {include file="modules/registrars/opusdns/templates/dns-zone/partials/record-protected-indicator.tpl" kind="record" reason="formRecordProtectedReason(idx)" class=""}
+                                        </template>
                                     </div>
                                 </div>
                             </template>
@@ -122,16 +125,19 @@
                                     <div class="row">
                                         <div class="col-2">
                                             <label :for="'mx-priority-' + idx">{$LANG.opusdns.dns_zone.records.types.mx.priority}</label>
-                                            <input type="number" :id="'mx-priority-' + idx" x-model.number="formData.records[idx].priority" placeholder="10" min="0" max="65535" class="form-control">
+                                            <input type="number" :id="'mx-priority-' + idx" x-model.number="formData.records[idx].priority" placeholder="10" min="0" max="65535" class="form-control" :disabled="isFormRecordProtected(idx)">
                                         </div>
                                         <div class="col-8">
                                             <label :for="'mx-server-' + idx">{$LANG.opusdns.dns_zone.records.types.mx.server}</label>
-                                            <input type="text" :id="'mx-server-' + idx" x-model="formData.records[idx].hostname" placeholder="mail.example.com." class="form-control">
+                                            <input type="text" :id="'mx-server-' + idx" x-model="formData.records[idx].hostname" placeholder="mail.example.com." class="form-control" :disabled="isFormRecordProtected(idx)">
                                         </div>
                                         <div class="col-2 d-flex align-items-end">
-                                            <button type="button" x-on:click="removeRecordValue(idx)" :disabled="formData.records.length <= 1" class="btn btn-outline-danger">
+                                            <button type="button" x-show="!isFormRecordProtected(idx)" x-on:click="removeRecordValue(idx)" :disabled="formData.records.length <= 1" class="btn btn-outline-danger">
                                                 <i class="far fa-trash fa-sm"></i>
                                             </button>
+                                            <template x-if="isFormRecordProtected(idx)">
+                                                {include file="modules/registrars/opusdns/templates/dns-zone/partials/record-protected-indicator.tpl" kind="record" reason="formRecordProtectedReason(idx)" class=""}
+                                            </template>
                                         </div>
                                     </div>
                                 </div>
@@ -144,26 +150,29 @@
                                     <div class="row mb-2">
                                         <div class="col-3">
                                             <label :for="'srv-priority-' + idx">{$LANG.opusdns.dns_zone.records.types.srv.priority}</label>
-                                            <input type="number" :id="'srv-priority-' + idx" x-model.number="formData.records[idx].priority" placeholder="10" min="0" max="65535" class="form-control form-control-sm">
+                                            <input type="number" :id="'srv-priority-' + idx" x-model.number="formData.records[idx].priority" placeholder="10" min="0" max="65535" class="form-control form-control-sm" :disabled="isFormRecordProtected(idx)">
                                         </div>
                                         <div class="col-3">
                                             <label :for="'srv-weight-' + idx">{$LANG.opusdns.dns_zone.records.types.srv.weight}</label>
-                                            <input type="number" :id="'srv-weight-' + idx" x-model.number="formData.records[idx].weight" placeholder="5" min="0" max="65535" class="form-control form-control-sm">
+                                            <input type="number" :id="'srv-weight-' + idx" x-model.number="formData.records[idx].weight" placeholder="5" min="0" max="65535" class="form-control form-control-sm" :disabled="isFormRecordProtected(idx)">
                                         </div>
                                         <div class="col-3">
                                             <label :for="'srv-port-' + idx">{$LANG.opusdns.dns_zone.records.types.srv.port}</label>
-                                            <input type="number" :id="'srv-port-' + idx" x-model.number="formData.records[idx].port" placeholder="443" min="0" max="65535" class="form-control form-control-sm">
+                                            <input type="number" :id="'srv-port-' + idx" x-model.number="formData.records[idx].port" placeholder="443" min="0" max="65535" class="form-control form-control-sm" :disabled="isFormRecordProtected(idx)">
                                         </div>
                                         <div class="col-3 d-flex align-items-end">
-                                            <button type="button" x-on:click="removeRecordValue(idx)" :disabled="formData.records.length <= 1" class="btn btn-outline-danger btn-sm">
+                                            <button type="button" x-show="!isFormRecordProtected(idx)" x-on:click="removeRecordValue(idx)" :disabled="formData.records.length <= 1" class="btn btn-outline-danger btn-sm">
                                                 <i class="far fa-trash fa-sm"></i>
                                             </button>
+                                            <template x-if="isFormRecordProtected(idx)">
+                                                {include file="modules/registrars/opusdns/templates/dns-zone/partials/record-protected-indicator.tpl" kind="record" reason="formRecordProtectedReason(idx)" class="btn-sm"}
+                                            </template>
                                         </div>
                                     </div>
                                     <div class="row">
                                         <div class="col-12">
                                             <label :for="'srv-target-' + idx">{$LANG.opusdns.dns_zone.records.types.srv.target}</label>
-                                            <input type="text" :id="'srv-target-' + idx" x-model="formData.records[idx].target" placeholder="server.example.com." class="form-control form-control-sm">
+                                            <input type="text" :id="'srv-target-' + idx" x-model="formData.records[idx].target" placeholder="server.example.com." class="form-control form-control-sm" :disabled="isFormRecordProtected(idx)">
                                         </div>
                                     </div>
                                 </div>
@@ -176,11 +185,11 @@
                                     <div class="row">
                                         <div class="col-2">
                                             <label :for="'caa-flags-' + idx">{$LANG.opusdns.dns_zone.records.types.caa.flags}</label>
-                                            <input type="number" :id="'caa-flags-' + idx" x-model.number="formData.records[idx].flags" placeholder="0" min="0" max="255" class="form-control form-control-sm">
+                                            <input type="number" :id="'caa-flags-' + idx" x-model.number="formData.records[idx].flags" placeholder="0" min="0" max="255" class="form-control form-control-sm" :disabled="isFormRecordProtected(idx)">
                                         </div>
                                         <div class="col-3">
                                             <label :for="'caa-tag-' + idx">{$LANG.opusdns.dns_zone.records.types.caa.tag}</label>
-                                            <select :id="'caa-tag-' + idx" x-model="formData.records[idx].tag" class="form-control form-control-sm">
+                                            <select :id="'caa-tag-' + idx" x-model="formData.records[idx].tag" class="form-control form-control-sm" :disabled="isFormRecordProtected(idx)">
                                                 <option value="issue">issue</option>
                                                 <option value="issuewild">issuewild</option>
                                                 <option value="iodef">iodef</option>
@@ -188,12 +197,15 @@
                                         </div>
                                         <div class="col-6">
                                             <label :for="'caa-value-' + idx">{$LANG.opusdns.dns_zone.records.types.caa.value}</label>
-                                            <input type="text" :id="'caa-value-' + idx" x-model="formData.records[idx].value" placeholder="letsencrypt.org" class="form-control form-control-sm">
+                                            <input type="text" :id="'caa-value-' + idx" x-model="formData.records[idx].value" placeholder="letsencrypt.org" class="form-control form-control-sm" :disabled="isFormRecordProtected(idx)">
                                         </div>
                                         <div class="col-1 d-flex align-items-end">
-                                            <button type="button" x-on:click="removeRecordValue(idx)" :disabled="formData.records.length <= 1" class="btn btn-outline-danger btn-sm">
+                                            <button type="button" x-show="!isFormRecordProtected(idx)" x-on:click="removeRecordValue(idx)" :disabled="formData.records.length <= 1" class="btn btn-outline-danger btn-sm">
                                                 <i class="far fa-trash fa-sm"></i>
                                             </button>
+                                            <template x-if="isFormRecordProtected(idx)">
+                                                {include file="modules/registrars/opusdns/templates/dns-zone/partials/record-protected-indicator.tpl" kind="record" reason="formRecordProtectedReason(idx)" class="btn-sm"}
+                                            </template>
                                         </div>
                                     </div>
                                 </div>
@@ -206,26 +218,29 @@
                                     <div class="row mb-2">
                                         <div class="col-3">
                                             <label x-text="formData.type === DNS_ZONE_RECORD_TYPES.TLSA ? '{$LANG.opusdns.dns_zone.records.types.tlsa.usage}' : '{$LANG.opusdns.dns_zone.records.types.smimea.usage}'"></label>
-                                            <input type="number" x-model.number="formData.records[idx].usage" placeholder="3" min="0" max="255" class="form-control form-control-sm">
+                                            <input type="number" x-model.number="formData.records[idx].usage" placeholder="3" min="0" max="255" class="form-control form-control-sm" :disabled="isFormRecordProtected(idx)">
                                         </div>
                                         <div class="col-3">
                                             <label x-text="formData.type === DNS_ZONE_RECORD_TYPES.TLSA ? '{$LANG.opusdns.dns_zone.records.types.tlsa.selector}' : '{$LANG.opusdns.dns_zone.records.types.smimea.selector}'"></label>
-                                            <input type="number" x-model.number="formData.records[idx].selector" placeholder="1" min="0" max="255" class="form-control form-control-sm">
+                                            <input type="number" x-model.number="formData.records[idx].selector" placeholder="1" min="0" max="255" class="form-control form-control-sm" :disabled="isFormRecordProtected(idx)">
                                         </div>
                                         <div class="col-3">
                                             <label x-text="formData.type === DNS_ZONE_RECORD_TYPES.TLSA ? '{$LANG.opusdns.dns_zone.records.types.tlsa.matching_type}' : '{$LANG.opusdns.dns_zone.records.types.smimea.matching_type}'"></label>
-                                            <input type="number" x-model.number="formData.records[idx].matchingType" placeholder="1" min="0" max="255" class="form-control form-control-sm">
+                                            <input type="number" x-model.number="formData.records[idx].matchingType" placeholder="1" min="0" max="255" class="form-control form-control-sm" :disabled="isFormRecordProtected(idx)">
                                         </div>
                                         <div class="col-3 d-flex align-items-end">
-                                            <button type="button" x-on:click="removeRecordValue(idx)" :disabled="formData.records.length <= 1" class="btn btn-outline-danger btn-sm">
+                                            <button type="button" x-show="!isFormRecordProtected(idx)" x-on:click="removeRecordValue(idx)" :disabled="formData.records.length <= 1" class="btn btn-outline-danger btn-sm">
                                                 <i class="far fa-trash fa-sm"></i>
                                             </button>
+                                            <template x-if="isFormRecordProtected(idx)">
+                                                {include file="modules/registrars/opusdns/templates/dns-zone/partials/record-protected-indicator.tpl" kind="record" reason="formRecordProtectedReason(idx)" class="btn-sm"}
+                                            </template>
                                         </div>
                                     </div>
                                     <div class="row">
                                         <div class="col-12">
                                             <label x-text="formData.type === DNS_ZONE_RECORD_TYPES.TLSA ? '{$LANG.opusdns.dns_zone.records.types.tlsa.certificate}' : '{$LANG.opusdns.dns_zone.records.types.smimea.certificate}'"></label>
-                                            <textarea x-model="formData.records[idx].certificateData" placeholder="certificate_data" class="form-control form-control-sm" rows="2"></textarea>
+                                            <textarea x-model="formData.records[idx].certificateData" placeholder="certificate_data" class="form-control form-control-sm" rows="2" :disabled="isFormRecordProtected(idx)"></textarea>
                                         </div>
                                     </div>
                                 </div>
@@ -238,16 +253,19 @@
                                     <div class="row">
                                         <div class="col-2">
                                             <label>{$LANG.opusdns.dns_zone.records.types.uri.priority}</label>
-                                            <input type="number" x-model.number="formData.records[idx].priority" placeholder="10" min="0" max="65535" class="form-control form-control-sm">
+                                            <input type="number" x-model.number="formData.records[idx].priority" placeholder="10" min="0" max="65535" class="form-control form-control-sm" :disabled="isFormRecordProtected(idx)">
                                         </div>
                                         <div class="col-9">
                                             <label>{$LANG.opusdns.dns_zone.records.types.uri.target}</label>
-                                            <input type="text" x-model="formData.records[idx].target" placeholder="https://example.com" class="form-control form-control-sm">
+                                            <input type="text" x-model="formData.records[idx].target" placeholder="https://example.com" class="form-control form-control-sm" :disabled="isFormRecordProtected(idx)">
                                         </div>
                                         <div class="col-1 d-flex align-items-end">
-                                            <button type="button" x-on:click="removeRecordValue(idx)" :disabled="formData.records.length <= 1" class="btn btn-outline-danger btn-sm">
+                                            <button type="button" x-show="!isFormRecordProtected(idx)" x-on:click="removeRecordValue(idx)" :disabled="formData.records.length <= 1" class="btn btn-outline-danger btn-sm">
                                                 <i class="far fa-trash fa-sm"></i>
                                             </button>
+                                            <template x-if="isFormRecordProtected(idx)">
+                                                {include file="modules/registrars/opusdns/templates/dns-zone/partials/record-protected-indicator.tpl" kind="record" reason="formRecordProtectedReason(idx)" class="btn-sm"}
+                                            </template>
                                         </div>
                                     </div>
                                 </div>

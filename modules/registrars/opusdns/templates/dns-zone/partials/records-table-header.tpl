@@ -1,7 +1,7 @@
 <thead>
     <tr>
         <th class="col-checkbox position-sticky" style="left: 0;">
-            <input type="checkbox" :checked="allSelected" :indeterminate="someSelected" x-on:click="toggleSelectAll()" :disabled="loading || filteredRecords.length === 0">
+            <input type="checkbox" :checked="allSelected" :indeterminate="someSelected" x-on:click="toggleSelectAll()" :disabled="loading || selectableRecords.length === 0">
         </th>
         <th class="col-name sortable" x-on:click="doSort('name')">
             {$LANG.opusdns.dns_zone.records.table.name}

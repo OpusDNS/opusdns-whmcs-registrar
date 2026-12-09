@@ -1,12 +1,12 @@
 <?php
 
 $_LANG['opusdns']['dns_zone'] = [
-    'title' => 'DNS-Zone',
     'menu_label' => 'DNS-Zone verwalten',
     'tabs' => [
-        'overview' => 'Überblick',
+        'records' => 'Einträge',
         'dnssec' => 'DNSSEC',
         'nameservers' => 'Nameserver',
+        'forwards' => 'Weiterleitungen',
     ],
     'actions' => [
         'cancel' => 'Abbrechen',
@@ -63,6 +63,22 @@ $_LANG['opusdns']['dns_zone'] = [
             'no_records_desc' => 'Klicken Sie auf "Eintrag hinzufügen", um Ihren ersten Eintrag zu erstellen.',
             'no_match' => 'Keine Einträge entsprechen Ihren Filtern',
             'no_match_desc' => 'Versuchen Sie, Ihre Filter anzupassen.',
+        ],
+        'protected' => [
+            'record' => [
+                'label' => 'Geschützter Eintrag',
+                'description' => 'Dieser Eintrag wird automatisch verwaltet und kann nicht bearbeitet oder entfernt werden.',
+            ],
+            'rrset' => [
+                'label' => 'Geschützte Einträge',
+                'description' => 'Diese Einträge werden automatisch verwaltet und können nicht bearbeitet oder gelöscht werden.',
+            ],
+            'reasons' => [
+                'EMAIL_FORWARD' => 'Von der E-Mail-Weiterleitung verwaltet',
+                'DOMAIN_FORWARD' => 'Von der Domain-Weiterleitung verwaltet',
+                'WHITELABEL' => 'Von der Whitelabel-Konfiguration verwaltet',
+                'GENERIC' => 'Vom System verwaltet',
+            ],
         ],
         'types' => [
             'mx' => [
@@ -174,6 +190,110 @@ $_LANG['opusdns']['dns_zone'] = [
                 'protocol' => 'Protokoll',
                 'algorithm' => 'Algorithmus',
                 'public_key' => 'Öffentlicher Schlüssel',
+            ],
+        ],
+    ],
+    'forwards' => [
+        'title' => 'Domain-Weiterleitungen',
+        'columns' => [
+            'source' => 'Quelle',
+            'target' => 'Ziel',
+            'redirect_code' => 'Code',
+            'enabled' => 'Status',
+        ],
+        'status' => [
+            'enabled' => 'Aktiviert',
+            'disabled' => 'Deaktiviert',
+            'enabled_tooltip' => 'Klicken, um die Weiterleitungen für diesen Hostnamen zu deaktivieren',
+            'disabled_tooltip' => 'Klicken, um die Weiterleitungen für diesen Hostnamen zu aktivieren',
+        ],
+        'empty' => [
+            'title' => 'Keine Domain-Weiterleitungen konfiguriert',
+            'desc' => 'Erstellen Sie Ihre erste Domain-Weiterleitung, um zu beginnen.',
+            'no_match' => 'Keine Weiterleitungen entsprechen Ihrer Suche',
+        ],
+        'filters' => [
+            'search_placeholder' => 'Nach Quelle oder Ziel suchen...',
+        ],
+        'actions' => [
+            'add' => 'Neu hinzufügen',
+            'edit' => 'Weiterleitung bearbeiten',
+            'delete' => 'Weiterleitung löschen',
+        ],
+        'protected' => 'Diese Weiterleitung gehört zu einer Parking-Einrichtung und kann hier nicht bearbeitet oder entfernt werden.',
+        'modals' => [
+            'manage' => [
+                'add_title' => 'Domain-Weiterleitung hinzufügen',
+                'edit_title' => 'Domain-Weiterleitung bearbeiten',
+                'add' => 'Weiterleitung hinzufügen',
+                'update' => 'Weiterleitung speichern',
+                'saving' => 'Wird gespeichert...',
+            ],
+            'delete' => [
+                'title' => 'Domain-Weiterleitung löschen?',
+                'desc' => 'Möchten Sie diese Domain-Weiterleitung wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.',
+                'confirm' => 'Weiterleitung löschen',
+                'loading' => 'Wird gelöscht...',
+            ],
+            'enable' => [
+                'title' => 'Domain-Weiterleitungen aktivieren?',
+                'desc' => 'Möchten Sie wirklich Domain-Weiterleitungen für diesen Hostnamen aktivieren? Die erforderlichen DNS-Einträge für diese Weiterleitung werden automatisch eingerichtet.',
+                'confirm' => 'Aktivieren',
+                'loading' => 'Wird aktiviert...',
+            ],
+            'disable' => [
+                'title' => 'Domain-Weiterleitungen deaktivieren?',
+                'desc' => 'Möchten Sie wirklich Domain-Weiterleitungen für diesen Hostnamen deaktivieren? Die für diese Weiterleitung erstellten DNS-Einträge werden entfernt. Bitte überprüfen Sie anschließend Ihre DNS-Einstellungen.',
+                'confirm' => 'Deaktivieren',
+                'loading' => 'Wird deaktiviert...',
+            ],
+            'delete_selected' => [
+                'title' => 'Ausgewählte Weiterleitungen löschen?',
+                'desc' => 'Möchten Sie wirklich %d ausgewählte Weiterleitungen löschen? Diese Aktion kann nicht rückgängig gemacht werden.',
+                'confirm' => 'Weiterleitungen löschen',
+                'loading' => 'Weiterleitungen werden gelöscht...',
+            ],
+        ],
+        'fields' => [
+            'source' => [
+                'legend' => 'Quelle',
+            ],
+            'destination' => [
+                'legend' => 'Ziel',
+            ],
+            'protocol' => [
+                'label' => 'Protokoll',
+            ],
+            'hostname' => [
+                'label' => 'Hostname',
+                'placeholder' => '@ oder Subdomain',
+                'help' => 'Verwenden Sie @ oder lassen Sie das Feld leer für die Hauptdomain. Mit * werden alle Subdomains erfasst.',
+            ],
+            'domain' => [
+                'placeholder' => 'Domainnamen eingeben, z. B. example.com',
+            ],
+            'path' => [
+                'label' => 'Pfad',
+                'placeholder' => 'Pfad eingeben',
+                'source_help' => 'Der weiterzuleitende Pfad. /* erfasst jeden Pfad.',
+                'target_help' => 'Der Pfad, zu dem weitergeleitet wird. /* behält den angefragten Pfad bei.',
+            ],
+            'type' => [
+                'label' => 'Weiterleitungstyp',
+                'options' => [
+                    '301' => '301 - Permanent',
+                    '302' => '302 - Temporär',
+                    '307' => '307 - Temporär (Methode beibehalten)',
+                    '308' => '308 - Permanent (Methode beibehalten)',
+                ],
+            ],
+            'enabled' => [
+                'label' => 'Status',
+                'help' => 'Domain-Weiterleitungen für diesen Hostnamen aktivieren oder deaktivieren.',
+                'existing_help' => 'Dieser Hostname hat bereits Weiterleitungen. Ändern Sie den Status in der Tabelle.',
+            ],
+            'preview' => [
+                'label' => 'Vorschau',
             ],
         ],
     ],
@@ -330,6 +450,27 @@ $_LANG['opusdns']['dns_zone'] = [
         'zone_deleted_success' => 'DNS-Zone erfolgreich gelöscht',
         'zone_deleted_error' => 'Fehler beim Löschen der Zone',
         'zone_load_error' => 'Fehler beim Laden der Einträge',
+        'forwards_load_error' => 'Fehler beim Laden der Domain-Weiterleitungen',
+        'forward_save_success' => 'Weiterleitung erfolgreich gespeichert',
+        'forward_save_error' => 'Fehler beim Speichern der Weiterleitung',
+        'forward_delete_success' => 'Weiterleitung erfolgreich gelöscht',
+        'forward_delete_error' => 'Fehler beim Löschen der Weiterleitung',
+        'forwards_delete_success' => '%d Weiterleitungen erfolgreich gelöscht',
+        'forwards_delete_error' => 'Fehler beim Löschen von %d Weiterleitungen',
+        'forward_enable_success' => 'Domain-Weiterleitung erfolgreich aktiviert',
+        'forward_enable_error' => 'Fehler beim Aktivieren der Domain-Weiterleitung',
+        'forward_disable_success' => 'Domain-Weiterleitung erfolgreich deaktiviert',
+        'forward_disable_error' => 'Fehler beim Deaktivieren der Domain-Weiterleitung',
+        'forward_request_hostname_invalid' => 'Quell-Hostname ist ungültig',
+        'forward_request_path_invalid' => 'Quellpfad muss mit / beginnen',
+        'forward_target_hostname_required' => 'Ziel-Hostname ist erforderlich',
+        'forward_target_hostname_invalid' => 'Ziel-Hostname ist ungültig',
+        'forward_target_hostname_no_wildcard' => 'Ziel-Hostname kann kein Wildcard sein',
+        'forward_target_hostname_no_whitespace' => 'Ziel-Hostname darf keine Leerzeichen enthalten',
+        'forward_target_hostname_no_path' => 'Ziel-Hostname kann keinen Pfad enthalten',
+        'forward_target_path_invalid' => 'Zielpfad muss mit / beginnen',
+        'forward_duplicate_source' => 'Eine Weiterleitung mit dieser Quelle existiert bereits',
+        'forward_https_wildcard_disabled' => 'HTTPS für Wildcard-Hostnamen ist noch nicht verfügbar',
         'nameservers_updated_success' => 'Nameserver erfolgreich aktualisiert',
         'nameservers_updated_error' => 'Fehler beim Aktualisieren der Nameserver',
         'nameservers_unavailable_error' => 'Keine Zonen-Nameserver verfügbar',
@@ -349,6 +490,7 @@ $_LANG['opusdns']['dns_zone'] = [
         'template_applied_success' => 'Vorlage erfolgreich angewendet',
         'template_load_error' => 'Fehler beim Laden der Vorlage',
         'template_apply_error' => 'Fehler beim Anwenden der Vorlage',
+        'template_protected_records' => 'Diese Vorlage würde geschützte Einträge ändern',
         'template_no_template' => 'Keine Vorlage ausgewählt',
         'template_apex_only' => 'Diese Vorlage unterstützt nur die Apex-Domain (@)',
         'template_field_required' => '%s ist erforderlich',

@@ -47,12 +47,14 @@ use WHMCS\Module\Registrar\OpusDNS\Helper\AttributeHelper;
 use WHMCS\Module\Registrar\OpusDNS\Helper\ClientAreaRequest;
 use WHMCS\Module\Registrar\OpusDNS\Helper\ContactHelper;
 use WHMCS\Module\Registrar\OpusDNS\Helper\DnsZoneHelper;
+use WHMCS\Module\Registrar\OpusDNS\Helper\DomainForwardHelper;
 use WHMCS\Module\Registrar\OpusDNS\Helper\ErrorHelper;
 use WHMCS\Module\Registrar\OpusDNS\Helper\NameserverHelper;
 use WHMCS\Module\Registrar\OpusDNS\Helper\PremiumPricingHelper;
 use WHMCS\Module\Registrar\OpusDNS\Service\Dns;
 use WHMCS\Module\Registrar\OpusDNS\Service\Dnssec;
 use WHMCS\Module\Registrar\OpusDNS\Service\DnsTemplates;
+use WHMCS\Module\Registrar\OpusDNS\Service\DomainForwards;
 use WHMCS\Module\Registrar\OpusDNS\Service\IcannVerification;
 use WHMCS\Module\Registrar\OpusDNS\Service\Tlds;
 use WHMCS\Exception\Module\InvalidConfiguration;
@@ -1004,6 +1006,12 @@ function opusdns_ClientAreaAllowedFunctions(array $params): array
         'dns_zone_dnssec_disable' => 'dns_zone_dnssec_disable',
         'dns_zone_template_list' => 'dns_zone_template_list',
         'dns_zone_upsert_rrsets' => 'dns_zone_upsert_rrsets',
+        'dns_zone_forwards' => 'dns_zone_forwards',
+        'dns_zone_forward_create' => 'dns_zone_forward_create',
+        'dns_zone_forward_update' => 'dns_zone_forward_update',
+        'dns_zone_forwards_delete' => 'dns_zone_forwards_delete',
+        'dns_zone_forward_enable' => 'dns_zone_forward_enable',
+        'dns_zone_forward_disable' => 'dns_zone_forward_disable',
     ];
 }
 
@@ -1039,6 +1047,8 @@ function opusdns_dns_zone(array $params): array
             'domain' => $params['domain_punycode'],
             'domainid' => $params['domainid'],
             'currentpagelinkback' => $currentpagelinkback,
+            'stylesheetVersion' => filemtime(__DIR__ . '/templates/assets/css/opusdns.css'),
+            'scriptVersion' => filemtime(__DIR__ . '/templates/assets/js/opusdns.js'),
             'LANG' => $lang,
         ],
     ];
@@ -1219,6 +1229,71 @@ function opusdns_dns_zone_dnssec_disable(array $params): array
 {
     return opusdns_api_json_wrapper($params, function (Client $api, array $params) {
         $api->dns()->disableDnssec($params['domain_punycode']);
+        return ['success' => true];
+    });
+}
+
+function opusdns_dns_zone_forwards(array $params): array
+{
+    return opusdns_api_json_wrapper($params, function (Client $api, array $params) {
+        $forwardZone = $api->dns()->listZoneDomainForwards($params['domain_punycode']);
+
+        return [
+            'success' => true,
+            'redirects' => DomainForwardHelper::redirectRows($forwardZone),
+        ];
+    });
+}
+
+function opusdns_dns_zone_forward_create(array $params): array
+{
+    return opusdns_api_json_wrapper($params, function (Client $api, array $params) {
+        (new DomainForwards($api))->addRedirect($params['domain_punycode'], ClientAreaRequest::forwardFields());
+        return ['success' => true];
+    });
+}
+
+function opusdns_dns_zone_forward_update(array $params): array
+{
+    return opusdns_api_json_wrapper($params, function (Client $api, array $params) {
+        (new DomainForwards($api))->updateRedirect(
+            $params['domain_punycode'],
+            ClientAreaRequest::forwardFields(),
+            ClientAreaRequest::decodedString('original_request_path'),
+        );
+        return ['success' => true];
+    });
+}
+
+function opusdns_dns_zone_forwards_delete(array $params): array
+{
+    return opusdns_api_json_wrapper($params, function (Client $api, array $params) {
+        (new DomainForwards($api))->removeRedirects(
+            $params['domain_punycode'],
+            ClientAreaRequest::decodedJsonArray('redirects'),
+        );
+        return ['success' => true];
+    });
+}
+
+function opusdns_dns_zone_forward_enable(array $params): array
+{
+    return opusdns_api_json_wrapper($params, function (Client $api, array $params) {
+        (new DomainForwards($api))->enableForward(
+            $params['domain_punycode'],
+            ClientAreaRequest::decodedString('hostname'),
+        );
+        return ['success' => true];
+    });
+}
+
+function opusdns_dns_zone_forward_disable(array $params): array
+{
+    return opusdns_api_json_wrapper($params, function (Client $api, array $params) {
+        (new DomainForwards($api))->disableForward(
+            $params['domain_punycode'],
+            ClientAreaRequest::decodedString('hostname'),
+        );
         return ['success' => true];
     });
 }

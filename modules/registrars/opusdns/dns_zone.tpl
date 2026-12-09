@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="modules/registrars/opusdns/templates/assets/css/opusdns.css">
+<link rel="stylesheet" href="modules/registrars/opusdns/templates/assets/css/opusdns.css?v={$stylesheetVersion}">
 
 {assign var=domainHtml value=$domain|escape}
 
@@ -7,25 +7,27 @@
 <script>
     let dnsZoneOptions = {
         i18n: {
+            protectedReasons: {$LANG.opusdns.dns_zone.records.protected.reasons|json_encode},
             notifications: {$LANG.opusdns.dns_zone.notifications|json_encode}
         }
     };
 </script>
 
 <div class="dns-zone-management" x-data="dnsZone({$domainid}, {$domain|json_encode|escape}, dnsZoneOptions)">
-    <div class="card">
-        <div class="card-header bg-white pb-0">
-            {include file="modules/registrars/opusdns/templates/dns-zone/tabs/tablist.tpl"}
-        </div>
+    {include file="modules/registrars/opusdns/templates/dns-zone/tabs/tablist.tpl"}
+    <div class="card dns-zone-card">
         <div class="tab-content">
-            <section x-show="activeTab === 'overview'" role="tabpanel" class="tab-pane p-3" :class="{ 'active show': activeTab === 'overview' }">
-                {include file="modules/registrars/opusdns/templates/dns-zone/tabs/overview-tab.tpl"}
+            <section x-show="activeTab === 'records'" role="tabpanel" class="tab-pane p-3" :class="{ 'active show': activeTab === 'records' }">
+                {include file="modules/registrars/opusdns/templates/dns-zone/tabs/records-tab.tpl"}
             </section>
             <section x-show="activeTab === 'dnssec' && !zoneNotFound" role="tabpanel" class="tab-pane p-3" :class="{ 'active show': activeTab === 'dnssec' }">
                 {include file="modules/registrars/opusdns/templates/dns-zone/tabs/dnssec-tab.tpl"}
             </section>
             <section x-show="activeTab === 'nameservers' && !zoneNotFound" role="tabpanel" class="tab-pane p-3" :class="{ 'active show': activeTab === 'nameservers' }">
                 {include file="modules/registrars/opusdns/templates/dns-zone/tabs/nameservers-tab.tpl"}
+            </section>
+            <section x-show="activeTab === 'forwards' && !zoneNotFound" role="tabpanel" class="tab-pane p-3" :class="{ 'active show': activeTab === 'forwards' }">
+                {include file="modules/registrars/opusdns/templates/dns-zone/tabs/forwards-tab.tpl"}
             </section>
         </div>
         <section x-show="!loading && zoneNotFound" role="tabpanel" class="tab-pane p-3 text-center" :class="{ 'active show': zoneNotFound }">
@@ -54,6 +56,10 @@
     {include file="modules/registrars/opusdns/templates/dns-zone/partials/dnssec-modals.tpl"}
     {include file="modules/registrars/opusdns/templates/dns-zone/partials/dns-zone-export-dialog.tpl"}
     {include file="modules/registrars/opusdns/templates/dns-zone/partials/dns-template-modal.tpl"}
+    {include file="modules/registrars/opusdns/templates/dns-zone/partials/forward-manage-modal.tpl"}
+    {include file="modules/registrars/opusdns/templates/dns-zone/partials/forward-delete-modal.tpl"}
+    {include file="modules/registrars/opusdns/templates/dns-zone/partials/forwards-delete-modal.tpl"}
+    {include file="modules/registrars/opusdns/templates/dns-zone/partials/forward-status-modals.tpl"}
 </div>
 
-<script src="modules/registrars/opusdns/templates/assets/js/opusdns.js" defer></script>
+<script src="modules/registrars/opusdns/templates/assets/js/opusdns.js?v={$scriptVersion}" defer></script>
