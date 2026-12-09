@@ -58,6 +58,51 @@ To configure the module:
 2. Check **Test Mode** to use the sandbox environment
 3. Click **Save Changes**
 
+## DNS Management
+
+Your clients can manage the DNS of their domains from the client area: DNS records, domain forwards, DNSSEC and
+nameservers, all on one page.
+
+The page is tied to the **DNS Management** domain addon that is built into WHMCS. A client sees it only for domains
+that have this addon, so you decide which TLDs offer it and what it costs.
+
+### Offering DNS Management for a TLD
+
+1. Go to **Configuration > System Settings > Domain Pricing**
+2. Check **DNS Management** in the row of every TLD that should offer it
+3. Set the price under **Domain Addons** on the same page. Leave it at 0 to offer DNS Management for free
+4. Click **Save Changes**
+
+To check **DNS Management** for all TLDs that use the OpusDNS registrar at once, run this query on your WHMCS database
+instead of step 2:
+
+```sql
+UPDATE tbldomainpricing SET dnsmanagement = 1 WHERE autoreg = 'opusdns';
+```
+
+From then on, clients can add DNS Management when they order a domain with that TLD. For a domain they already own,
+they can add it from the **Addons** page of the domain in the client area.
+
+### Turning it on for existing domains
+
+For a single domain, open the domain in the admin area, check **DNS Management** and click **Save Changes**.
+
+For all domains that use the OpusDNS registrar at once, run this query on your WHMCS database:
+
+```sql
+UPDATE tbldomains SET dnsmanagement = 1 WHERE registrar = 'opusdns';
+```
+
+The query only turns the addon on. It does not change what the domains cost, so clients are not charged for the
+addon when these domains renew.
+
+### What your clients see
+
+A domain with the addon shows **DNS Management** in its menu in the client area. The link opens the DNS zone page.
+
+A domain that is registered with the addon gets its DNS zone right away. If a domain has no DNS zone yet, the page
+says so and the client creates it with one click.
+
 ## Module Log
 
 To log the module's API calls, turn on **Configuration > System Logs > Module Log**.
@@ -69,6 +114,8 @@ To log the module's API calls, turn on **Configuration > System Logs > Module Lo
 - Domain Transfer
 - Nameserver Management
 - Registrar Lock
+- DNS Zone Management ([setup](#dns-management))
+- Domain Forwarding
 - DNSSEC Management
 - EPP Code Retrieval
 - Domain Deletion
