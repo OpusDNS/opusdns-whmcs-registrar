@@ -1,12 +1,12 @@
 <?php
 
 $_LANG['opusdns']['dns_zone'] = [
-    'title' => 'DNS Zone',
     'menu_label' => 'Manage DNS Zone',
     'tabs' => [
-        'overview' => 'Overview',
+        'records' => 'Records',
         'dnssec' => 'DNSSEC',
         'nameservers' => 'Nameservers',
+        'forwards' => 'Forwards',
     ],
     'actions' => [
         'cancel' => 'Cancel',
@@ -63,6 +63,22 @@ $_LANG['opusdns']['dns_zone'] = [
             'no_records_desc' => 'Click "Add Record" to create your first record.',
             'no_match' => 'No Records Match Your Filters',
             'no_match_desc' => 'Try adjusting your filters.',
+        ],
+        'protected' => [
+            'record' => [
+                'label' => 'Protected record',
+                'description' => 'This record is managed automatically and cannot be edited or removed.',
+            ],
+            'rrset' => [
+                'label' => 'Protected records',
+                'description' => 'These records are managed automatically and cannot be edited or deleted.',
+            ],
+            'reasons' => [
+                'EMAIL_FORWARD' => 'Managed by email forwarding',
+                'DOMAIN_FORWARD' => 'Managed by domain forwarding',
+                'WHITELABEL' => 'Managed by whitelabeling',
+                'GENERIC' => 'Managed by the system',
+            ],
         ],
         'types' => [
             'mx' => [
@@ -174,6 +190,110 @@ $_LANG['opusdns']['dns_zone'] = [
                 'protocol' => 'Protocol',
                 'algorithm' => 'Algorithm',
                 'public_key' => 'Public Key',
+            ],
+        ],
+    ],
+    'forwards' => [
+        'title' => 'Domain Forwards',
+        'columns' => [
+            'source' => 'Source',
+            'target' => 'Destination',
+            'redirect_code' => 'Code',
+            'enabled' => 'Status',
+        ],
+        'status' => [
+            'enabled' => 'Enabled',
+            'disabled' => 'Disabled',
+            'enabled_tooltip' => 'Click to disable forwards for this hostname',
+            'disabled_tooltip' => 'Click to enable forwards for this hostname',
+        ],
+        'empty' => [
+            'title' => 'No forwards configured',
+            'desc' => 'Create your first forward to get started.',
+            'no_match' => 'No forwards match your search',
+        ],
+        'filters' => [
+            'search_placeholder' => 'Search by source or destination...',
+        ],
+        'actions' => [
+            'add' => 'Add new',
+            'edit' => 'Edit forward',
+            'delete' => 'Delete forward',
+        ],
+        'protected' => 'This forward belongs to a parking setup and cannot be edited or removed here.',
+        'modals' => [
+            'manage' => [
+                'add_title' => 'Add forward',
+                'edit_title' => 'Edit forward',
+                'add' => 'Add forward',
+                'update' => 'Save forward',
+                'saving' => 'Saving...',
+            ],
+            'delete' => [
+                'title' => 'Delete forward?',
+                'desc' => 'Are you sure you want to delete this forward? This action cannot be undone.',
+                'confirm' => 'Delete forward',
+                'loading' => 'Deleting...',
+            ],
+            'enable' => [
+                'title' => 'Enable forwards?',
+                'desc' => 'Are you sure you want to enable forwards for this hostname? DNS records required for this forward will be set up automatically.',
+                'confirm' => 'Enable',
+                'loading' => 'Enabling...',
+            ],
+            'disable' => [
+                'title' => 'Disable forwards?',
+                'desc' => 'Are you sure you want to disable forwards for this hostname? DNS records created for this forward will be removed. Please review your DNS settings afterward.',
+                'confirm' => 'Disable',
+                'loading' => 'Disabling...',
+            ],
+            'delete_selected' => [
+                'title' => 'Delete selected forwards?',
+                'desc' => 'Are you sure you want to delete %d selected forwards? This action cannot be undone.',
+                'confirm' => 'Delete forwards',
+                'loading' => 'Deleting forwards...',
+            ],
+        ],
+        'fields' => [
+            'source' => [
+                'legend' => 'Source',
+            ],
+            'destination' => [
+                'legend' => 'Destination',
+            ],
+            'protocol' => [
+                'label' => 'Protocol',
+            ],
+            'hostname' => [
+                'label' => 'Hostname',
+                'placeholder' => '@ or subdomain',
+                'help' => 'Use @ or leave empty for the root domain. Use * to match all subdomains.',
+            ],
+            'domain' => [
+                'placeholder' => 'Enter domain name, e.g., example.com',
+            ],
+            'path' => [
+                'label' => 'Path',
+                'placeholder' => 'Enter path',
+                'source_help' => 'The path to redirect. /* matches every path.',
+                'target_help' => 'The path to redirect to. /* keeps the requested path.',
+            ],
+            'type' => [
+                'label' => 'Forward Type',
+                'options' => [
+                    '301' => '301 - Permanent',
+                    '302' => '302 - Temporary',
+                    '307' => '307 - Temporary (Preserve Method)',
+                    '308' => '308 - Permanent (Preserve Method)',
+                ],
+            ],
+            'enabled' => [
+                'label' => 'Status',
+                'help' => 'Enable or disable domain forwards for this hostname.',
+                'existing_help' => 'This hostname already has forwards. Change its status in the table.',
+            ],
+            'preview' => [
+                'label' => 'Preview',
             ],
         ],
     ],
@@ -330,6 +450,27 @@ $_LANG['opusdns']['dns_zone'] = [
         'zone_deleted_success' => 'DNS zone deleted successfully',
         'zone_deleted_error' => 'Failed to delete zone',
         'zone_load_error' => 'Failed to load records',
+        'forwards_load_error' => 'Failed to load domain forwards',
+        'forward_save_success' => 'Forward saved successfully',
+        'forward_save_error' => 'Failed to save forward',
+        'forward_delete_success' => 'Forward deleted successfully',
+        'forward_delete_error' => 'Failed to delete forward',
+        'forwards_delete_success' => 'Successfully deleted %d forwards',
+        'forwards_delete_error' => 'Failed to delete %d forwards',
+        'forward_enable_success' => 'Forward enabled successfully',
+        'forward_enable_error' => 'Failed to enable forward',
+        'forward_disable_success' => 'Forward disabled successfully',
+        'forward_disable_error' => 'Failed to disable forward',
+        'forward_request_hostname_invalid' => 'Source hostname is not valid',
+        'forward_request_path_invalid' => 'Source path must start with /',
+        'forward_target_hostname_required' => 'Destination hostname is required',
+        'forward_target_hostname_invalid' => 'Destination hostname is not valid',
+        'forward_target_hostname_no_wildcard' => 'Destination hostname cannot be a wildcard',
+        'forward_target_hostname_no_whitespace' => 'Destination hostname cannot contain spaces',
+        'forward_target_hostname_no_path' => 'Destination hostname cannot include a path',
+        'forward_target_path_invalid' => 'Destination path must start with /',
+        'forward_duplicate_source' => 'A forward with this source already exists',
+        'forward_https_wildcard_disabled' => 'HTTPS for wildcard hostnames is not yet available',
         'nameservers_updated_success' => 'Nameservers updated successfully',
         'nameservers_updated_error' => 'Failed to update nameservers',
         'nameservers_unavailable_error' => 'No zone nameservers available',
@@ -349,6 +490,7 @@ $_LANG['opusdns']['dns_zone'] = [
         'template_applied_success' => 'Template applied successfully',
         'template_load_error' => 'Failed to load template',
         'template_apply_error' => 'Failed to apply template',
+        'template_protected_records' => 'This template would change protected records',
         'template_no_template' => 'No template selected',
         'template_apex_only' => 'This template only supports apex domain (@)',
         'template_field_required' => '%s is required',

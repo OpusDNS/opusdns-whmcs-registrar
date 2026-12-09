@@ -77,6 +77,23 @@ class ClientAreaRequest
     }
 
     /**
+     * @return array<string, string>
+     */
+    public static function forwardFields(): array
+    {
+        return [
+            'hostname' => self::decodedString('hostname'),
+            'request_protocol' => self::decodedString('request_protocol'),
+            'request_path' => self::decodedString('request_path'),
+            'target_protocol' => self::decodedString('target_protocol'),
+            'target_hostname' => self::decodedString('target_hostname'),
+            'target_path' => self::decodedString('target_path'),
+            'redirect_code' => self::decodedString('redirect_code'),
+            'enabled' => self::decodedString('enabled'),
+        ];
+    }
+
+    /**
      * The trimmed, decoded text of a request field, or an empty string when the field is not text.
      */
     public static function decodedString(string $field): string

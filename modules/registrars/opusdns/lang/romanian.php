@@ -1,12 +1,12 @@
 <?php
 
 $_LANG['opusdns']['dns_zone'] = [
-    'title' => 'Zonă DNS',
     'menu_label' => 'Gestionează zona DNS',
     'tabs' => [
-        'overview' => 'Imagine generală',
+        'records' => 'Înregistrări',
         'dnssec' => 'DNSSEC',
         'nameservers' => 'Nameservere',
+        'forwards' => 'Redirecționare',
     ],
     'actions' => [
         'cancel' => 'Anulează',
@@ -63,6 +63,22 @@ $_LANG['opusdns']['dns_zone'] = [
             'no_records_desc' => 'Apasă "Adaugă înregistrare" pentru a crea prima înregistrare.',
             'no_match' => 'Nicio înregistrare nu corespunde filtrelor',
             'no_match_desc' => 'Încearcă să ajustezi filtrele.',
+        ],
+        'protected' => [
+            'record' => [
+                'label' => 'Înregistrare protejată',
+                'description' => 'Această înregistrare este gestionată automat și nu poate fi editată sau ștearsă.',
+            ],
+            'rrset' => [
+                'label' => 'Înregistrări protejate',
+                'description' => 'Aceste înregistrări sunt gestionate automat și nu pot fi editate sau șterse.',
+            ],
+            'reasons' => [
+                'EMAIL_FORWARD' => 'Se gestionează prin redirecționarea e-mailurilor',
+                'DOMAIN_FORWARD' => 'Se gestionează prin redirecționarea domeniului',
+                'WHITELABEL' => 'Se gestionează prin whitelabel',
+                'GENERIC' => 'Se gestionează de către sistem',
+            ],
         ],
         'types' => [
             'mx' => [
@@ -174,6 +190,110 @@ $_LANG['opusdns']['dns_zone'] = [
                 'protocol' => 'Protocol',
                 'algorithm' => 'Algoritm',
                 'public_key' => 'Cheie Publică',
+            ],
+        ],
+    ],
+    'forwards' => [
+        'title' => 'Redirecționare domeniu',
+        'columns' => [
+            'source' => 'Sursă',
+            'target' => 'Destinație',
+            'redirect_code' => 'Cod',
+            'enabled' => 'Stare',
+        ],
+        'status' => [
+            'enabled' => 'Activă',
+            'disabled' => 'Inactivă',
+            'enabled_tooltip' => 'Apasă pentru a dezactiva redirecționările pentru acest hostname',
+            'disabled_tooltip' => 'Apasă pentru a activa redirecționările pentru acest hostname',
+        ],
+        'empty' => [
+            'title' => 'Nicio redirecționare configurată',
+            'desc' => 'Creează prima redirecționare pentru a începe.',
+            'no_match' => 'Nicio redirecționare nu corespunde căutării',
+        ],
+        'filters' => [
+            'search_placeholder' => 'Caută după sursă sau destinație...',
+        ],
+        'actions' => [
+            'add' => 'Adaugă',
+            'edit' => 'Editează redirecționarea',
+            'delete' => 'Șterge redirecționarea',
+        ],
+        'protected' => 'Această redirecționare aparține unei configurări de parking și nu poate fi editată sau ștearsă aici.',
+        'modals' => [
+            'manage' => [
+                'add_title' => 'Adaugă redirecționare',
+                'edit_title' => 'Editează redirecționarea',
+                'add' => 'Adaugă redirecționare',
+                'update' => 'Salvează redirecționarea',
+                'saving' => 'Se salvează...',
+            ],
+            'delete' => [
+                'title' => 'Ștergi redirecționarea?',
+                'desc' => 'Ești sigur că vrei să ștergi această redirecționare? Această acțiune nu poate fi anulată.',
+                'confirm' => 'Șterge redirecționarea',
+                'loading' => 'Se șterge...',
+            ],
+            'enable' => [
+                'title' => 'Activezi redirecționările?',
+                'desc' => 'Ești sigur că vrei să activezi redirecționările pentru acest hostname? Înregistrările DNS necesare vor fi create automat.',
+                'confirm' => 'Activează',
+                'loading' => 'Se activează...',
+            ],
+            'disable' => [
+                'title' => 'Dezactivezi redirecționările?',
+                'desc' => 'Ești sigur că vrei să dezactivezi redirecționările pentru acest hostname? Înregistrările DNS create pentru această redirecționare vor fi șterse. Verifică apoi setările DNS.',
+                'confirm' => 'Dezactivează',
+                'loading' => 'Se dezactivează...',
+            ],
+            'delete_selected' => [
+                'title' => 'Ștergi redirecționările selectate?',
+                'desc' => 'Ești sigur că vrei să ștergi %d redirecționări selectate? Această acțiune nu poate fi anulată.',
+                'confirm' => 'Șterge redirecționările',
+                'loading' => 'Se șterg redirecționările...',
+            ],
+        ],
+        'fields' => [
+            'source' => [
+                'legend' => 'Sursă',
+            ],
+            'destination' => [
+                'legend' => 'Destinație',
+            ],
+            'protocol' => [
+                'label' => 'Protocol',
+            ],
+            'hostname' => [
+                'label' => 'Hostname',
+                'placeholder' => '@ sau subdomeniu',
+                'help' => 'Folosește @ sau lasă gol pentru domeniul principal. Folosește * pentru toate subdomeniile.',
+            ],
+            'domain' => [
+                'placeholder' => 'Introdu numele domeniului, de ex. example.com',
+            ],
+            'path' => [
+                'label' => 'Cale',
+                'placeholder' => 'Introdu calea',
+                'source_help' => 'Calea care se redirecționează. /* se potrivește cu orice cale.',
+                'target_help' => 'Calea către care se redirecționează. /* păstrează calea cerută.',
+            ],
+            'type' => [
+                'label' => 'Tip de redirecționare',
+                'options' => [
+                    '301' => '301 - Permanentă',
+                    '302' => '302 - Temporară',
+                    '307' => '307 - Temporară (păstrează metoda)',
+                    '308' => '308 - Permanentă (păstrează metoda)',
+                ],
+            ],
+            'enabled' => [
+                'label' => 'Stare',
+                'help' => 'Activează sau dezactivează redirecționările pentru acest hostname.',
+                'existing_help' => 'Acest hostname are deja redirecționări. Schimbă starea din tabel.',
+            ],
+            'preview' => [
+                'label' => 'Previzualizare',
             ],
         ],
     ],
@@ -330,6 +450,27 @@ $_LANG['opusdns']['dns_zone'] = [
         'zone_deleted_success' => 'Zonă DNS ștearsă cu succes',
         'zone_deleted_error' => 'Nu s-a putut șterge zona',
         'zone_load_error' => 'Nu s-au putut încărca înregistrările',
+        'forwards_load_error' => 'Nu s-au putut încărca redirecționările',
+        'forward_save_success' => 'Redirecționarea a fost salvată',
+        'forward_save_error' => 'Redirecționarea nu a putut fi salvată',
+        'forward_delete_success' => 'Redirecționarea a fost ștearsă',
+        'forward_delete_error' => 'Redirecționarea nu a putut fi ștearsă',
+        'forwards_delete_success' => '%d redirecționări au fost șterse',
+        'forwards_delete_error' => 'Nu s-au putut șterge %d redirecționări',
+        'forward_enable_success' => 'Redirecționarea a fost activată',
+        'forward_enable_error' => 'Redirecționarea nu a putut fi activată',
+        'forward_disable_success' => 'Redirecționarea a fost dezactivată',
+        'forward_disable_error' => 'Redirecționarea nu a putut fi dezactivată',
+        'forward_request_hostname_invalid' => 'Hostname-ul sursă nu este valid',
+        'forward_request_path_invalid' => 'Calea sursă trebuie să înceapă cu /',
+        'forward_target_hostname_required' => 'Hostname-ul destinație este obligatoriu',
+        'forward_target_hostname_invalid' => 'Hostname-ul destinație nu este valid',
+        'forward_target_hostname_no_wildcard' => 'Hostname-ul destinație nu poate fi un wildcard',
+        'forward_target_hostname_no_whitespace' => 'Hostname-ul destinație nu poate conține spații',
+        'forward_target_hostname_no_path' => 'Hostname-ul destinație nu poate include o cale',
+        'forward_target_path_invalid' => 'Calea destinație trebuie să înceapă cu /',
+        'forward_duplicate_source' => 'Există deja o redirecționare cu această sursă',
+        'forward_https_wildcard_disabled' => 'HTTPS pentru hostname-uri wildcard nu este încă disponibil',
         'nameservers_updated_success' => 'Nameservere actualizate cu succes',
         'nameservers_updated_error' => 'Nu s-au putut actualiza nameservere-le',
         'nameservers_unavailable_error' => 'Nu sunt disponibile nameservere pentru zonă',
@@ -349,6 +490,7 @@ $_LANG['opusdns']['dns_zone'] = [
         'template_applied_success' => 'Șablon aplicat cu succes',
         'template_load_error' => 'Nu s-a putut încărca șablonul',
         'template_apply_error' => 'Nu s-a putut aplica șablonul',
+        'template_protected_records' => 'Acest șablon ar modifica înregistrări protejate',
         'template_no_template' => 'Niciun șablon selectat',
         'template_apex_only' => 'Acest șablon suportă doar domeniul rădăcină (@)',
         'template_field_required' => '%s este obligatoriu',

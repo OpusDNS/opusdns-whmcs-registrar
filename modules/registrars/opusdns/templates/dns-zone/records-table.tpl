@@ -1,11 +1,12 @@
 <section class="records-section">
-    <div class="d-flex justify-content-between align-items-center mb-2">
-        <h6>
-            {$LANG.opusdns.dns_zone.records.title}
-            <span class="badge badge-info ml-2" x-show="!loading" x-cloak x-text="rrsets.length"></span>
-        </h6>
-        <div class="d-flex align-items-center">
-            <div class="btn-group btn-group-sm" role="group">
+    <h5 class="mb-3">{$LANG.opusdns.dns_zone.records.title}</h5>
+    <div class="position-relative">
+        <div class="loading-overlay" x-show="loading" x-cloak>
+            {include file="modules/registrars/opusdns/templates/partials/spinner.tpl" class="text-primary"}
+        </div>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            {include file="modules/registrars/opusdns/templates/dns-zone/partials/records-table-filters.tpl"}
+            <div class="btn-group ml-2" role="group">
                 <button type="button" class="btn btn-primary" x-show="selectedRecords.length === 0" x-on:click="openRrsetAddModal()" :disabled="loading">
                     <i class="far fa-plus fa-sm mr-1"></i> {$LANG.opusdns.dns_zone.modals.record.actions.add}
                 </button>
@@ -38,15 +39,6 @@
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
-    <div class="position-relative">
-        <div class="loading-overlay" x-show="loading" x-cloak>
-            {include file="modules/registrars/opusdns/templates/partials/spinner.tpl" class="text-primary"}
-        </div>
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            {include file="modules/registrars/opusdns/templates/dns-zone/partials/records-table-filters.tpl"}
-
         </div>
         <div class="table-responsive border rounded">
             <table class="table dns-table my-0 py-0">

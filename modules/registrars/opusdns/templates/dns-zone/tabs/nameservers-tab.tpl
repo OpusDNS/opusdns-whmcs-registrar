@@ -3,9 +3,7 @@
 </div>
 
 <div x-show="!loading" x-cloak>
-    <div class="d-flex justify-content-between align-items-center mb-3 small">
-        <h5 class="mb-0">{$LANG.opusdns.dns_zone.tabs.nameservers}</h5>
-    </div>
+    <h5 class="mb-3">{$LANG.opusdns.dns_zone.tabs.nameservers}</h5>
     <div class="alert alert-success mb-4 small" x-show="domain?.delegated === true" x-cloak>
         <i class="far fa-check-circle mr-1"></i>
         <strong>{$LANG.opusdns.dns_zone.nameservers.states.delegated.title}</strong> - {$LANG.opusdns.dns_zone.nameservers.states.delegated.desc}

@@ -102,7 +102,8 @@
                             <div class="list-group-item px-1 py-1">
                                 <div class="d-flex align-items-start" style="font-size: 13px;">
                                     <div class="p-2 d-flex align-items-center">
-                                        <i :class="rrset.action === 'create' ? 'far fa-plus fa-sm text-success' : 'far fa-pencil-alt fa-sm text-warning'"></i>
+                                        <i x-show="!rrset.changesProtectedRecords" :class="rrset.action === 'create' ? 'far fa-plus fa-sm text-success' : 'far fa-pencil-alt fa-sm text-warning'"></i>
+                                        <i x-show="rrset.changesProtectedRecords" x-cloak class="far fa-lock fa-sm text-info" title="{$LANG.opusdns.dns_zone.notifications.template_protected_records}"></i>
                                     </div>
                                     <div class="px-2 py-1" style="width: 120px; min-width: 120px; max-width: 120px;">
                                         <span class="text-dark text-break" x-text="displayName(rrset.name)"></span>

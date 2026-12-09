@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace WHMCS\Module\Registrar\OpusDNS\Helper;
 
 use OpusDNS\Client\Enum\DnsRrsetType;
-use OpusDNS\Client\Model\DnsRecordResponse;
 use OpusDNS\Client\Model\DnsZoneResponse;
 
 /**
@@ -23,7 +22,7 @@ class DnsZoneHelper
     /**
      * Every record set a customer may edit, that is all but the SOA, NS, DS and DNSKEY sets.
      *
-     * @return list<array{name: string, type: string, ttl: int, records: list<array{rdata: string}>}>
+     * @return list<array<string, mixed>>
      */
     public static function userEditableRecords(DnsZoneResponse $zone): array
     {
@@ -34,15 +33,7 @@ class DnsZoneHelper
                 continue;
             }
 
-            $records[] = [
-                'name' => $rrset->name,
-                'type' => $rrset->type instanceof DnsRrsetType ? $rrset->type->value : $rrset->type,
-                'ttl' => $rrset->ttl,
-                'records' => array_map(
-                    static fn (DnsRecordResponse $record): array => ['rdata' => $record->rdata],
-                    $rrset->records ?? [],
-                ),
-            ];
+            $records[] = $rrset->toArray() + ['records' => []];
         }
 
         return $records;
