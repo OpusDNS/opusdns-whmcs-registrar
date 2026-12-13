@@ -17,10 +17,12 @@ final class OpenSrsCredentials implements ApiModel
     /**
      * @param string $apiKey Reseller API key at OpenSRS
      * @param string $username Reseller user name at OpenSRS
+     * @param string|null $apiUrl API URL of your OpenSRS Hosted Registrar Services (HRS) system
      */
     public function __construct(
         public readonly string $apiKey,
         public readonly string $username,
+        public readonly ?string $apiUrl = null,
     ) {
     }
 
@@ -32,6 +34,7 @@ final class OpenSrsCredentials implements ApiModel
         return new self(
             apiKey: $data['api_key'],
             username: $data['username'],
+            apiUrl: $data['api_url'] ?? null,
         );
     }
 
@@ -43,6 +46,7 @@ final class OpenSrsCredentials implements ApiModel
         return Serializer::normalize([
             'api_key' => $this->apiKey,
             'username' => $this->username,
+            'api_url' => $this->apiUrl,
         ]);
     }
 

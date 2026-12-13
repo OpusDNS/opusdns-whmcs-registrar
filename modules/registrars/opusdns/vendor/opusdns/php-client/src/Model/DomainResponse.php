@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace OpusDNS\Client\Model;
 
 use OpusDNS\Client\ApiModel;
+use OpusDNS\Client\Enum\NextActionType;
 use OpusDNS\Client\Enum\RenewalMode;
 use OpusDNS\Client\Serializer;
 use OpusDNS\Client\Union;
@@ -18,6 +19,8 @@ final class DomainResponse implements ApiModel
 {
     /**
      * @param string $name The domain name
+     * @param string $nameAce The domain name in its ASCII form.
+     * @param string $nameUnicode The domain name in Unicode.
      * @param string $roid The registry object id of the domain
      * @param string $sld The second level domain
      * @param string $tld The top level domain of the domain
@@ -33,7 +36,8 @@ final class DomainResponse implements ApiModel
      *     domains, for domains on operator-managed registry accounts, and when the connected account was deleted.
      * @param list<DomainContactResponse>|null $contacts The contacts of the domain
      * @param \DateTimeImmutable|null $createdOn The date/time the entry was created on
-     * @param \DateTimeImmutable|null $deletedOn When the domain will be deleted
+     * @param \DateTimeImmutable|null $deletedOn Deprecated, always null. For the date a deleted domain is removed
+     *     for good, read `next_action_on` where `next_action_type` is `purge`; `canceled_on` is when it was deleted.
      * @param string|null $domainId TypeID prefix: domain.
      * @param \DateTimeImmutable|null $expiresOn When the domain expires
      * @param list<DomainHostResponse>|null $hosts The subordinate hosts of the domain
@@ -41,10 +45,18 @@ final class DomainResponse implements ApiModel
      *     in. Set then and not changed afterwards; a premium domain renews at the price the registry quotes at
      *     renewal time.
      * @param list<Nameserver>|null $nameservers The nameservers of the domain
+     * @param \DateTimeImmutable|null $nextActionOn When the action in `next_action_type` is due. Null when
+     *     `next_action_type` is null. Can lie in the past while the action is still being retried.
+     * @param NextActionType|string|null $nextActionType What OpusDNS does to the domain next on its own: `renew`
+     *     (renewed and charged; for monthly billing, the next monthly charge), `expire` (deleted because the renewal
+     *     mode is 'expire') or `purge` (already deleted, removed for good on that date; a restore is only possible
+     *     during the registry's redemption period, which ends earlier). Null for externally managed domains and when
+     *     no date is scheduled. More values may be added; treat unknown values as 'other'.
      * @param string|null $ownerId The organization that owns the domain TypeID prefix: organization.
      * @param bool $readOnly Whether the domain is read-only in OpusDNS. When `true`, the domain is listed in your
-     *     portfolio but cannot be managed — for example while it awaits a migration, is locked for legal reasons,
-     *     or is managed at an external registrar. The flag is set and removed by OpusDNS; it cannot be changed
+     *     portfolio but cannot be managed — for example while it awaits a migration or is locked for legal
+     *     reasons. A domain held at another registrar is normally not read-only, but only the changes that OpusDNS
+     *     can forward to that registrar are accepted. The flag is set and removed by OpusDNS; it cannot be changed
      *     through the API.
      * @param \DateTimeImmutable|null $registeredOn When the domain was registered
      * @param DomainRegistrantChangeResponse|null $registrantChange The change of registrant in progress, or else the
@@ -70,6 +82,8 @@ final class DomainResponse implements ApiModel
      */
     public function __construct(
         public readonly string $name,
+        public readonly string $nameAce,
+        public readonly string $nameUnicode,
         public readonly string $roid,
         public readonly string $sld,
         public readonly string $tld,
@@ -86,6 +100,8 @@ final class DomainResponse implements ApiModel
         public readonly ?array $hosts = null,
         public readonly bool $isPremium = false,
         public readonly ?array $nameservers = null,
+        public readonly ?\DateTimeImmutable $nextActionOn = null,
+        public readonly NextActionType|string|null $nextActionType = null,
         public readonly ?string $ownerId = null,
         public readonly bool $readOnly = false,
         public readonly ?\DateTimeImmutable $registeredOn = null,
@@ -111,6 +127,8 @@ final class DomainResponse implements ApiModel
     {
         return new self(
             name: $data['name'],
+            nameAce: $data['name_ace'],
+            nameUnicode: $data['name_unicode'],
             roid: $data['roid'],
             sld: $data['sld'],
             tld: $data['tld'],
@@ -127,6 +145,8 @@ final class DomainResponse implements ApiModel
             hosts: isset($data['hosts']) ? array_map(static fn (array $item): DomainHostResponse => DomainHostResponse::fromArray($item), $data['hosts']) : null,
             isPremium: $data['is_premium'] ?? false,
             nameservers: isset($data['nameservers']) ? array_map(static fn (array $item): Nameserver => Nameserver::fromArray($item), $data['nameservers']) : null,
+            nextActionOn: isset($data['next_action_on']) ? new \DateTimeImmutable($data['next_action_on']) : null,
+            nextActionType: isset($data['next_action_type']) ? NextActionType::tryFrom($data['next_action_type']) ?? $data['next_action_type'] : null,
             ownerId: $data['owner_id'] ?? null,
             readOnly: $data['read_only'] ?? false,
             registeredOn: isset($data['registered_on']) ? new \DateTimeImmutable($data['registered_on']) : null,
@@ -152,6 +172,8 @@ final class DomainResponse implements ApiModel
     {
         return Serializer::normalize([
             'name' => $this->name,
+            'name_ace' => $this->nameAce,
+            'name_unicode' => $this->nameUnicode,
             'roid' => $this->roid,
             'sld' => $this->sld,
             'tld' => $this->tld,
@@ -168,6 +190,8 @@ final class DomainResponse implements ApiModel
             'hosts' => $this->hosts,
             'is_premium' => $this->isPremium,
             'nameservers' => $this->nameservers,
+            'next_action_on' => $this->nextActionOn,
+            'next_action_type' => $this->nextActionType,
             'owner_id' => $this->ownerId,
             'read_only' => $this->readOnly,
             'registered_on' => $this->registeredOn,

@@ -14,10 +14,14 @@ use OpusDNS\Client\Serializer;
 
 final class Problem implements ApiModel
 {
+    /**
+     * @param string|null $code Machine-readable error code, when the problem has one. See `ErrorCode`.
+     */
     public function __construct(
         public readonly int $status,
         public readonly string $title,
         public readonly string $type,
+        public readonly ?string $code = null,
         public readonly ?string $detail = null,
     ) {
     }
@@ -31,6 +35,7 @@ final class Problem implements ApiModel
             status: $data['status'],
             title: $data['title'],
             type: $data['type'],
+            code: $data['code'] ?? null,
             detail: $data['detail'] ?? null,
         );
     }
@@ -44,6 +49,7 @@ final class Problem implements ApiModel
             'status' => $this->status,
             'title' => $this->title,
             'type' => $this->type,
+            'code' => $this->code,
             'detail' => $this->detail,
         ]);
     }

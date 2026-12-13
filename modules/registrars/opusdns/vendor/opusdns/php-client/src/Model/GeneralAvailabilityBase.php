@@ -16,9 +16,12 @@ final class GeneralAvailabilityBase implements ApiModel
 {
     /**
      * @param \DateTimeImmutable $startDate Start date of general availability
+     * @param list<ContactConfigBase>|null $supportedRoles Supported contact roles in general availability. When
+     *     absent, `contacts.supported_roles`
      */
     public function __construct(
         public readonly \DateTimeImmutable $startDate,
+        public readonly ?array $supportedRoles = null,
     ) {
     }
 
@@ -29,6 +32,7 @@ final class GeneralAvailabilityBase implements ApiModel
     {
         return new self(
             startDate: new \DateTimeImmutable($data['start_date']),
+            supportedRoles: isset($data['supported_roles']) ? array_map(static fn (array $item): ContactConfigBase => ContactConfigBase::fromArray($item), $data['supported_roles']) : null,
         );
     }
 
@@ -39,6 +43,7 @@ final class GeneralAvailabilityBase implements ApiModel
     {
         return Serializer::normalize([
             'start_date' => $this->startDate,
+            'supported_roles' => $this->supportedRoles,
         ]);
     }
 

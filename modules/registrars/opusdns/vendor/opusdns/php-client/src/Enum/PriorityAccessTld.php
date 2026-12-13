@@ -9,8 +9,11 @@ declare(strict_types=1);
 
 namespace OpusDNS\Client\Enum;
 
-enum Protocol: string
+/**
+ * The TLDs whose limited registration phase is Priority Access for the registrants of a matching
+ * domain.
+ */
+enum PriorityAccessTld: string
 {
-    case HTTP = 'http';
-    case HTTPS = 'https';
+    case WEB = 'web';
 }

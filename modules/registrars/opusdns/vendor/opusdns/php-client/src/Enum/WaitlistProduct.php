@@ -18,4 +18,5 @@ namespace OpusDNS\Client\Enum;
 enum WaitlistProduct: string
 {
     case AI_CONCIERGE = 'ai_concierge';
+    case SSO_SCIM = 'sso_scim';
 }

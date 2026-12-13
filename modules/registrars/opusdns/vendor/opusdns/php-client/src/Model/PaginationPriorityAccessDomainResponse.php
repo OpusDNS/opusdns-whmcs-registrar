@@ -10,14 +10,21 @@ declare(strict_types=1);
 namespace OpusDNS\Client\Model;
 
 use OpusDNS\Client\ApiModel;
+use OpusDNS\Client\Page;
 use OpusDNS\Client\Serializer;
 
-final class DomainForwardBrowserStatsResponse implements ApiModel
+/**
+ * Pagination[PriorityAccessDomainResponse]
+ *
+ * @implements Page<PriorityAccessDomainResponse>
+ */
+final class PaginationPriorityAccessDomainResponse implements ApiModel, Page
 {
     /**
-     * @param list<BrowserStatsBucket> $results
+     * @param list<PriorityAccessDomainResponse> $results
      */
     public function __construct(
+        public readonly PaginationMetadata $pagination,
         public readonly array $results,
     ) {
     }
@@ -28,7 +35,8 @@ final class DomainForwardBrowserStatsResponse implements ApiModel
     public static function fromArray(array $data): static
     {
         return new self(
-            results: array_map(static fn (array $item): BrowserStatsBucket => BrowserStatsBucket::fromArray($item), $data['results']),
+            pagination: PaginationMetadata::fromArray($data['pagination']),
+            results: array_map(static fn (array $item): PriorityAccessDomainResponse => PriorityAccessDomainResponse::fromArray($item), $data['results']),
         );
     }
 
@@ -38,6 +46,7 @@ final class DomainForwardBrowserStatsResponse implements ApiModel
     public function toArray(): array
     {
         return Serializer::normalize([
+            'pagination' => $this->pagination,
             'results' => $this->results,
         ]);
     }
@@ -48,5 +57,18 @@ final class DomainForwardBrowserStatsResponse implements ApiModel
     public function jsonSerialize(): array
     {
         return $this->toArray();
+    }
+
+    /**
+     * @return list<PriorityAccessDomainResponse>
+     */
+    public function results(): array
+    {
+        return $this->results;
+    }
+
+    public function pagination(): PaginationMetadata
+    {
+        return $this->pagination;
     }
 }

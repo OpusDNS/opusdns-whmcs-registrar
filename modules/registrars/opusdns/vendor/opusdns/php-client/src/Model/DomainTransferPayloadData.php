@@ -16,7 +16,8 @@ use OpusDNS\Client\Serializer;
 final class DomainTransferPayloadData implements ApiModel
 {
     /**
-     * @param string $name The domain to be created
+     * @param string $name The domain name, in Unicode (`dömäin.example`) or in its ASCII form
+     *     (`xn--dmin-moa0i.example`).
      * @param RenewalMode|string $renewalMode The renewal mode of the domain
      * @param array<string, string>|null $attributes Additional attributes of the domain, keyed by attribute name.
      *     Values are strings. Customer-settable keys: - `auto_renew_period`: `monthly` or `yearly`. All TLDs on
