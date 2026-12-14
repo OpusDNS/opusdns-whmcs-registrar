@@ -500,6 +500,128 @@ $_LANG['opusdns']['dns_zone'] = [
 
 ];
 
+$_LANG['opusdns']['email_forwards'] = [
+    'menu_label' => 'Manage Email Forwarding',
+    'title' => 'Email Forwarding',
+    'description' => 'Forward email sent to addresses at %s to other mailboxes.',
+    'delegation_warning' => 'Email forwarding only works while the domain uses these nameservers:',
+    'catch_all' => 'Catch-all',
+    'columns' => [
+        'address' => 'Address',
+        'target' => 'Forwards to',
+        'enabled' => 'Status',
+    ],
+    'status' => [
+        'enabled' => 'Enabled',
+        'disabled' => 'Disabled',
+        'enabled_tooltip' => 'Click to disable email forwarding for this hostname',
+        'disabled_tooltip' => 'Click to enable email forwarding for this hostname',
+    ],
+    'empty' => [
+        'title' => 'No email forwards configured',
+        'desc' => 'Create your first email forward to get started.',
+        'no_match' => 'No email forwards match your search',
+    ],
+    'filters' => [
+        'search_placeholder' => 'Search by address or destination...',
+        'clear' => 'Clear',
+    ],
+    'actions' => [
+        'add' => 'Add new',
+        'edit' => 'Edit email forward',
+        'delete' => 'Delete email forward',
+        'delete_selected' => 'Delete selected (%d)',
+        'cancel' => 'Cancel',
+    ],
+    'modals' => [
+        'manage' => [
+            'add_title' => 'Add email forward',
+            'edit_title' => 'Edit email forward',
+            'add' => 'Add email forward',
+            'update' => 'Save email forward',
+            'saving' => 'Saving...',
+        ],
+        'delete' => [
+            'title' => 'Delete email forward?',
+            'desc' => 'Are you sure you want to delete this email forward? This action cannot be undone.',
+            'confirm' => 'Delete email forward',
+            'loading' => 'Deleting...',
+        ],
+        'delete_selected' => [
+            'title' => 'Delete selected email forwards?',
+            'desc' => 'Are you sure you want to delete %d selected email forwards? This action cannot be undone.',
+            'confirm' => 'Delete email forwards',
+            'loading' => 'Deleting email forwards...',
+        ],
+        'enable' => [
+            'title' => 'Enable email forwarding?',
+            'desc' => 'Are you sure you want to enable email forwarding for this hostname? The MX and SPF records it needs will be set up automatically and will replace the existing ones.',
+            'confirm' => 'Enable',
+            'loading' => 'Enabling...',
+        ],
+        'disable' => [
+            'title' => 'Disable email forwarding?',
+            'desc' => 'Are you sure you want to disable email forwarding for this hostname? The MX and SPF records created for it will be removed and email to its addresses will no longer be forwarded.',
+            'confirm' => 'Disable',
+            'loading' => 'Disabling...',
+        ],
+    ],
+    'fields' => [
+        'address' => [
+            'label' => 'Address',
+            'mode_label' => 'Address type',
+            'placeholder' => 'e.g. info',
+            'exact_help' => 'Email sent to this address is forwarded.',
+            'catch_all_help' => 'Email sent to any address that has no forward of its own is forwarded.',
+            'modes' => [
+                'exact' => 'Exact match',
+                'catch_all' => 'Catch-all',
+            ],
+        ],
+        'subdomain' => [
+            'label' => 'Subdomain',
+            'placeholder' => 'Optional',
+            'help' => 'Leave empty to forward email for the domain itself.',
+        ],
+        'hostname' => [
+            'label' => 'Hostname',
+        ],
+        'forward_to' => [
+            'label' => 'Forward to',
+            'placeholder' => 'name@example.com',
+            'help' => 'Email is delivered to every address listed here.',
+            'add' => 'Add destination',
+            'remove' => 'Remove destination',
+        ],
+        'enabled' => [
+            'label' => 'Status',
+            'help' => 'Enable or disable email forwarding for this hostname.',
+            'existing_help' => 'This hostname already has email forwards. Change its status in the table.',
+        ],
+    ],
+    'notifications' => [
+        'load_error' => 'Failed to load email forwards',
+        'save_success' => 'Email forward saved successfully',
+        'save_error' => 'Failed to save email forward',
+        'delete_success' => 'Email forward deleted successfully',
+        'delete_error' => 'Failed to delete email forward',
+        'bulk_delete_success' => 'Successfully deleted %d email forwards',
+        'bulk_delete_error' => 'Failed to delete %d email forwards',
+        'enable_success' => 'Email forwarding enabled successfully',
+        'enable_error' => 'Failed to enable email forwarding',
+        'disable_success' => 'Email forwarding disabled successfully',
+        'disable_error' => 'Failed to disable email forwarding',
+        'hostname_invalid' => 'The subdomain is not valid',
+        'alias_required' => 'The address is required',
+        'alias_invalid' => 'The address is not valid',
+        'alias_duplicate' => 'A forward for this address already exists',
+        'forward_to_required' => 'At least one destination is required',
+        'forward_to_invalid' => 'Every destination must be a valid email address',
+        'forward_to_duplicate' => 'Every destination must be unique',
+        'network_error' => 'Network error',
+    ],
+];
+
 $_LANG['opusdns']['dnssec'] = [
     'menu_label' => 'DNSSEC Management',
     'title' => 'DNSSEC',

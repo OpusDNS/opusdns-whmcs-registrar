@@ -499,6 +499,128 @@ $_LANG['opusdns']['dns_zone'] = [
     ],
 ];
 
+$_LANG['opusdns']['email_forwards'] = [
+    'menu_label' => 'Gestionează redirecționarea emailului',
+    'title' => 'Redirecționare email',
+    'description' => 'Redirecționează emailurile trimise către adrese de pe %s spre alte căsuțe de email.',
+    'delegation_warning' => 'Redirecționarea emailului funcționează doar cât timp domeniul folosește aceste nameservere:',
+    'catch_all' => 'Catch-all',
+    'columns' => [
+        'address' => 'Adresă',
+        'target' => 'Redirecționează către',
+        'enabled' => 'Stare',
+    ],
+    'status' => [
+        'enabled' => 'Activă',
+        'disabled' => 'Inactivă',
+        'enabled_tooltip' => 'Apasă pentru a dezactiva redirecționarea emailului pentru acest hostname',
+        'disabled_tooltip' => 'Apasă pentru a activa redirecționarea emailului pentru acest hostname',
+    ],
+    'empty' => [
+        'title' => 'Nicio redirecționare de email configurată',
+        'desc' => 'Creează prima redirecționare de email pentru a începe.',
+        'no_match' => 'Nicio redirecționare de email nu corespunde căutării',
+    ],
+    'filters' => [
+        'search_placeholder' => 'Caută după adresă sau destinație...',
+        'clear' => 'Șterge căutarea',
+    ],
+    'actions' => [
+        'add' => 'Adaugă',
+        'edit' => 'Editează redirecționarea de email',
+        'delete' => 'Șterge redirecționarea de email',
+        'delete_selected' => 'Șterge selectate (%d)',
+        'cancel' => 'Anulează',
+    ],
+    'modals' => [
+        'manage' => [
+            'add_title' => 'Adaugă redirecționare de email',
+            'edit_title' => 'Editează redirecționarea de email',
+            'add' => 'Adaugă redirecționare de email',
+            'update' => 'Salvează redirecționarea de email',
+            'saving' => 'Se salvează...',
+        ],
+        'delete' => [
+            'title' => 'Ștergi redirecționarea de email?',
+            'desc' => 'Ești sigur că vrei să ștergi această redirecționare de email? Această acțiune nu poate fi anulată.',
+            'confirm' => 'Șterge redirecționarea de email',
+            'loading' => 'Se șterge...',
+        ],
+        'delete_selected' => [
+            'title' => 'Ștergi redirecționările de email selectate?',
+            'desc' => 'Ești sigur că vrei să ștergi %d redirecționări de email selectate? Această acțiune nu poate fi anulată.',
+            'confirm' => 'Șterge redirecționările de email',
+            'loading' => 'Se șterg redirecționările de email...',
+        ],
+        'enable' => [
+            'title' => 'Activezi redirecționarea emailului?',
+            'desc' => 'Ești sigur că vrei să activezi redirecționarea emailului pentru acest hostname? Înregistrările MX și SPF necesare vor fi create automat și le vor înlocui pe cele existente.',
+            'confirm' => 'Activează',
+            'loading' => 'Se activează...',
+        ],
+        'disable' => [
+            'title' => 'Dezactivezi redirecționarea emailului?',
+            'desc' => 'Ești sigur că vrei să dezactivezi redirecționarea emailului pentru acest hostname? Înregistrările MX și SPF create pentru ea vor fi șterse, iar emailurile către aceste adrese nu vor mai fi redirecționate.',
+            'confirm' => 'Dezactivează',
+            'loading' => 'Se dezactivează...',
+        ],
+    ],
+    'fields' => [
+        'address' => [
+            'label' => 'Adresă',
+            'mode_label' => 'Tipul adresei',
+            'placeholder' => 'de ex. info',
+            'exact_help' => 'Emailurile trimise către această adresă sunt redirecționate.',
+            'catch_all_help' => 'Emailurile trimise către orice adresă care nu are propria redirecționare sunt redirecționate.',
+            'modes' => [
+                'exact' => 'Adresă exactă',
+                'catch_all' => 'Catch-all',
+            ],
+        ],
+        'subdomain' => [
+            'label' => 'Subdomeniu',
+            'placeholder' => 'Opțional',
+            'help' => 'Lasă gol pentru a redirecționa emailurile domeniului principal.',
+        ],
+        'hostname' => [
+            'label' => 'Hostname',
+        ],
+        'forward_to' => [
+            'label' => 'Redirecționează către',
+            'placeholder' => 'nume@example.com',
+            'help' => 'Emailurile sunt livrate către fiecare adresă din listă.',
+            'add' => 'Adaugă destinație',
+            'remove' => 'Elimină destinația',
+        ],
+        'enabled' => [
+            'label' => 'Stare',
+            'help' => 'Activează sau dezactivează redirecționarea emailului pentru acest hostname.',
+            'existing_help' => 'Acest hostname are deja redirecționări de email. Schimbă starea din tabel.',
+        ],
+    ],
+    'notifications' => [
+        'load_error' => 'Redirecționările de email nu au putut fi încărcate',
+        'save_success' => 'Redirecționarea de email a fost salvată',
+        'save_error' => 'Redirecționarea de email nu a putut fi salvată',
+        'delete_success' => 'Redirecționarea de email a fost ștearsă',
+        'delete_error' => 'Redirecționarea de email nu a putut fi ștearsă',
+        'bulk_delete_success' => '%d redirecționări de email au fost șterse',
+        'bulk_delete_error' => '%d redirecționări de email nu au putut fi șterse',
+        'enable_success' => 'Redirecționarea emailului a fost activată',
+        'enable_error' => 'Redirecționarea emailului nu a putut fi activată',
+        'disable_success' => 'Redirecționarea emailului a fost dezactivată',
+        'disable_error' => 'Redirecționarea emailului nu a putut fi dezactivată',
+        'hostname_invalid' => 'Subdomeniul nu este valid',
+        'alias_required' => 'Adresa este obligatorie',
+        'alias_invalid' => 'Adresa nu este validă',
+        'alias_duplicate' => 'Există deja o redirecționare pentru această adresă',
+        'forward_to_required' => 'Este necesară cel puțin o destinație',
+        'forward_to_invalid' => 'Fiecare destinație trebuie să fie o adresă de email validă',
+        'forward_to_duplicate' => 'Fiecare destinație trebuie să fie unică',
+        'network_error' => 'Eroare de rețea',
+    ],
+];
+
 $_LANG['opusdns']['dnssec'] = [
     'menu_label' => 'Gestionare DNSSEC',
     'title' => 'DNSSEC',

@@ -36,12 +36,30 @@ class ClientAreaRequest
      */
     public static function canManageDnsZone(array $params): bool
     {
+        return self::canManageDomainWithAddon($params, 'dnsmanagement');
+    }
+
+    /**
+     * Whether the logged in client can manage the domain and the domain has the Email Forwarding addon.
+     *
+     * @param array<string, mixed> $params
+     */
+    public static function canManageEmailForwarding(array $params): bool
+    {
+        return self::canManageDomainWithAddon($params, 'emailforwarding');
+    }
+
+    /**
+     * @param array<string, mixed> $params
+     */
+    private static function canManageDomainWithAddon(array $params, string $addonColumn): bool
+    {
         $client = (new CurrentUser())->client();
 
         return $client !== null
             && Domain::ofClient($client->id)
                 ->isConsideredActive()
-                ->where('dnsmanagement', 1)
+                ->where($addonColumn, 1)
                 ->find($params['domainid']) !== null;
     }
 
@@ -89,6 +107,19 @@ class ClientAreaRequest
             'target_hostname' => self::decodedString('target_hostname'),
             'target_path' => self::decodedString('target_path'),
             'redirect_code' => self::decodedString('redirect_code'),
+            'enabled' => self::decodedString('enabled'),
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function emailForwardFields(): array
+    {
+        return [
+            'hostname' => self::decodedString('hostname'),
+            'alias' => self::decodedString('alias'),
+            'forward_to' => self::decodedStrings('forward_to'),
             'enabled' => self::decodedString('enabled'),
         ];
     }

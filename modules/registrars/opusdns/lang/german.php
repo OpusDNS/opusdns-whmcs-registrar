@@ -499,6 +499,128 @@ $_LANG['opusdns']['dns_zone'] = [
     ],
 ];
 
+$_LANG['opusdns']['email_forwards'] = [
+    'menu_label' => 'E-Mail-Weiterleitung verwalten',
+    'title' => 'E-Mail-Weiterleitung',
+    'description' => 'Leiten Sie E-Mails an Adressen unter %s an andere Postfächer weiter.',
+    'delegation_warning' => 'Die E-Mail-Weiterleitung funktioniert nur, solange die Domain diese Nameserver verwendet:',
+    'catch_all' => 'Catch-all',
+    'columns' => [
+        'address' => 'Adresse',
+        'target' => 'Weiterleitung an',
+        'enabled' => 'Status',
+    ],
+    'status' => [
+        'enabled' => 'Aktiviert',
+        'disabled' => 'Deaktiviert',
+        'enabled_tooltip' => 'Klicken, um die E-Mail-Weiterleitung für diesen Hostnamen zu deaktivieren',
+        'disabled_tooltip' => 'Klicken, um die E-Mail-Weiterleitung für diesen Hostnamen zu aktivieren',
+    ],
+    'empty' => [
+        'title' => 'Keine E-Mail-Weiterleitungen konfiguriert',
+        'desc' => 'Erstellen Sie Ihre erste E-Mail-Weiterleitung, um zu beginnen.',
+        'no_match' => 'Keine E-Mail-Weiterleitungen entsprechen Ihrer Suche',
+    ],
+    'filters' => [
+        'search_placeholder' => 'Nach Adresse oder Ziel suchen...',
+        'clear' => 'Zurücksetzen',
+    ],
+    'actions' => [
+        'add' => 'Neu hinzufügen',
+        'edit' => 'E-Mail-Weiterleitung bearbeiten',
+        'delete' => 'E-Mail-Weiterleitung löschen',
+        'delete_selected' => 'Löschen ausgewählt (%d)',
+        'cancel' => 'Abbrechen',
+    ],
+    'modals' => [
+        'manage' => [
+            'add_title' => 'E-Mail-Weiterleitung hinzufügen',
+            'edit_title' => 'E-Mail-Weiterleitung bearbeiten',
+            'add' => 'E-Mail-Weiterleitung hinzufügen',
+            'update' => 'E-Mail-Weiterleitung speichern',
+            'saving' => 'Wird gespeichert...',
+        ],
+        'delete' => [
+            'title' => 'E-Mail-Weiterleitung löschen?',
+            'desc' => 'Möchten Sie diese E-Mail-Weiterleitung wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.',
+            'confirm' => 'E-Mail-Weiterleitung löschen',
+            'loading' => 'Wird gelöscht...',
+        ],
+        'delete_selected' => [
+            'title' => 'Ausgewählte E-Mail-Weiterleitungen löschen?',
+            'desc' => 'Möchten Sie wirklich %d ausgewählte E-Mail-Weiterleitungen löschen? Diese Aktion kann nicht rückgängig gemacht werden.',
+            'confirm' => 'E-Mail-Weiterleitungen löschen',
+            'loading' => 'E-Mail-Weiterleitungen werden gelöscht...',
+        ],
+        'enable' => [
+            'title' => 'E-Mail-Weiterleitung aktivieren?',
+            'desc' => 'Möchten Sie die E-Mail-Weiterleitung für diesen Hostnamen wirklich aktivieren? Die erforderlichen MX- und SPF-Einträge werden automatisch eingerichtet und ersetzen die vorhandenen.',
+            'confirm' => 'Aktivieren',
+            'loading' => 'Wird aktiviert...',
+        ],
+        'disable' => [
+            'title' => 'E-Mail-Weiterleitung deaktivieren?',
+            'desc' => 'Möchten Sie die E-Mail-Weiterleitung für diesen Hostnamen wirklich deaktivieren? Die dafür erstellten MX- und SPF-Einträge werden entfernt und E-Mails an diese Adressen werden nicht mehr weitergeleitet.',
+            'confirm' => 'Deaktivieren',
+            'loading' => 'Wird deaktiviert...',
+        ],
+    ],
+    'fields' => [
+        'address' => [
+            'label' => 'Adresse',
+            'mode_label' => 'Adresstyp',
+            'placeholder' => 'z. B. info',
+            'exact_help' => 'E-Mails an diese Adresse werden weitergeleitet.',
+            'catch_all_help' => 'E-Mails an alle Adressen ohne eigene Weiterleitung werden weitergeleitet.',
+            'modes' => [
+                'exact' => 'Genaue Adresse',
+                'catch_all' => 'Catch-all',
+            ],
+        ],
+        'subdomain' => [
+            'label' => 'Subdomain',
+            'placeholder' => 'Optional',
+            'help' => 'Leer lassen, um E-Mails für die Domain selbst weiterzuleiten.',
+        ],
+        'hostname' => [
+            'label' => 'Hostname',
+        ],
+        'forward_to' => [
+            'label' => 'Weiterleiten an',
+            'placeholder' => 'name@example.com',
+            'help' => 'E-Mails werden an jede hier aufgeführte Adresse zugestellt.',
+            'add' => 'Ziel hinzufügen',
+            'remove' => 'Ziel entfernen',
+        ],
+        'enabled' => [
+            'label' => 'Status',
+            'help' => 'E-Mail-Weiterleitung für diesen Hostnamen aktivieren oder deaktivieren.',
+            'existing_help' => 'Dieser Hostname hat bereits E-Mail-Weiterleitungen. Ändern Sie den Status in der Tabelle.',
+        ],
+    ],
+    'notifications' => [
+        'load_error' => 'Fehler beim Laden der E-Mail-Weiterleitungen',
+        'save_success' => 'E-Mail-Weiterleitung erfolgreich gespeichert',
+        'save_error' => 'Fehler beim Speichern der E-Mail-Weiterleitung',
+        'delete_success' => 'E-Mail-Weiterleitung erfolgreich gelöscht',
+        'delete_error' => 'Fehler beim Löschen der E-Mail-Weiterleitung',
+        'bulk_delete_success' => '%d E-Mail-Weiterleitungen erfolgreich gelöscht',
+        'bulk_delete_error' => 'Fehler beim Löschen von %d E-Mail-Weiterleitungen',
+        'enable_success' => 'E-Mail-Weiterleitung erfolgreich aktiviert',
+        'enable_error' => 'Fehler beim Aktivieren der E-Mail-Weiterleitung',
+        'disable_success' => 'E-Mail-Weiterleitung erfolgreich deaktiviert',
+        'disable_error' => 'Fehler beim Deaktivieren der E-Mail-Weiterleitung',
+        'hostname_invalid' => 'Die Subdomain ist ungültig',
+        'alias_required' => 'Die Adresse ist erforderlich',
+        'alias_invalid' => 'Die Adresse ist ungültig',
+        'alias_duplicate' => 'Für diese Adresse existiert bereits eine Weiterleitung',
+        'forward_to_required' => 'Mindestens ein Ziel ist erforderlich',
+        'forward_to_invalid' => 'Jedes Ziel muss eine gültige E-Mail-Adresse sein',
+        'forward_to_duplicate' => 'Jedes Ziel darf nur einmal vorkommen',
+        'network_error' => 'Netzwerkfehler',
+    ],
+];
+
 $_LANG['opusdns']['dnssec'] = [
     'menu_label' => 'DNSSEC-Verwaltung',
     'title' => 'DNSSEC',

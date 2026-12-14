@@ -48,6 +48,7 @@ use WHMCS\Module\Registrar\OpusDNS\Helper\ClientAreaRequest;
 use WHMCS\Module\Registrar\OpusDNS\Helper\ContactHelper;
 use WHMCS\Module\Registrar\OpusDNS\Helper\DnsZoneHelper;
 use WHMCS\Module\Registrar\OpusDNS\Helper\DomainForwardHelper;
+use WHMCS\Module\Registrar\OpusDNS\Helper\EmailForwardHelper;
 use WHMCS\Module\Registrar\OpusDNS\Helper\ErrorHelper;
 use WHMCS\Module\Registrar\OpusDNS\Helper\NameserverHelper;
 use WHMCS\Module\Registrar\OpusDNS\Helper\PremiumPricingHelper;
@@ -55,6 +56,7 @@ use WHMCS\Module\Registrar\OpusDNS\Service\Dns;
 use WHMCS\Module\Registrar\OpusDNS\Service\Dnssec;
 use WHMCS\Module\Registrar\OpusDNS\Service\DnsTemplates;
 use WHMCS\Module\Registrar\OpusDNS\Service\DomainForwards;
+use WHMCS\Module\Registrar\OpusDNS\Service\EmailForwards;
 use WHMCS\Module\Registrar\OpusDNS\Service\IcannVerification;
 use WHMCS\Module\Registrar\OpusDNS\Service\Tlds;
 use WHMCS\Exception\Module\InvalidConfiguration;
@@ -194,7 +196,7 @@ function opusdns_RegisterDomain(array $params): array
         attributes: $attributes ?: null,
         expectedPrice: PremiumPricingHelper::expectedPrice($params),
         nameservers: NameserverHelper::extractFromParams($params),
-        createZone: !empty($params['dnsmanagement']),
+        createZone: !empty($params['dnsmanagement']) || !empty($params['emailforwarding']),
     );
 
     try {
@@ -959,6 +961,14 @@ function opusdns_GetDNS(array $params): array
     return [];
 }
 
+/**
+ * Returns no forwards.
+ */
+function opusdns_GetEmailForwarding(array $params): array
+{
+    return [];
+}
+
 function opusdns_ClientAreaCustomButtonArray(array $params): array
 {
     if (!ClientAreaRequest::canManageDomain($params)) {
@@ -982,18 +992,26 @@ function opusdns_ClientAreaCustomButtonArray(array $params): array
 }
 
 /**
- * The custom functions a client may call: dns_zone and dnssec render pages, the others answer the DNS zone page with
- * JSON.
+ * The custom functions a client may call: dns_zone, dnssec and email_forwards render pages, the others answer the DNS
+ * zone page and the email forwards page with JSON.
  */
 function opusdns_ClientAreaAllowedFunctions(array $params): array
 {
     $lang = opusdns_loadLanguage();
     $dns_zone_label = $lang['opusdns']['dns_zone']['menu_label'] ?? 'Manage DNS Zone';
     $dnssecLabel = $lang['opusdns']['dnssec']['menu_label'] ?? 'DNSSEC Management';
+    $emailForwardsLabel = $lang['opusdns']['email_forwards']['menu_label'] ?? 'Manage Email Forwarding';
 
     return [
         $dns_zone_label => 'dns_zone',
         $dnssecLabel => 'dnssec',
+        $emailForwardsLabel => 'email_forwards',
+        'email_forwards_list' => 'email_forwards_list',
+        'email_forward_alias_create' => 'email_forward_alias_create',
+        'email_forward_alias_update' => 'email_forward_alias_update',
+        'email_forward_aliases_delete' => 'email_forward_aliases_delete',
+        'email_forward_enable' => 'email_forward_enable',
+        'email_forward_disable' => 'email_forward_disable',
         'dns_zone_get' => 'dns_zone_get',
         'dns_zone_create' => 'dns_zone_create',
         'dns_zone_delete' => 'dns_zone_delete',
@@ -1072,12 +1090,7 @@ function opusdns_dns_zone_get(array $params): array
         $domainNameservers = array_map('strtolower', array_values($domainInfo->getNameservers()));
         $zoneNameservers = array_map('strtolower', DnsZoneHelper::nameservers($zone));
 
-        $sortedDomainNs = $domainNameservers;
-        $sortedZoneNs = $zoneNameservers;
-        sort($sortedDomainNs);
-        sort($sortedZoneNs);
-
-        $delegated = !empty($sortedZoneNs) && $sortedDomainNs === $sortedZoneNs;
+        $delegated = DnsZoneHelper::isDelegated($domainNameservers, $zoneNameservers);
 
         return [
             'success' => true,
@@ -1105,9 +1118,19 @@ function opusdns_dns_zone_get(array $params): array
 
 function opusdns_api_json_wrapper(array $params, callable $handler): array
 {
+    return opusdns_json_response(ClientAreaRequest::canManageDnsZone($params), $params, $handler);
+}
+
+function opusdns_email_forwards_json_wrapper(array $params, callable $handler): array
+{
+    return opusdns_json_response(ClientAreaRequest::canManageEmailForwarding($params), $params, $handler);
+}
+
+function opusdns_json_response(bool $canManage, array $params, callable $handler): array
+{
     header('Content-Type: application/json');
 
-    if (!ClientAreaRequest::hasValidToken() || !ClientAreaRequest::canManageDnsZone($params)) {
+    if (!ClientAreaRequest::hasValidToken() || !$canManage) {
         http_response_code(403);
         echo json_encode(['error' => 'You are not allowed to manage this domain']);
         exit;
@@ -1291,6 +1314,105 @@ function opusdns_dns_zone_forward_disable(array $params): array
 {
     return opusdns_api_json_wrapper($params, function (Client $api, array $params) {
         (new DomainForwards($api))->disableForward(
+            $params['domain_punycode'],
+            ClientAreaRequest::decodedString('hostname'),
+        );
+        return ['success' => true];
+    });
+}
+
+/**
+ * Renders the email forwards page. Its script loads and changes the forwards through the email_forward* functions.
+ */
+function opusdns_email_forwards(array $params): array
+{
+    if (!ClientAreaRequest::canManageEmailForwarding($params)) {
+        opusdns_redirectToDomainDetails($params);
+    }
+
+    return [
+        'templatefile' => 'email_forwards',
+        'vars' => [
+            'domain' => $params['domain_punycode'],
+            'domainid' => $params['domainid'],
+            'stylesheetVersion' => filemtime(__DIR__ . '/templates/assets/css/opusdns.css'),
+            'scriptVersion' => filemtime(__DIR__ . '/templates/assets/js/opusdns.js'),
+            'LANG' => opusdns_loadLanguage(),
+        ],
+    ];
+}
+
+/**
+ * Returns the forwards of the domain's zone, the nameservers of the zone and whether the domain is delegated to them.
+ * A domain without a zone has no forwards.
+ */
+function opusdns_email_forwards_list(array $params): array
+{
+    return opusdns_email_forwards_json_wrapper($params, function (Client $api, array $params) {
+        try {
+            $zone = $api->dns()->getZone($params['domain_punycode']);
+        } catch (NotFoundException) {
+            return ['success' => true, 'aliases' => [], 'nameservers' => [], 'delegated' => true];
+        }
+
+        $domainInfo = opusdns_GetDomainInformation($params);
+        if (is_array($domainInfo)) {
+            return ['error' => 'Failed to load email forwards'];
+        }
+
+        $zoneNameservers = DnsZoneHelper::nameservers($zone);
+
+        return [
+            'success' => true,
+            'aliases' => EmailForwardHelper::aliasRows($api->dns()->listZoneEmailForwards($params['domain_punycode'])),
+            'nameservers' => $zoneNameservers,
+            'delegated' => DnsZoneHelper::isDelegated($domainInfo->getNameservers(), $zoneNameservers),
+        ];
+    });
+}
+
+function opusdns_email_forward_alias_create(array $params): array
+{
+    return opusdns_email_forwards_json_wrapper($params, function (Client $api, array $params) {
+        (new EmailForwards($api))->addAlias($params['domain_punycode'], ClientAreaRequest::emailForwardFields());
+        return ['success' => true];
+    });
+}
+
+function opusdns_email_forward_alias_update(array $params): array
+{
+    return opusdns_email_forwards_json_wrapper($params, function (Client $api, array $params) {
+        (new EmailForwards($api))->updateAlias($params['domain_punycode'], ClientAreaRequest::emailForwardFields());
+        return ['success' => true];
+    });
+}
+
+function opusdns_email_forward_aliases_delete(array $params): array
+{
+    return opusdns_email_forwards_json_wrapper($params, function (Client $api, array $params) {
+        (new EmailForwards($api))->removeAliases(
+            $params['domain_punycode'],
+            ClientAreaRequest::decodedJsonArray('aliases'),
+        );
+        return ['success' => true];
+    });
+}
+
+function opusdns_email_forward_enable(array $params): array
+{
+    return opusdns_email_forwards_json_wrapper($params, function (Client $api, array $params) {
+        (new EmailForwards($api))->enableForward(
+            $params['domain_punycode'],
+            ClientAreaRequest::decodedString('hostname'),
+        );
+        return ['success' => true];
+    });
+}
+
+function opusdns_email_forward_disable(array $params): array
+{
+    return opusdns_email_forwards_json_wrapper($params, function (Client $api, array $params) {
+        (new EmailForwards($api))->disableForward(
             $params['domain_punycode'],
             ClientAreaRequest::decodedString('hostname'),
         );
