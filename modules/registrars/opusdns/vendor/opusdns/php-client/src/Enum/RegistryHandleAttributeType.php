@@ -20,6 +20,7 @@ enum RegistryHandleAttributeType: string
     case DE_ABUSE_URI_TEMPLATE = 'DE_ABUSE_URI_TEMPLATE';
     case DNSBE_TYPE = 'dnsbe:type';
     case EURID_TYPE = 'eurid:type';
+    case EURID_COUNTRY_OF_CITIZENSHIP = 'EURID_COUNTRY_OF_CITIZENSHIP';
     case AFNIC_CONTACT_TYPE = 'AFNIC_CONTACT_TYPE';
     case AFNIC_PP_FIRST_NAME = 'AFNIC_PP_FIRST_NAME';
     case AFNIC_PM_LEGAL_STATUS = 'AFNIC_PM_LEGAL_STATUS';

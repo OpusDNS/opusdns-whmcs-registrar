@@ -21,9 +21,13 @@ final class OrderResponse implements ApiModel
      *     an order that cannot be shown: contact support with the order ID.
      * @param string $orderId TypeID prefix: order.
      * @param OrderStatus|string $status `pending` and `in_progress` are open, the others are final. Treat a value
-     *     you do not know as open: statuses can be added.
+     *     you do not know as open: statuses can be added. An order with several items is open while any item is
+     *     open; once all are final it is `completed` if any item completed, else `failed` if any failed, else
+     *     `canceled`: read each item for its outcome.
      * @param Currency|string|null $currency Currency of `total_price` and of every item price. Null only in a `GET
      *     /v1/orders` list entry for an order that cannot be shown: contact support with the order ID.
+     * @param list<OrderItemRefusal>|null $refused The requested items the order could not take, each with the error
+     *     it gets alone; empty when all were taken. Fix them and order them again.
      * @param string|null $totalPrice Sum of the item prices, a decimal string with two decimals. Null only in a `GET
      *     /v1/orders` list entry for an order that cannot be shown: contact support with the order ID.
      */
@@ -34,6 +38,7 @@ final class OrderResponse implements ApiModel
         public readonly OrderStatus|string $status,
         public readonly \DateTimeImmutable $updatedOn,
         public readonly Currency|string|null $currency = null,
+        public readonly ?array $refused = null,
         public readonly ?string $totalPrice = null,
     ) {
     }
@@ -50,6 +55,7 @@ final class OrderResponse implements ApiModel
             status: OrderStatus::tryFrom($data['status']) ?? $data['status'],
             updatedOn: new \DateTimeImmutable($data['updated_on']),
             currency: isset($data['currency']) ? Currency::tryFrom($data['currency']) ?? $data['currency'] : null,
+            refused: isset($data['refused']) ? array_map(static fn (array $item): OrderItemRefusal => OrderItemRefusal::fromArray($item), $data['refused']) : null,
             totalPrice: $data['total_price'] ?? null,
         );
     }
@@ -66,6 +72,7 @@ final class OrderResponse implements ApiModel
             'status' => $this->status,
             'updated_on' => $this->updatedOn,
             'currency' => $this->currency,
+            'refused' => $this->refused,
             'total_price' => $this->totalPrice,
         ]);
     }

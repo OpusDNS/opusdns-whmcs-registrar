@@ -17,7 +17,8 @@ final class DomainCreate implements ApiModel
 {
     /**
      * @param array<string, list<ContactHandle>> $contacts The contacts of the domain
-     * @param string $name The domain to be created
+     * @param string $name The domain name, in Unicode (`dömäin.example`) or in its ASCII form
+     *     (`xn--dmin-moa0i.example`).
      * @param DomainPeriod $period The registration period of the domain
      * @param RenewalMode|string $renewalMode The renewal mode of the domain
      * @param array<string, string>|null $attributes Additional attributes of the domain, keyed by attribute name.

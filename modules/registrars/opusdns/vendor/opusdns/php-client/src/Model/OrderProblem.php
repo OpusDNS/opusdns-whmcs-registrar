@@ -12,13 +12,20 @@ namespace OpusDNS\Client\Model;
 use OpusDNS\Client\ApiModel;
 use OpusDNS\Client\Serializer;
 
-final class DomainForwardVisitsByKeyResponse implements ApiModel
+/**
+ * An RFC 9457 problem as the API answers it, with the error code's own fields.
+ */
+final class OrderProblem implements ApiModel
 {
     /**
-     * @param list<VisitsByKeyBucket> $results
+     * @param string $code The error code, e.g. `ERROR_ORDER_ITEM_UNAVAILABLE`
+     * @param int $status The HTTP status the item got, as if ordered alone, when the order was created
      */
     public function __construct(
-        public readonly array $results,
+        public readonly string $code,
+        public readonly int $status,
+        public readonly string $title,
+        public readonly ?string $detail = null,
     ) {
     }
 
@@ -28,7 +35,10 @@ final class DomainForwardVisitsByKeyResponse implements ApiModel
     public static function fromArray(array $data): static
     {
         return new self(
-            results: array_map(static fn (array $item): VisitsByKeyBucket => VisitsByKeyBucket::fromArray($item), $data['results']),
+            code: $data['code'],
+            status: $data['status'],
+            title: $data['title'],
+            detail: $data['detail'] ?? null,
         );
     }
 
@@ -38,7 +48,10 @@ final class DomainForwardVisitsByKeyResponse implements ApiModel
     public function toArray(): array
     {
         return Serializer::normalize([
-            'results' => $this->results,
+            'code' => $this->code,
+            'status' => $this->status,
+            'title' => $this->title,
+            'detail' => $this->detail,
         ]);
     }
 

@@ -171,33 +171,6 @@ final class Endpoint
     public const DOMAIN_FORWARDS = '/v1/domain-forwards';
 
     /** GET */
-    public const DOMAIN_FORWARDS_METRICS = '/v1/domain-forwards/metrics';
-
-    /** GET */
-    public const DOMAIN_FORWARDS_METRICS_BROWSER = '/v1/domain-forwards/metrics/browser';
-
-    /** GET */
-    public const DOMAIN_FORWARDS_METRICS_GEO = '/v1/domain-forwards/metrics/geo';
-
-    /** GET */
-    public const DOMAIN_FORWARDS_METRICS_PLATFORM = '/v1/domain-forwards/metrics/platform';
-
-    /** GET */
-    public const DOMAIN_FORWARDS_METRICS_REFERRER = '/v1/domain-forwards/metrics/referrer';
-
-    /** GET */
-    public const DOMAIN_FORWARDS_METRICS_STATUS_CODE = '/v1/domain-forwards/metrics/status-code';
-
-    /** GET */
-    public const DOMAIN_FORWARDS_METRICS_TIME_SERIES = '/v1/domain-forwards/metrics/time-series';
-
-    /** GET */
-    public const DOMAIN_FORWARDS_METRICS_USER_AGENT = '/v1/domain-forwards/metrics/user-agent';
-
-    /** GET */
-    public const DOMAIN_FORWARDS_METRICS_VISITS_BY_KEY = '/v1/domain-forwards/metrics/visits-by-key';
-
-    /** GET */
     public const DOMAIN_FORWARDS_STATISTICS = '/v1/domain-forwards/statistics';
 
     /** GET */
@@ -381,10 +354,25 @@ final class Endpoint
     public const ORDERS = '/v1/orders';
 
     /** GET */
+    public const ORDERS_PRE_REGISTRATIONS_PRIORITY_ACCESS = '/v1/orders/pre-registrations/priority-access';
+
+    /** GET */
+    public const ORDERS_PRE_REGISTRATIONS_PRIORITY_ACCESS_ELIGIBILITY = '/v1/orders/pre-registrations/priority-access/eligibility';
+
+    /** GET, DELETE */
     public const ORDERS_BY_ORDER_ID = '/v1/orders/{order_id}';
+
+    /** PATCH, DELETE */
+    public const ORDERS_BY_ORDER_ID_ITEMS_BY_ITEM_ID = '/v1/orders/{order_id}/items/{item_id}';
 
     /** GET */
     public const ORDERS_BY_ORDER_ID_ITEMS_BY_ITEM_ID_DELIVERY = '/v1/orders/{order_id}/items/{item_id}/delivery';
+
+    /** POST */
+    public const ORDERS_BY_ORDER_ID_ITEMS_BY_ITEM_ID_RECHECK = '/v1/orders/{order_id}/items/{item_id}/recheck';
+
+    /** POST */
+    public const ORDERS_BY_ORDER_ID_RECHECK = '/v1/orders/{order_id}/recheck';
 
     /** GET, POST */
     public const ORGANIZATIONS = '/v1/organizations';

@@ -18,4 +18,5 @@ enum DomainVerificationCloseReason: string
     case DOMAIN_DELETED = 'DOMAIN_DELETED';
     case TRANSFERRED_OUT = 'TRANSFERRED_OUT';
     case TRANSFER_ABORTED = 'TRANSFER_ABORTED';
+    case POLICY_WITHDRAWN = 'POLICY_WITHDRAWN';
 }

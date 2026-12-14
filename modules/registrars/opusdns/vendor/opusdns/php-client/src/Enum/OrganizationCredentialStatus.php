@@ -12,6 +12,7 @@ namespace OpusDNS\Client\Enum;
 enum OrganizationCredentialStatus: string
 {
     case ACTIVE = 'active';
+    case SUSPENDED = 'suspended';
     case EXPIRED = 'expired';
     case REVOKED = 'revoked';
 }

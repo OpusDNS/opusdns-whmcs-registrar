@@ -2,17 +2,17 @@
     "packages": [
         {
             "name": "opusdns/php-client",
-            "version": "v1.3.1",
-            "version_normalized": "1.3.1.0",
+            "version": "v1.3.5",
+            "version_normalized": "1.3.5.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/OpusDNS/opusdns-php-client.git",
-                "reference": "20fb817fae33e2372510492c038bac05b15af4aa"
+                "reference": "a30c10854283e2f2ee0ddd70e04aaae27a610e99"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/OpusDNS/opusdns-php-client/zipball/20fb817fae33e2372510492c038bac05b15af4aa",
-                "reference": "20fb817fae33e2372510492c038bac05b15af4aa",
+                "url": "https://api.github.com/repos/OpusDNS/opusdns-php-client/zipball/a30c10854283e2f2ee0ddd70e04aaae27a610e99",
+                "reference": "a30c10854283e2f2ee0ddd70e04aaae27a610e99",
                 "shasum": ""
             },
             "require": {
@@ -32,7 +32,8 @@
             "suggest": {
                 "guzzlehttp/guzzle": "Provides the PSR-18 client and PSR-17 factories that Client::create() uses by default"
             },
-            "time": "2026-11-13T06:16:37+00:00",
+            "time": "2026-12-09T08:57:17+00:00",
+            "published-time": "2026-12-09T08:57:47+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -50,7 +51,7 @@
                 "docs": "https://developers.opusdns.com/",
                 "email": "support@opusdns.com",
                 "issues": "https://github.com/OpusDNS/opusdns-php-client/issues",
-                "source": "https://github.com/OpusDNS/opusdns-php-client/tree/v1.3.1"
+                "source": "https://github.com/OpusDNS/opusdns-php-client/tree/v1.3.5"
             },
             "install-path": "../opusdns/php-client"
         },
@@ -224,6 +225,6 @@
             "install-path": "../psr/http-message"
         }
     ],
-    "dev": false,
+    "dev": true,
     "dev-package-names": []
 }
