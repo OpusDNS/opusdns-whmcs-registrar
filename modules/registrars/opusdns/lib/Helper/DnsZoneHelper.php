@@ -79,6 +79,22 @@ class DnsZoneHelper
     }
 
     /**
+     * Whether the domain uses exactly the nameservers of the zone.
+     *
+     * @param array<string> $domainNameservers
+     * @param array<string> $zoneNameservers
+     */
+    public static function isDelegated(array $domainNameservers, array $zoneNameservers): bool
+    {
+        $domainNameservers = array_map('strtolower', array_values($domainNameservers));
+        $zoneNameservers = array_map('strtolower', array_values($zoneNameservers));
+        sort($domainNameservers);
+        sort($zoneNameservers);
+
+        return $zoneNameservers !== [] && $domainNameservers === $zoneNameservers;
+    }
+
+    /**
      * @return list<array<string, mixed>>
      */
     public static function dsRecords(DnsZoneResponse $zone): array

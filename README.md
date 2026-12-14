@@ -103,6 +103,56 @@ A domain with the addon shows **DNS Management** in its menu in the client area.
 A domain that is registered with the addon gets its DNS zone right away. If a domain has no DNS zone yet, the page
 says so and the client creates it with one click.
 
+## Email Forwarding
+
+Your clients can forward email sent to addresses at their domains to other mailboxes, for example `info@example.com`
+to a private address. They can also set up a catch-all that forwards every address without a forward of its own.
+
+The page is tied to the **Email Forwarding** domain addon that is built into WHMCS. A client sees it only for domains
+that have this addon. It does not need the DNS Management addon.
+
+### Offering Email Forwarding for a TLD
+
+1. Go to **Configuration > System Settings > Domain Pricing**
+2. Check **Email Forwarding** in the row of every TLD that should offer it
+3. Set the price under **Domain Addons** on the same page. Leave it at 0 to offer Email Forwarding for free
+4. Click **Save Changes**
+
+To check **Email Forwarding** for all TLDs that use the OpusDNS registrar at once, run this query on your WHMCS
+database instead of step 2:
+
+```sql
+UPDATE tbldomainpricing SET emailforwarding = 1 WHERE autoreg = 'opusdns';
+```
+
+From then on, clients can add Email Forwarding when they order a domain with that TLD. For a domain they already own,
+they can add it from the **Addons** page of the domain in the client area.
+
+### Turning it on for existing domains
+
+For a single domain, open the domain in the admin area, check **Email Forwarding** and click **Save Changes**.
+
+For all domains that use the OpusDNS registrar at once, run this query on your WHMCS database:
+
+```sql
+UPDATE tbldomains SET emailforwarding = 1 WHERE registrar = 'opusdns';
+```
+
+The query only turns the addon on. It does not change what the domains cost, so clients are not charged for the
+addon when these domains renew.
+
+### What your clients see
+
+A domain with the addon shows **Email Forwarding** in its menu in the client area. The link opens the email
+forwarding page.
+
+Email forwarding needs a DNS zone at OpusDNS, because the mail records of the domain live there. A domain that is
+registered with the addon gets its zone right away. For any other domain, the zone is created with the first email
+forward.
+
+Forwarding only works while the domain uses the OpusDNS nameservers of its zone. The page shows a warning, with the
+nameservers to use, when the domain points somewhere else.
+
 ## Module Log
 
 To log the module's API calls, turn on **Configuration > System Logs > Module Log**.
@@ -116,6 +166,7 @@ To log the module's API calls, turn on **Configuration > System Logs > Module Lo
 - Registrar Lock
 - DNS Zone Management ([setup](#dns-management))
 - Domain Forwarding
+- Email Forwarding ([setup](#email-forwarding))
 - DNSSEC Management
 - EPP Code Retrieval
 - Domain Deletion
