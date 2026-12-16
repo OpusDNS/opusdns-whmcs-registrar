@@ -12,18 +12,16 @@ namespace OpusDNS\Client\Model;
 use OpusDNS\Client\ApiModel;
 use OpusDNS\Client\Serializer;
 
-final class DomainRenewTransferPendingResponse implements ApiModel
+final class BulkObjectCustomFieldChangesResponse implements ApiModel
 {
     /**
-     * @param string $name The domain name the renewal was requested for
-     * @param string $requestId Identifier of the transfer this renewal started
-     * @param string $status The domain is held at another registrar, so the renewal transfers it into OpusDNS. The
-     *     outcome is reported as domain events.
+     * @param list<ObjectCustomFieldChangeResult> $results One entry per distinct object, in the order each was first
+     *     named
+     * @param list<string> $unresolved The names sent that match none of the organization's objects
      */
     public function __construct(
-        public readonly string $name,
-        public readonly string $requestId,
-        public readonly string $status = 'transfer_pending',
+        public readonly array $results,
+        public readonly array $unresolved,
     ) {
     }
 
@@ -33,9 +31,8 @@ final class DomainRenewTransferPendingResponse implements ApiModel
     public static function fromArray(array $data): static
     {
         return new self(
-            name: $data['name'],
-            requestId: $data['request_id'],
-            status: $data['status'] ?? 'transfer_pending',
+            results: array_map(static fn (array $item): ObjectCustomFieldChangeResult => ObjectCustomFieldChangeResult::fromArray($item), $data['results']),
+            unresolved: $data['unresolved'],
         );
     }
 
@@ -45,9 +42,8 @@ final class DomainRenewTransferPendingResponse implements ApiModel
     public function toArray(): array
     {
         return Serializer::normalize([
-            'name' => $this->name,
-            'request_id' => $this->requestId,
-            'status' => $this->status,
+            'results' => $this->results,
+            'unresolved' => $this->unresolved,
         ]);
     }
 

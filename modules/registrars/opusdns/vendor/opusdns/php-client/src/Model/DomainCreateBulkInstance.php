@@ -34,8 +34,8 @@ final class DomainCreateBulkInstance implements ApiModel
      *     `DE_CONTACT_TYPE` = `REQUEST`. `.de` only. Boolean keys also accept `1` and `yes`. Written by the platform
      *     and rejected if supplied: `verification_required`, `promotion`, `promotion_eligibility`,
      *     `nor_id_declaration`, `nor_id_declaration_token`, `punktum_dk_tracking_no`, `domain_contact_attributes`,
-     *     `registry_reseller_id`. They are never returned under `attributes`; inline contact attributes surface on
-     *     the matching `contacts` entry instead. Derived from the signed `.no` applicant declaration and ignored if
+     *     `registry_reseller_id`. They are never returned under `attributes`; contact attributes surface on the
+     *     matching `contacts` entry instead. Derived from the signed `.no` applicant declaration and ignored if
      *     supplied on create: `nor_id_applicant_version`, `nor_id_applicant_accept_name`,
      *     `nor_id_applicant_accept_date`. On update, every registry stores the supplied attributes, and the update
      *     is not sent to the registry unless they store; a registry that rejects the change stores nothing. An empty
@@ -48,6 +48,8 @@ final class DomainCreateBulkInstance implements ApiModel
      * @param string|null $authCode Override auth code for this domain
      * @param array<string, list<ContactHandle>>|null $contacts Override contacts for this domain
      * @param bool|null $createZone Override create_zone for this domain
+     * @param list<CustomFieldInitialValue>|null $customFields Custom-field values for this domain, each replacing
+     *     the template's for its field; a null value leaves the field empty
      * @param string|null $expectedPrice Expected price for premium domain confirmation. Required only for premium
      *     domains; must be set per-instance because each premium domain has its own price.
      * @param list<Nameserver>|null $nameservers Override nameservers for this domain
@@ -60,6 +62,7 @@ final class DomainCreateBulkInstance implements ApiModel
         public readonly ?string $authCode = null,
         public readonly ?array $contacts = null,
         public readonly ?bool $createZone = null,
+        public readonly ?array $customFields = null,
         public readonly ?string $expectedPrice = null,
         public readonly ?array $nameservers = null,
         public readonly ?DomainPeriod $period = null,
@@ -78,6 +81,7 @@ final class DomainCreateBulkInstance implements ApiModel
             authCode: $data['auth_code'] ?? null,
             contacts: isset($data['contacts']) ? array_map(static fn (array $value): array => array_map(static fn (array $item): ContactHandle => ContactHandle::fromArray($item), $value), (array) $data['contacts']) : null,
             createZone: $data['create_zone'] ?? null,
+            customFields: isset($data['custom_fields']) ? array_map(static fn (array $item): CustomFieldInitialValue => CustomFieldInitialValue::fromArray($item), $data['custom_fields']) : null,
             expectedPrice: $data['expected_price'] ?? null,
             nameservers: isset($data['nameservers']) ? array_map(static fn (array $item): Nameserver => Nameserver::fromArray($item), $data['nameservers']) : null,
             period: isset($data['period']) ? DomainPeriod::fromArray($data['period']) : null,
@@ -96,6 +100,7 @@ final class DomainCreateBulkInstance implements ApiModel
             'auth_code' => $this->authCode,
             'contacts' => $this->contacts === null ? null : ($this->contacts === [] ? new \stdClass() : $this->contacts),
             'create_zone' => $this->createZone,
+            'custom_fields' => $this->customFields,
             'expected_price' => $this->expectedPrice,
             'nameservers' => $this->nameservers,
             'period' => $this->period,

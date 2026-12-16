@@ -34,7 +34,6 @@ final class SignupOrganizationCreate implements ApiModel
      * @param string|null $state State or province of the organization's address.
      * @param string|null $taxId Tax ID of the organization.
      * @param string|null $taxIdType Type of tax ID for the organization.
-     * @param float|string|null $taxRate Tax rate for the organization.
      * @param list<UserCreate>|null $users List of users that needs to be created with the organization.
      */
     public function __construct(
@@ -53,7 +52,6 @@ final class SignupOrganizationCreate implements ApiModel
         public readonly ?string $state = null,
         public readonly ?string $taxId = null,
         public readonly ?string $taxIdType = null,
-        public readonly float|string|null $taxRate = null,
         public readonly ?array $users = null,
     ) {
     }
@@ -79,7 +77,6 @@ final class SignupOrganizationCreate implements ApiModel
             state: $data['state'] ?? null,
             taxId: $data['tax_id'] ?? null,
             taxIdType: $data['tax_id_type'] ?? null,
-            taxRate: $data['tax_rate'] ?? null,
             users: isset($data['users']) ? array_map(static fn (array $item): UserCreate => UserCreate::fromArray($item), $data['users']) : null,
         );
     }
@@ -105,7 +102,6 @@ final class SignupOrganizationCreate implements ApiModel
             'state' => $this->state,
             'tax_id' => $this->taxId,
             'tax_id_type' => $this->taxIdType,
-            'tax_rate' => $this->taxRate,
             'users' => $this->users,
         ]);
     }

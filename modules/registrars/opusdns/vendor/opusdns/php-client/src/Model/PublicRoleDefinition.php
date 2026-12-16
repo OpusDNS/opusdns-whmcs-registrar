@@ -25,6 +25,9 @@ final class PublicRoleDefinition implements ApiModel
      * @param list<string> $permissions Permissions the role grants, as `resource:scope` strings.
      * @param \DateTimeImmutable|null $createdOn Creation time (custom roles only).
      * @param string|null $description Description of the role.
+     * @param bool $ownOrganization Whether the role's holders reach the organization itself (built-in roles: yes).
+     * @param SubOrganizationAccess|null $subOrganizations Which direct sub-organizations of the organization the
+     *     role's holders reach (built-in roles: all of them).
      * @param \DateTimeImmutable|null $updatedOn Last update time (custom roles only).
      */
     public function __construct(
@@ -34,6 +37,8 @@ final class PublicRoleDefinition implements ApiModel
         public readonly array $permissions,
         public readonly ?\DateTimeImmutable $createdOn = null,
         public readonly ?string $description = null,
+        public readonly bool $ownOrganization = true,
+        public readonly ?SubOrganizationAccess $subOrganizations = null,
         public readonly ?\DateTimeImmutable $updatedOn = null,
     ) {
     }
@@ -50,6 +55,8 @@ final class PublicRoleDefinition implements ApiModel
             permissions: $data['permissions'],
             createdOn: isset($data['created_on']) ? new \DateTimeImmutable($data['created_on']) : null,
             description: $data['description'] ?? null,
+            ownOrganization: $data['own_organization'] ?? true,
+            subOrganizations: isset($data['sub_organizations']) ? SubOrganizationAccess::fromArray($data['sub_organizations']) : null,
             updatedOn: isset($data['updated_on']) ? new \DateTimeImmutable($data['updated_on']) : null,
         );
     }
@@ -66,6 +73,8 @@ final class PublicRoleDefinition implements ApiModel
             'permissions' => $this->permissions,
             'created_on' => $this->createdOn,
             'description' => $this->description,
+            'own_organization' => $this->ownOrganization,
+            'sub_organizations' => $this->subOrganizations,
             'updated_on' => $this->updatedOn,
         ]);
     }

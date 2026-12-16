@@ -114,6 +114,15 @@ final class Endpoint
     public const CONTACTS_BY_CONTACT_ID_VERIFICATIONS_ATTEST = '/v1/contacts/{contact_id}/verifications/attest';
 
     /** GET, POST */
+    public const CUSTOM_FIELDS = '/v1/custom-fields';
+
+    /** POST */
+    public const CUSTOM_FIELDS_OBJECTS = '/v1/custom-fields/objects';
+
+    /** GET, PATCH, DELETE */
+    public const CUSTOM_FIELDS_BY_CUSTOM_FIELD_ID = '/v1/custom-fields/{custom_field_id}';
+
+    /** GET, POST */
     public const DNS = '/v1/dns';
 
     /** GET */

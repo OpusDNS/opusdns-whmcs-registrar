@@ -44,6 +44,11 @@ trait ServiceAccessors
         return new ContactService($this);
     }
 
+    public function customField(): CustomFieldService
+    {
+        return new CustomFieldService($this);
+    }
+
     public function dns(): DnsService
     {
         return new DnsService($this);

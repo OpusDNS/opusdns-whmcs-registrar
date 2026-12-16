@@ -15,4 +15,5 @@ enum DomainIncludeField: string
     case RENEWAL_PRICE = 'renewal_price';
     case CONNECTED_ACCOUNT = 'connected_account';
     case REGISTRANT_CHANGE = 'registrant_change';
+    case CUSTOM_FIELDS = 'custom_fields';
 }

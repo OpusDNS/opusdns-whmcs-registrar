@@ -39,7 +39,6 @@ final class Organization implements ApiModel
      * @param OrganizationStatus|string $status Status of the organization.
      * @param string|null $taxId Tax ID of the organization.
      * @param string|null $taxIdType Type of tax ID for the organization.
-     * @param string|null $taxRate Tax rate for the organization.
      * @param list<User>|null $users
      */
     public function __construct(
@@ -63,7 +62,6 @@ final class Organization implements ApiModel
         public readonly OrganizationStatus|string $status = OrganizationStatus::ACTIVE,
         public readonly ?string $taxId = null,
         public readonly ?string $taxIdType = null,
-        public readonly ?string $taxRate = null,
         public readonly ?array $users = null,
     ) {
     }
@@ -94,7 +92,6 @@ final class Organization implements ApiModel
             status: isset($data['status']) ? OrganizationStatus::tryFrom($data['status']) ?? $data['status'] : OrganizationStatus::ACTIVE,
             taxId: $data['tax_id'] ?? null,
             taxIdType: $data['tax_id_type'] ?? null,
-            taxRate: $data['tax_rate'] ?? null,
             users: isset($data['users']) ? array_map(static fn (array $item): User => User::fromArray($item), $data['users']) : null,
         );
     }
@@ -125,7 +122,6 @@ final class Organization implements ApiModel
             'status' => $this->status,
             'tax_id' => $this->taxId,
             'tax_id_type' => $this->taxIdType,
-            'tax_rate' => $this->taxRate,
             'users' => $this->users,
         ]);
     }

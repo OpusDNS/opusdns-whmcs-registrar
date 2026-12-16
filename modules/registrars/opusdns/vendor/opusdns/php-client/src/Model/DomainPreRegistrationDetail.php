@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace OpusDNS\Client\Model;
 
 use OpusDNS\Client\ApiModel;
+use OpusDNS\Client\Enum\Currency;
 use OpusDNS\Client\Enum\DomainContactType;
 use OpusDNS\Client\Enum\DomainPreRegistrationNeedsAction;
 use OpusDNS\Client\Enum\DomainPreRegistrationPhase;
@@ -42,23 +43,29 @@ final class DomainPreRegistrationDetail implements ApiModel
      * @param DomainPreRegistrationPhase|string $phase The launch phase the item is submitted in. Treat a value you
      *     do not know as a phase: phases can be added.
      * @param \DateTimeImmutable $phaseStartsOn When the phase opens
-     * @param bool $premium Whether the domain is premium; `price` is then the registry's premium price
+     * @param bool $premium Whether the domain is premium; `price` is then the premium price
      * @param DomainPreRegistrationPublicStage|string $stage Where the pre-registration stands. Treat a value you do
      *     not know as `requested`: stages can be added.
+     * @param string|null $domainId The registered domain, as on `GET /v1/domains/{domain_reference}`. Null until
+     *     `stage` is `registered`.
      * @param \DateTimeImmutable|null $eligibleFrom Priority Access: when the `matching_domain_*` code in
      *     `needs_action` clears
      * @param string|null $matchingDomain Priority Access (`limited_registration`): your domain whose registrant may
      *     pre-register this one, e.g. `acme.com` for `acme.web`
-     * @param string|null $newPrice With `price_changed` in `needs_action`: the price the funds would be held at now.
-     *     Send it as `expected_price` in a change of the item to confirm it.
+     * @param string|null $newPrice With `price_changed` in `needs_action`: the price the funds would be held at now,
+     *     in `new_price_currency`. Send it as `expected_price` in a change of the item to confirm it. `null` when
+     *     the current price is not known, or is not in the item's `currency` (your billing currency changed): send
+     *     the price you expect as `expected_price`.
+     * @param Currency|string|null $newPriceCurrency Currency of `new_price`: the item's `currency`
      * @param DomainPreRegistrationSignedMarkStatus|string|null $signedMarkStatus The SMD file validated against the
      *     Trademark Clearinghouse, for a phase with `smd_required`: `valid`, or `not_verified` while it could not be
      *     validated yet (the item is not held up, and the file is validated again within the hour; on the recheck, a
      *     file that did not change keeps its last result). Any other value says why the file is refused, with
      *     `signed_mark_invalid` in `needs_action`: `malformed`, `bad_signature`, `untrusted_issuer`, `cert_revoked`
      *     (its certificate is revoked), `revoked` (the SMD is revoked), `not_yet_valid` or `expired` (not valid now
-     *     or when the phase opens), `label_mismatch` (does not cover the domain's name). Null without an SMD file or
-     *     when the phase needs none. Values can be added: `needs_action` says whether the file holds the item up.
+     *     or, for a phase not open yet, when it opens), `label_mismatch` (does not cover the domain's name). Null
+     *     without an SMD file or when the phase needs none. Values can be added: `needs_action` says whether the
+     *     file holds the item up.
      */
     public function __construct(
         public readonly array $contacts,
@@ -71,9 +78,11 @@ final class DomainPreRegistrationDetail implements ApiModel
         public readonly \DateTimeImmutable $phaseStartsOn,
         public readonly bool $premium,
         public readonly DomainPreRegistrationPublicStage|string $stage,
+        public readonly ?string $domainId = null,
         public readonly ?\DateTimeImmutable $eligibleFrom = null,
         public readonly ?string $matchingDomain = null,
         public readonly ?string $newPrice = null,
+        public readonly Currency|string|null $newPriceCurrency = null,
         public readonly DomainPreRegistrationSignedMarkStatus|string|null $signedMarkStatus = null,
     ) {
     }
@@ -94,9 +103,11 @@ final class DomainPreRegistrationDetail implements ApiModel
             phaseStartsOn: new \DateTimeImmutable($data['phase_starts_on']),
             premium: $data['premium'],
             stage: DomainPreRegistrationPublicStage::tryFrom($data['stage']) ?? $data['stage'],
+            domainId: $data['domain_id'] ?? null,
             eligibleFrom: isset($data['eligible_from']) ? new \DateTimeImmutable($data['eligible_from']) : null,
             matchingDomain: $data['matching_domain'] ?? null,
             newPrice: $data['new_price'] ?? null,
+            newPriceCurrency: isset($data['new_price_currency']) ? Currency::tryFrom($data['new_price_currency']) ?? $data['new_price_currency'] : null,
             signedMarkStatus: isset($data['signed_mark_status']) ? DomainPreRegistrationSignedMarkStatus::tryFrom($data['signed_mark_status']) ?? $data['signed_mark_status'] : null,
         );
     }
@@ -117,9 +128,11 @@ final class DomainPreRegistrationDetail implements ApiModel
             'phase_starts_on' => $this->phaseStartsOn,
             'premium' => $this->premium,
             'stage' => $this->stage,
+            'domain_id' => $this->domainId,
             'eligible_from' => $this->eligibleFrom,
             'matching_domain' => $this->matchingDomain,
             'new_price' => $this->newPrice,
+            'new_price_currency' => $this->newPriceCurrency,
             'signed_mark_status' => $this->signedMarkStatus,
         ]);
     }
