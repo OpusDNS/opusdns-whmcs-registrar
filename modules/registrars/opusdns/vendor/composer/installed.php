@@ -3,7 +3,7 @@
         'name' => 'opusdns/whmcs-registrar-module',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => 'ccaa50e47ad220046e0eefad05276f490039207f',
+        'reference' => 'd9adc6ffd4cce5a0115cc3a20655a735caf40236',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -22,7 +22,7 @@
         'opusdns/whmcs-registrar-module' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => 'ccaa50e47ad220046e0eefad05276f490039207f',
+            'reference' => 'd9adc6ffd4cce5a0115cc3a20655a735caf40236',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
