@@ -54,8 +54,7 @@ final class DomainSearchService
      * to the marketplace domains as well, with `limit` capping them separately from the suggestions; the
      * organization's TLD restriction and `premium` do not apply to them. `meta.total` counts all items in
      * `results`, both entries of a domain included. Marketplace domains are best-effort and left out when
-     * the marketplace does not answer in time. They are only added for organizations billed in EUR; for
-     * others `marketplaces` is ignored.
+     * the marketplace does not answer in time.
      *
      * @param string $query The primary keyword or phrase for the domain search. A full domain name is always
      *     returned as the first result, with registry-checked availability.

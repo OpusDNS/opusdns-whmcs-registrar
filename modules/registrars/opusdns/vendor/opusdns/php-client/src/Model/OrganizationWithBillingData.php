@@ -29,6 +29,9 @@ final class OrganizationWithBillingData implements ApiModel
      * @param string|null $countryCode ISO 3166-1 alpha-2 country code, plus XK (Kosovo).
      * @param \DateTimeImmutable|null $createdOn The date/time the entry was created on
      * @param Currency|string|null $currency The currency used by the organization.
+     * @param list<CustomFieldResponse>|null $customFields The custom fields that apply to the organization's
+     *     domains, its own and its ancestors', in the same shape and order as the custom fields list (priority, key,
+     *     id)
      * @param string|null $defaultLocale Default locale for the organization.
      * @param \DateTimeImmutable|null $deletedOn The date/time the entry was deleted on
      * @param string|null $keycloakOrganizationId Keycloak organization id
@@ -39,7 +42,6 @@ final class OrganizationWithBillingData implements ApiModel
      * @param OrganizationStatus|string $status Status of the organization.
      * @param string|null $taxId Tax ID of the organization.
      * @param string|null $taxIdType Type of tax ID for the organization.
-     * @param string|null $taxRate Tax rate for the organization.
      * @param list<User>|null $users
      */
     public function __construct(
@@ -55,6 +57,7 @@ final class OrganizationWithBillingData implements ApiModel
         public readonly ?string $countryCode = null,
         public readonly ?\DateTimeImmutable $createdOn = null,
         public readonly Currency|string|null $currency = null,
+        public readonly ?array $customFields = null,
         public readonly ?string $defaultLocale = null,
         public readonly ?\DateTimeImmutable $deletedOn = null,
         public readonly ?string $keycloakOrganizationId = null,
@@ -65,7 +68,6 @@ final class OrganizationWithBillingData implements ApiModel
         public readonly OrganizationStatus|string $status = OrganizationStatus::ACTIVE,
         public readonly ?string $taxId = null,
         public readonly ?string $taxIdType = null,
-        public readonly ?string $taxRate = null,
         public readonly ?array $users = null,
     ) {
     }
@@ -88,6 +90,7 @@ final class OrganizationWithBillingData implements ApiModel
             countryCode: $data['country_code'] ?? null,
             createdOn: isset($data['created_on']) ? new \DateTimeImmutable($data['created_on']) : null,
             currency: isset($data['currency']) ? Currency::tryFrom($data['currency']) ?? $data['currency'] : null,
+            customFields: isset($data['custom_fields']) ? array_map(static fn (array $item): CustomFieldResponse => CustomFieldResponse::fromArray($item), $data['custom_fields']) : null,
             defaultLocale: $data['default_locale'] ?? null,
             deletedOn: isset($data['deleted_on']) ? new \DateTimeImmutable($data['deleted_on']) : null,
             keycloakOrganizationId: $data['keycloak_organization_id'] ?? null,
@@ -98,7 +101,6 @@ final class OrganizationWithBillingData implements ApiModel
             status: isset($data['status']) ? OrganizationStatus::tryFrom($data['status']) ?? $data['status'] : OrganizationStatus::ACTIVE,
             taxId: $data['tax_id'] ?? null,
             taxIdType: $data['tax_id_type'] ?? null,
-            taxRate: $data['tax_rate'] ?? null,
             users: isset($data['users']) ? array_map(static fn (array $item): User => User::fromArray($item), $data['users']) : null,
         );
     }
@@ -121,6 +123,7 @@ final class OrganizationWithBillingData implements ApiModel
             'country_code' => $this->countryCode,
             'created_on' => $this->createdOn,
             'currency' => $this->currency,
+            'custom_fields' => $this->customFields,
             'default_locale' => $this->defaultLocale,
             'deleted_on' => $this->deletedOn,
             'keycloak_organization_id' => $this->keycloakOrganizationId,
@@ -131,7 +134,6 @@ final class OrganizationWithBillingData implements ApiModel
             'status' => $this->status,
             'tax_id' => $this->taxId,
             'tax_id_type' => $this->taxIdType,
-            'tax_rate' => $this->taxRate,
             'users' => $this->users,
         ]);
     }

@@ -20,9 +20,10 @@ use OpusDNS\Client\Serializer;
 final class DomainPreRegistrationItemUpdate implements ApiModel
 {
     /**
-     * @param string|null $expectedPrice Confirms a new price: the item is priced again and the price must match, as
-     *     on creation. Left out, the item keeps the price it locked, unless another `phase` or `registration.period`
-     *     is priced again.
+     * @param string|null $expectedPrice Confirms a new price: the `new_price` of `price_changed`, sent without
+     *     another `phase` or `registration.period`, is locked as sent; any other price is priced again and must
+     *     match, as on creation. Left out, the item keeps the price it locked, unless another `phase` or
+     *     `registration.period` is priced again.
      * @param DomainPreRegistrationPhase|string|null $phase Another launch phase to submit in
      * @param DomainPreRegistrationRegistrationUpdate|null $registration The registration fields to change; the
      *     others keep their value

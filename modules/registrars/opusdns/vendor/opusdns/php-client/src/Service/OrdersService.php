@@ -94,9 +94,6 @@ final class OrdersService
      * Repeating a request with the same `idempotency_key` and body returns the original order with 200.
      * The same key with a different body is refused with 409.
      *
-     * Only organizations billed in EUR can order from a marketplace; others are refused with 403
-     * `ERROR_ORDER_CURRENCY_NOT_SUPPORTED`.
-     *
      * A marketplace order's price is reserved on the organization's account before the order is created;
      * billing's refusal (403 insufficient funds, 429 daily create limit) creates no order. A
      * pre-registration reserves nothing when created: its funds are held shortly before its launch phase
@@ -384,6 +381,20 @@ final class OrdersService
      * was registered or transferred to OpusDNS. Returns the order with the updated `needs_action`. An item
      * being processed at that moment is skipped (it is being checked). Check one domain with `POST
      * /v1/orders/{order_id}/items/{item_id}/recheck`.
+     *
+     * Unlike the hourly check, it also prices each item again. An item whose price changed since it was
+     * locked (e.g. the name became premium) needs action `price_changed`, with the price to confirm in
+     * `new_price` and `new_price_currency`: confirm it by sending that price as `expected_price` to `PATCH
+     * /v1/orders/{order_id}/items/{item_id}`, until the funds are held, when the price is checked again
+     * (`new_price` is null if the organization's billing currency changed since the order). A premium
+     * price that moved only with the exchange rate is not asked. An item waiting on a refused hold, e.g.
+     * for a price the hold named, is not priced again. An item that cannot be registered at that moment
+     * (e.g. the registry reports the domain taken) keeps its price and an earlier recheck's
+     * `price_changed` is withdrawn; one whose price cannot be found (e.g. a premium domain ordered for
+     * several years) keeps both. An item past its hold time is not priced: holding its funds checks the
+     * price. If the registry or pricing does not answer, the items are checked without a price: each keeps
+     * its price and any `price_changed`. 503 `ERROR_ORDER_SERVICE_UNAVAILABLE` means the TLD specification
+     * did not answer: retry after `Retry-After`.
      *
      * Other order types, and an order with no requested item whose phase is still ahead, cannot be checked
      * again (409 `ERROR_ORDER_NOT_RECHECKABLE`). 409 `ERROR_ORDER_ITEM_BUSY` means every requested item is

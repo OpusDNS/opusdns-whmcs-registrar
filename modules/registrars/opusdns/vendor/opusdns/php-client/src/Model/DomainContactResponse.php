@@ -18,9 +18,10 @@ final class DomainContactResponse implements ApiModel
     /**
      * @param string $contactId The contact id of the contact TypeID prefix: contact.
      * @param DomainContactType|string $contactType The type of contact
-     * @param array<string, string>|null $attributes Registry-specific attributes supplied inline for this contact in
-     *     this role. Omitted when the contact was submitted without inline attributes; attributes taken from a
-     *     linked contact attribute set are not reported here.
+     * @param array<string, string>|null $attributes Registry-specific attributes in use for this contact in this
+     *     role: the ones sent with the contact, else the ones from its linked contact attribute set, else the
+     *     registry's default. For an imported domain, the ones the registry reported. Omitted when the contact has
+     *     none.
      */
     public function __construct(
         public readonly string $contactId,

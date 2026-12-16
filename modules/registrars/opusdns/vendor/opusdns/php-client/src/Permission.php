@@ -77,6 +77,13 @@ final class Permission
         '/v1/contacts/{contact_id}/verification-cases' => ['GET' => ['contacts:read']],
         '/v1/contacts/{contact_id}/verifications' => ['GET' => ['contacts:read']],
         '/v1/contacts/{contact_id}/verifications/attest' => ['POST' => ['contacts:manage']],
+        '/v1/custom-fields' => ['GET' => ['custom_fields:read'], 'POST' => ['custom_fields:manage']],
+        '/v1/custom-fields/objects' => ['POST' => ['custom_fields:manage']],
+        '/v1/custom-fields/{custom_field_id}' => [
+            'GET' => ['custom_fields:read'],
+            'PATCH' => ['custom_fields:manage'],
+            'DELETE' => ['custom_fields:delete'],
+        ],
         '/v1/dns' => ['GET' => ['dns:read'], 'POST' => ['dns:manage']],
         '/v1/dns/domain-forwards' => ['GET' => ['dns:read']],
         '/v1/dns/email-forwards' => ['GET' => ['dns:read']],

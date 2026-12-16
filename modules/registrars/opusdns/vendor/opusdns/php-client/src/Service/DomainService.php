@@ -146,7 +146,15 @@ final class DomainService
      *     populates the `tags` (user tags) and `status_tags` fields, which are otherwise null; filtering by
      *     `tag_ids` or `status_tags` alone does not populate them. `connected_account` populates the
      *     `connected_account` field for domains held at an external registrar or on the organization's own registry
-     *     accreditation (AMS).
+     *     accreditation (AMS). `custom_fields` populates the `custom_fields` field with every custom field the
+     *     domain's owner sees and the domain's value for each; filtering by `custom_field` alone does not populate
+     *     it.
+     * @param list<string>|null $customField Filter by custom field value, as `<custom_field_id or key>:<text>`,
+     *     split at the first `:` so the text may contain more. A `string` or `text` field's value must contain the
+     *     text, a `select` field's value must equal it; surrounding spaces, case and accents are ignored and `%` and
+     *     `_` are not wildcards. A key names the organization's own field, otherwise the nearest ancestor's; a name
+     *     that is a custom field id is read as the id. Can be specified up to 5 times; a domain must match every
+     *     one.
      * @param string|null $xDatetimeFormat Deprecated: has no effect and will be removed from this specification on
      *     2026-11-12; the API keeps ignoring it if sent. Response datetimes are always normalized to UTC and
      *     serialized as RFC 3339 with a `Z` suffix.
@@ -188,12 +196,13 @@ final class DomainService
         ?array $accountType = null,
         AccountTypeFilterMode|string|null $accountTypeMode = null,
         ?array $include = null,
+        ?array $customField = null,
         ?string $xDatetimeFormat = null,
     ): PaginationDomainResponse {
         $response = $this->client->request(
             'GET',
             Endpoint::DOMAINS,
-            query: ['page' => $page, 'page_size' => $pageSize, 'sort_by' => $sortBy, 'sort_order' => $sortOrder, 'status_tags' => $statusTags, 'status_tag_mode' => $statusTagMode, 'tag_ids' => $tagIds, 'tag_mode' => $tagMode, 'has_tags' => $hasTags, 'name' => $name, 'search' => $search, 'tld' => $tld, 'sld' => $sld, 'nameserver' => $nameserver, 'transfer_lock' => $transferLock, 'read_only' => $readOnly, 'is_premium' => $isPremium, 'created_after' => $createdAfter, 'created_before' => $createdBefore, 'updated_after' => $updatedAfter, 'updated_before' => $updatedBefore, 'expires_after' => $expiresAfter, 'expires_before' => $expiresBefore, 'expires_in_30_days' => $expiresIn30Days, 'expires_in_60_days' => $expiresIn60Days, 'expires_in_90_days' => $expiresIn90Days, 'registered_after' => $registeredAfter, 'registered_before' => $registeredBefore, 'transferred_after' => $transferredAfter, 'transferred_before' => $transferredBefore, 'registry_statuses' => $registryStatuses, 'registrar_credential_id' => $registrarCredentialId, 'registrar' => $registrar, 'account_type' => $accountType, 'account_type_mode' => $accountTypeMode, 'include' => $include],
+            query: ['page' => $page, 'page_size' => $pageSize, 'sort_by' => $sortBy, 'sort_order' => $sortOrder, 'status_tags' => $statusTags, 'status_tag_mode' => $statusTagMode, 'tag_ids' => $tagIds, 'tag_mode' => $tagMode, 'has_tags' => $hasTags, 'name' => $name, 'search' => $search, 'tld' => $tld, 'sld' => $sld, 'nameserver' => $nameserver, 'transfer_lock' => $transferLock, 'read_only' => $readOnly, 'is_premium' => $isPremium, 'created_after' => $createdAfter, 'created_before' => $createdBefore, 'updated_after' => $updatedAfter, 'updated_before' => $updatedBefore, 'expires_after' => $expiresAfter, 'expires_before' => $expiresBefore, 'expires_in_30_days' => $expiresIn30Days, 'expires_in_60_days' => $expiresIn60Days, 'expires_in_90_days' => $expiresIn90Days, 'registered_after' => $registeredAfter, 'registered_before' => $registeredBefore, 'transferred_after' => $transferredAfter, 'transferred_before' => $transferredBefore, 'registry_statuses' => $registryStatuses, 'registrar_credential_id' => $registrarCredentialId, 'registrar' => $registrar, 'account_type' => $accountType, 'account_type_mode' => $accountTypeMode, 'include' => $include, 'custom_field' => $customField],
             headers: ['X-Datetime-Format' => $xDatetimeFormat],
         );
 
@@ -853,7 +862,8 @@ final class DomainService
      *     the `tags` and `status_tags` fields, which are otherwise null. `renewal_price` resolves the domain's
      *     renewal price. `connected_account` populates the `connected_account` field for domains held at an external
      *     registrar or on the organization's own registry accreditation (AMS). `registrant_change` populates the
-     *     `registrant_change` field with the change of registrant in progress.
+     *     `registrant_change` field with the change of registrant in progress. `custom_fields` populates the
+     *     `custom_fields` field with every custom field the domain's owner sees and the domain's value for each.
      * @param string|null $xDatetimeFormat Deprecated: has no effect and will be removed from this specification on
      *     2026-11-12; the API keeps ignoring it if sent. Response datetimes are always normalized to UTC and
      *     serialized as RFC 3339 with a `Z` suffix.
@@ -1079,11 +1089,9 @@ final class DomainService
     /**
      * Renew a domain
      *
-     * Extends the registration period of an existing domain. The renewal period is added to the current
-     * expiration date of the domain.
-     *
-     * For a domain held at another registrar, the renewal transfers the domain into OpusDNS and answers
-     * 202 before the transfer starts.
+     * Renews a domain for the given `period`, counted from `current_expiry_date`. Every domain gets the
+     * same answer. `status` tells whether the renewal is done (200) or still pending (202). `method` tells
+     * how the domain is renewed and who pays for it.
      *
      * Required permissions: domains:manage
      *

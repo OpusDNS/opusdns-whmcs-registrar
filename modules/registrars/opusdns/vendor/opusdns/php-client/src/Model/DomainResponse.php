@@ -36,6 +36,9 @@ final class DomainResponse implements ApiModel
      *     domains, for domains on operator-managed registry accounts, and when the connected account was deleted.
      * @param list<DomainContactResponse>|null $contacts The contacts of the domain
      * @param \DateTimeImmutable|null $createdOn The date/time the entry was created on
+     * @param list<ObjectCustomFieldResponse>|null $customFields Every custom field the domain's owner sees, by
+     *     priority, then key, each with the domain's value, null when it has none. Null unless
+     *     `include=custom_fields` is requested, or a create, transfer or update request sets `custom_fields`.
      * @param \DateTimeImmutable|null $deletedOn Deprecated, always null. For the date a deleted domain is removed
      *     for good, read `next_action_on` where `next_action_type` is `purge`; `canceled_on` is when it was deleted.
      * @param string|null $domainId TypeID prefix: domain.
@@ -94,6 +97,7 @@ final class DomainResponse implements ApiModel
         public readonly DomainRegistrarCredentialResponse|DomainAmsAccountResponse|null $connectedAccount = null,
         public readonly ?array $contacts = null,
         public readonly ?\DateTimeImmutable $createdOn = null,
+        public readonly ?array $customFields = null,
         public readonly ?\DateTimeImmutable $deletedOn = null,
         public readonly ?string $domainId = null,
         public readonly ?\DateTimeImmutable $expiresOn = null,
@@ -139,6 +143,7 @@ final class DomainResponse implements ApiModel
             connectedAccount: isset($data['connected_account']) ? Union::discriminate($data['connected_account'], 'type', ['ams' => DomainAmsAccountResponse::class, 'ras' => DomainRegistrarCredentialResponse::class]) : null,
             contacts: isset($data['contacts']) ? array_map(static fn (array $item): DomainContactResponse => DomainContactResponse::fromArray($item), $data['contacts']) : null,
             createdOn: isset($data['created_on']) ? new \DateTimeImmutable($data['created_on']) : null,
+            customFields: isset($data['custom_fields']) ? array_map(static fn (array $item): ObjectCustomFieldResponse => ObjectCustomFieldResponse::fromArray($item), $data['custom_fields']) : null,
             deletedOn: isset($data['deleted_on']) ? new \DateTimeImmutable($data['deleted_on']) : null,
             domainId: $data['domain_id'] ?? null,
             expiresOn: isset($data['expires_on']) ? new \DateTimeImmutable($data['expires_on']) : null,
@@ -184,6 +189,7 @@ final class DomainResponse implements ApiModel
             'connected_account' => $this->connectedAccount,
             'contacts' => $this->contacts,
             'created_on' => $this->createdOn,
+            'custom_fields' => $this->customFields,
             'deleted_on' => $this->deletedOn,
             'domain_id' => $this->domainId,
             'expires_on' => $this->expiresOn,

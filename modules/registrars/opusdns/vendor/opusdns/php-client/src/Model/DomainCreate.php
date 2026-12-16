@@ -38,8 +38,8 @@ final class DomainCreate implements ApiModel
      *     `DE_CONTACT_TYPE` = `REQUEST`. `.de` only. Boolean keys also accept `1` and `yes`. Written by the platform
      *     and rejected if supplied: `verification_required`, `promotion`, `promotion_eligibility`,
      *     `nor_id_declaration`, `nor_id_declaration_token`, `punktum_dk_tracking_no`, `domain_contact_attributes`,
-     *     `registry_reseller_id`. They are never returned under `attributes`; inline contact attributes surface on
-     *     the matching `contacts` entry instead. Derived from the signed `.no` applicant declaration and ignored if
+     *     `registry_reseller_id`. They are never returned under `attributes`; contact attributes surface on the
+     *     matching `contacts` entry instead. Derived from the signed `.no` applicant declaration and ignored if
      *     supplied on create: `nor_id_applicant_version`, `nor_id_applicant_accept_name`,
      *     `nor_id_applicant_accept_date`. On update, every registry stores the supplied attributes, and the update
      *     is not sent to the registry unless they store; a registry that rejects the change stores nothing. An empty
@@ -53,6 +53,9 @@ final class DomainCreate implements ApiModel
      * @param string|null $claimsNoticeAcceptanceHash During the claims phase domain names that match a trademark
      *     registered in the Trademark Clearinghouse require an acceptance by the registrant.
      * @param bool $createZone Create a zone for the domain on OpusDNS nameserver infrastructure
+     * @param list<CustomFieldInitialValue>|null $customFields Custom-field values, each validated for its field's
+     *     type; a field left out takes its default, and one sent with a null value stays empty. The request is
+     *     refused, naming the keys, when a required field would end up without a value.
      * @param string|null $expectedPrice Expected price for premium domain confirmation
      * @param list<Nameserver>|null $nameservers The name servers for the domain
      */
@@ -65,6 +68,7 @@ final class DomainCreate implements ApiModel
         public readonly ?string $authCode = null,
         public readonly ?string $claimsNoticeAcceptanceHash = null,
         public readonly bool $createZone = false,
+        public readonly ?array $customFields = null,
         public readonly ?string $expectedPrice = null,
         public readonly ?array $nameservers = null,
     ) {
@@ -84,6 +88,7 @@ final class DomainCreate implements ApiModel
             authCode: $data['auth_code'] ?? null,
             claimsNoticeAcceptanceHash: $data['claims_notice_acceptance_hash'] ?? null,
             createZone: $data['create_zone'] ?? false,
+            customFields: isset($data['custom_fields']) ? array_map(static fn (array $item): CustomFieldInitialValue => CustomFieldInitialValue::fromArray($item), $data['custom_fields']) : null,
             expectedPrice: $data['expected_price'] ?? null,
             nameservers: isset($data['nameservers']) ? array_map(static fn (array $item): Nameserver => Nameserver::fromArray($item), $data['nameservers']) : null,
         );
@@ -103,6 +108,7 @@ final class DomainCreate implements ApiModel
             'auth_code' => $this->authCode,
             'claims_notice_acceptance_hash' => $this->claimsNoticeAcceptanceHash,
             'create_zone' => $this->createZone,
+            'custom_fields' => $this->customFields,
             'expected_price' => $this->expectedPrice,
             'nameservers' => $this->nameservers,
         ]);

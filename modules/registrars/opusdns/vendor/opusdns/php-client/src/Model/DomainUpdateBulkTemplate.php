@@ -34,8 +34,8 @@ final class DomainUpdateBulkTemplate implements ApiModel
      *     `DE_CONTACT_TYPE` = `REQUEST`. `.de` only. Boolean keys also accept `1` and `yes`. Written by the platform
      *     and rejected if supplied: `verification_required`, `promotion`, `promotion_eligibility`,
      *     `nor_id_declaration`, `nor_id_declaration_token`, `punktum_dk_tracking_no`, `domain_contact_attributes`,
-     *     `registry_reseller_id`. They are never returned under `attributes`; inline contact attributes surface on
-     *     the matching `contacts` entry instead. Derived from the signed `.no` applicant declaration and ignored if
+     *     `registry_reseller_id`. They are never returned under `attributes`; contact attributes surface on the
+     *     matching `contacts` entry instead. Derived from the signed `.no` applicant declaration and ignored if
      *     supplied on create: `nor_id_applicant_version`, `nor_id_applicant_accept_name`,
      *     `nor_id_applicant_accept_date`. On update, every registry stores the supplied attributes, and the update
      *     is not sent to the registry unless they store; a registry that rejects the change stores nothing. An empty
@@ -46,6 +46,9 @@ final class DomainUpdateBulkTemplate implements ApiModel
      *     the three `nor_id_applicant_*` keys. `punktum_dk_terms_acceptance` and `internet_ee_registrant_agreement`
      *     stay settable for a registrant change but cannot be removed with an empty value.
      * @param array<string, list<ContactHandle>>|null $contacts The new contacts of the domain
+     * @param CustomFieldChanges|null $customFields Custom-field values to set or remove on every domain; an instance
+     *     naming the same field replaces the template's change to it. Refused when the batch is submitted if a
+     *     change fails to validate.
      * @param list<Nameserver>|null $nameservers The new name servers for the domain
      * @param RenewalMode|string|null $renewalMode The new renewal mode of the domain
      * @param StatusChanges|null $statusChanges Statuses to add or remove relative to current state
@@ -54,6 +57,7 @@ final class DomainUpdateBulkTemplate implements ApiModel
     public function __construct(
         public readonly ?array $attributes = null,
         public readonly ?array $contacts = null,
+        public readonly ?CustomFieldChanges $customFields = null,
         public readonly ?array $nameservers = null,
         public readonly RenewalMode|string|null $renewalMode = null,
         public readonly ?StatusChanges $statusChanges = null,
@@ -69,6 +73,7 @@ final class DomainUpdateBulkTemplate implements ApiModel
         return new self(
             attributes: isset($data['attributes']) ? (array) $data['attributes'] : null,
             contacts: isset($data['contacts']) ? array_map(static fn (array $value): array => array_map(static fn (array $item): ContactHandle => ContactHandle::fromArray($item), $value), (array) $data['contacts']) : null,
+            customFields: isset($data['custom_fields']) ? CustomFieldChanges::fromArray($data['custom_fields']) : null,
             nameservers: isset($data['nameservers']) ? array_map(static fn (array $item): Nameserver => Nameserver::fromArray($item), $data['nameservers']) : null,
             renewalMode: isset($data['renewal_mode']) ? RenewalMode::tryFrom($data['renewal_mode']) ?? $data['renewal_mode'] : null,
             statusChanges: isset($data['status_changes']) ? StatusChanges::fromArray($data['status_changes']) : null,
@@ -84,6 +89,7 @@ final class DomainUpdateBulkTemplate implements ApiModel
         return Serializer::normalize([
             'attributes' => $this->attributes === null ? null : ($this->attributes === [] ? new \stdClass() : $this->attributes),
             'contacts' => $this->contacts === null ? null : ($this->contacts === [] ? new \stdClass() : $this->contacts),
+            'custom_fields' => $this->customFields,
             'nameservers' => $this->nameservers,
             'renewal_mode' => $this->renewalMode,
             'status_changes' => $this->statusChanges,

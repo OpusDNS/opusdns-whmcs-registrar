@@ -29,6 +29,9 @@ final class UserProfile implements ApiModel
      * @param \DateTimeImmutable|null $createdOn The date/time the entry was created on
      * @param UserIdentityProvider|null $identityProvider The identity provider that manages the user or that the
      *     user signs in through
+     * @param OrganizationAccess|null $organizationAccess Where the user's role reaches in its organization: the
+     *     organization itself and which sub-organizations. A user with own_organization false should switch into one
+     *     of the sub-organizations.
      * @param string|null $organizationId The user's organization id TypeID prefix: organization.
      * @param list<string>|null $permissions
      * @param string|null $phone The user's phone number
@@ -48,6 +51,7 @@ final class UserProfile implements ApiModel
         public readonly ?\DateTimeImmutable $createdOn = null,
         public readonly ?UserIdentityProvider $identityProvider = null,
         public readonly ?UserOrganizationMeta $organization = null,
+        public readonly ?OrganizationAccess $organizationAccess = null,
         public readonly ?string $organizationId = null,
         public readonly ?array $permissions = null,
         public readonly ?string $phone = null,
@@ -74,6 +78,7 @@ final class UserProfile implements ApiModel
             createdOn: isset($data['created_on']) ? new \DateTimeImmutable($data['created_on']) : null,
             identityProvider: isset($data['identity_provider']) ? UserIdentityProvider::fromArray($data['identity_provider']) : null,
             organization: isset($data['organization']) ? UserOrganizationMeta::fromArray($data['organization']) : null,
+            organizationAccess: isset($data['organization_access']) ? OrganizationAccess::fromArray($data['organization_access']) : null,
             organizationId: $data['organization_id'] ?? null,
             permissions: $data['permissions'] ?? null,
             phone: $data['phone'] ?? null,
@@ -100,6 +105,7 @@ final class UserProfile implements ApiModel
             'created_on' => $this->createdOn,
             'identity_provider' => $this->identityProvider,
             'organization' => $this->organization,
+            'organization_access' => $this->organizationAccess,
             'organization_id' => $this->organizationId,
             'permissions' => $this->permissions,
             'phone' => $this->phone,

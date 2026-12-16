@@ -17,12 +17,15 @@ final class InternetXCredentials implements ApiModel
     /**
      * @param string $password Password at the registrar
      * @param string $username User name at the registrar
+     * @param bool $allowWhoisPrivacyOff When transfer-on-renew is enabled, allow OpusDNS to turn off a domain's
+     *     WHOIS privacy at InterNetX so the transfer can go through
      * @param int $context Your AutoDNS context; keep 4 unless your account uses another
      * @param bool $includeSubAccounts Also sync the domains, zones and contacts of the account's sub-accounts
      */
     public function __construct(
         public readonly string $password,
         public readonly string $username,
+        public readonly bool $allowWhoisPrivacyOff = false,
         public readonly int $context = 4,
         public readonly bool $includeSubAccounts = false,
     ) {
@@ -36,6 +39,7 @@ final class InternetXCredentials implements ApiModel
         return new self(
             password: $data['password'],
             username: $data['username'],
+            allowWhoisPrivacyOff: $data['allow_whois_privacy_off'] ?? false,
             context: $data['context'] ?? 4,
             includeSubAccounts: $data['include_sub_accounts'] ?? false,
         );
@@ -49,6 +53,7 @@ final class InternetXCredentials implements ApiModel
         return Serializer::normalize([
             'password' => $this->password,
             'username' => $this->username,
+            'allow_whois_privacy_off' => $this->allowWhoisPrivacyOff,
             'context' => $this->context,
             'include_sub_accounts' => $this->includeSubAccounts,
         ]);

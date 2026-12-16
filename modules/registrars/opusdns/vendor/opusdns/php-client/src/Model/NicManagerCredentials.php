@@ -17,7 +17,7 @@ final class NicManagerCredentials implements ApiModel
     /**
      * @param string $password Password at the registrar
      * @param string $username User name at the registrar
-     * @param string|null $otp Auth token, if your NicManager account requires one
+     * @param string|null $otp Not supported; leave empty
      */
     public function __construct(
         public readonly string $password,
