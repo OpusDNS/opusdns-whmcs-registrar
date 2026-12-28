@@ -40,10 +40,13 @@ final class BrandingDesignSwatches implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'dark' => $this->dark === null ? null : ($this->dark === [] ? new \stdClass() : $this->dark),
-            'light' => $this->light === null ? null : ($this->light === [] ? new \stdClass() : $this->light),
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'dark' => $this->dark === null ? null : ($this->dark === [] ? new \stdClass() : $this->dark),
+                'light' => $this->light === null ? null : ($this->light === [] ? new \stdClass() : $this->light),
+            ],
+        );
     }
 
     /**

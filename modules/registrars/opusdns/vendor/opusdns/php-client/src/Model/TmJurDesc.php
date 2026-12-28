@@ -43,10 +43,13 @@ final class TmJurDesc implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'description' => $this->description,
-            'jur_cc' => $this->jurCc,
-        ]);
+        return Serializer::object(
+            required: [
+                'description' => $this->description,
+                'jur_cc' => $this->jurCc,
+            ],
+            optional: [],
+        );
     }
 
     /**

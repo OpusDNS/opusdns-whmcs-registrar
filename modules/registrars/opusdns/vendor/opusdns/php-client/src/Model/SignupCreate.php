@@ -46,12 +46,16 @@ final class SignupCreate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'organization' => $this->organization,
-            'user' => $this->user,
-            'agreements' => $this->agreements,
-            'terms_of_service' => $this->termsOfService,
-        ]);
+        return Serializer::object(
+            required: [
+                'organization' => $this->organization,
+                'user' => $this->user,
+            ],
+            optional: [
+                'agreements' => $this->agreements,
+                'terms_of_service' => $this->termsOfService,
+            ],
+        );
     }
 
     /**

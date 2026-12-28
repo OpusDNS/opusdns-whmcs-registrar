@@ -46,13 +46,17 @@ final class ValidationError implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'loc' => $this->loc,
-            'msg' => $this->msg,
-            'type' => $this->type,
-            'ctx' => $this->ctx === null ? null : ($this->ctx === [] ? new \stdClass() : $this->ctx),
-            'input' => $this->input,
-        ]);
+        return Serializer::object(
+            required: [
+                'loc' => $this->loc,
+                'msg' => $this->msg,
+                'type' => $this->type,
+            ],
+            optional: [
+                'ctx' => $this->ctx === null ? null : ($this->ctx === [] ? new \stdClass() : $this->ctx),
+                'input' => $this->input,
+            ],
+        );
     }
 
     /**

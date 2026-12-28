@@ -60,7 +60,10 @@ final class WhitelabelService
     /**
      * Buy the organization's whitelabel branding (base or plus tier)
      *
-     * Required permissions: whitelabel_branding:manage
+     * Needs `dns:manage` as well as `whitelabel_branding:manage`: onboarding creates the customer's zone
+     * when `create_zone` asks for it.
+     *
+     * Required permissions: dns:manage, whitelabel_branding:manage
      *
      * @param WhitelabelBaseCreate|WhitelabelPlusCreate|array<string, mixed> $body
      * @param string|null $xDatetimeFormat Deprecated: has no effect and will be removed from this specification on
@@ -84,7 +87,11 @@ final class WhitelabelService
     /**
      * Change the organization's whitelabel branding config (relabel / enable / renewal mode)
      *
-     * Required permissions: whitelabel_branding:manage
+     * Needs `dns:manage` as well as `whitelabel_branding:manage`, whatever the change: a new label or
+     * `enabled` re-runs onboarding, which creates the customer's zone when the config's `create_zone` asks
+     * for it.
+     *
+     * Required permissions: dns:manage, whitelabel_branding:manage
      *
      * @param WhitelabelBrandingPatch|array<string, mixed> $body
      * @param string|null $xDatetimeFormat Deprecated: has no effect and will be removed from this specification on
@@ -285,7 +292,10 @@ final class WhitelabelService
     /**
      * Re-run onboarding for the organization's whitelabel branding config
      *
-     * Required permissions: whitelabel_branding:manage
+     * Needs `dns:manage` as well as `whitelabel_branding:manage`: onboarding creates the customer's zone
+     * when the config's `create_zone` asks for it, also when the request does not send it.
+     *
+     * Required permissions: dns:manage, whitelabel_branding:manage
      *
      * @param WhitelabelBrandingRecheck|array<string, mixed>|null $body
      * @param string|null $xDatetimeFormat Deprecated: has no effect and will be removed from this specification on
@@ -309,7 +319,10 @@ final class WhitelabelService
     /**
      * Restore a terminated whitelabel (re-enable and reprovision from the preserved state)
      *
-     * Required permissions: whitelabel_branding:manage
+     * Needs `dns:manage` as well as `whitelabel_branding:manage`: the restore re-runs onboarding, which
+     * creates the customer's zone when the config's `create_zone` asks for it.
+     *
+     * Required permissions: dns:manage, whitelabel_branding:manage
      *
      * @param string|null $xDatetimeFormat Deprecated: has no effect and will be removed from this specification on
      *     2026-11-12; the API keeps ignoring it if sent. Response datetimes are always normalized to UTC and
@@ -329,7 +342,10 @@ final class WhitelabelService
     /**
      * Upgrade the whitelabel to the plus tier (served on the customer's own domain)
      *
-     * Required permissions: whitelabel_branding:manage
+     * Needs `dns:manage` as well as `whitelabel_branding:manage`: onboarding creates the customer's zone
+     * when `create_zone` asks for it.
+     *
+     * Required permissions: dns:manage, whitelabel_branding:manage
      *
      * @param WhitelabelUpgradeToPlus|array<string, mixed> $body
      * @param string|null $xDatetimeFormat Deprecated: has no effect and will be removed from this specification on

@@ -44,12 +44,15 @@ final class DnsRrsetCreate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'name' => $this->name,
-            'records' => $this->records,
-            'ttl' => $this->ttl,
-            'type' => $this->type,
-        ]);
+        return Serializer::object(
+            required: [
+                'name' => $this->name,
+                'records' => $this->records,
+                'ttl' => $this->ttl,
+                'type' => $this->type,
+            ],
+            optional: [],
+        );
     }
 
     /**

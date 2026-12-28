@@ -15,7 +15,6 @@ enum DomainAttributeKey: string
     case MUSIC_REGISTRANT_ATTESTATION = 'music_registrant_attestation';
     case NIC_IT_COMPLIANCE_CONFIRMATION = 'nic_it_compliance_confirmation';
     case TRAVEL_INDUSTRY_ACKNOWLEDGEMENT = 'travel_industry_acknowledgement';
-    case VERIFICATION_REQUIRED = 'verification_required';
     case DE_GENERAL_REQUEST_CONTACT = 'de_general_request_contact';
     case DE_ABUSE_CONTACT = 'de_abuse_contact';
     case NOR_ID_APPLICANT_VERSION = 'nor_id_applicant_version';

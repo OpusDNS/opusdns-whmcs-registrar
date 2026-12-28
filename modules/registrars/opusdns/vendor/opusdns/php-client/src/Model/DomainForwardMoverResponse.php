@@ -53,14 +53,17 @@ final class DomainForwardMoverResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'change' => $this->change,
-            'domain' => $this->domain,
-            'organization_id' => $this->organizationId,
-            'previous_total_visits' => $this->previousTotalVisits,
-            'total_visits' => $this->totalVisits,
-            'change_ratio' => $this->changeRatio,
-        ]);
+        return Serializer::object(
+            required: [
+                'change' => $this->change,
+                'domain' => $this->domain,
+                'organization_id' => $this->organizationId,
+                'previous_total_visits' => $this->previousTotalVisits,
+                'total_visits' => $this->totalVisits,
+                'change_ratio' => $this->changeRatio,
+            ],
+            optional: [],
+        );
     }
 
     /**

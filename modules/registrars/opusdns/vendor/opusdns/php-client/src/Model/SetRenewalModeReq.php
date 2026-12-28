@@ -39,9 +39,12 @@ final class SetRenewalModeReq implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'renewal_mode' => $this->renewalMode,
-        ]);
+        return Serializer::object(
+            required: [
+                'renewal_mode' => $this->renewalMode,
+            ],
+            optional: [],
+        );
     }
 
     /**

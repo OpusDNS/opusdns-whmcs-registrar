@@ -66,17 +66,21 @@ final class VanityNsCheckResultDTO implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'confidence' => $this->confidence,
-            'detail' => $this->detail,
-            'id' => $this->id,
-            'label' => $this->label,
-            'severity' => $this->severity,
-            'source' => $this->source,
-            'status' => $this->status,
-            'observed' => $this->observed === null ? null : ($this->observed === [] ? new \stdClass() : $this->observed),
-            'remediation' => $this->remediation,
-        ]);
+        return Serializer::object(
+            required: [
+                'confidence' => $this->confidence,
+                'detail' => $this->detail,
+                'id' => $this->id,
+                'label' => $this->label,
+                'severity' => $this->severity,
+                'source' => $this->source,
+                'status' => $this->status,
+            ],
+            optional: [
+                'observed' => $this->observed === null ? null : ($this->observed === [] ? new \stdClass() : $this->observed),
+                'remediation' => $this->remediation,
+            ],
+        );
     }
 
     /**

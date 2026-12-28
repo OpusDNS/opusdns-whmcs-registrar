@@ -40,10 +40,14 @@ final class ContactHandle implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'contact_id' => $this->contactId,
-            'attributes' => $this->attributes === null ? null : ($this->attributes === [] ? new \stdClass() : $this->attributes),
-        ]);
+        return Serializer::object(
+            required: [
+                'contact_id' => $this->contactId,
+            ],
+            optional: [
+                'attributes' => $this->attributes === null ? null : ($this->attributes === [] ? new \stdClass() : $this->attributes),
+            ],
+        );
     }
 
     /**

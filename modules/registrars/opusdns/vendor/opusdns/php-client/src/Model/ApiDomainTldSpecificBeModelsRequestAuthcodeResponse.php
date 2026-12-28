@@ -46,11 +46,15 @@ final class ApiDomainTldSpecificBeModelsRequestAuthcodeResponse implements ApiMo
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'name' => $this->name,
-            'success' => $this->success,
-            'detail' => $this->detail,
-        ]);
+        return Serializer::object(
+            required: [
+                'name' => $this->name,
+                'success' => $this->success,
+            ],
+            optional: [
+                'detail' => $this->detail,
+            ],
+        );
     }
 
     /**

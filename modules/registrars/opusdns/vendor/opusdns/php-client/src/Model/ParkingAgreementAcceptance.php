@@ -46,11 +46,14 @@ final class ParkingAgreementAcceptance implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'accepted' => $this->accepted,
-            'url' => $this->url,
-            'version' => $this->version,
-        ]);
+        return Serializer::object(
+            required: [
+                'accepted' => $this->accepted,
+                'url' => $this->url,
+                'version' => $this->version,
+            ],
+            optional: [],
+        );
     }
 
     /**

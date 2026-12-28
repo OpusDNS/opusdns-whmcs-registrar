@@ -48,16 +48,19 @@ final class JobCountsByStatus implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'blocked' => $this->blocked,
-            'canceled' => $this->canceled,
-            'dead_letter' => $this->deadLetter,
-            'failed' => $this->failed,
-            'paused' => $this->paused,
-            'queued' => $this->queued,
-            'running' => $this->running,
-            'succeeded' => $this->succeeded,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'blocked' => $this->blocked,
+                'canceled' => $this->canceled,
+                'dead_letter' => $this->deadLetter,
+                'failed' => $this->failed,
+                'paused' => $this->paused,
+                'queued' => $this->queued,
+                'running' => $this->running,
+                'succeeded' => $this->succeeded,
+            ],
+        );
     }
 
     /**

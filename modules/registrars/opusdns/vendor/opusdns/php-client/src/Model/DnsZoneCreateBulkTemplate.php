@@ -41,10 +41,13 @@ final class DnsZoneCreateBulkTemplate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'dnssec_status' => $this->dnssecStatus,
-            'rrsets' => $this->rrsets,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'dnssec_status' => $this->dnssecStatus,
+                'rrsets' => $this->rrsets,
+            ],
+        );
     }
 
     /**

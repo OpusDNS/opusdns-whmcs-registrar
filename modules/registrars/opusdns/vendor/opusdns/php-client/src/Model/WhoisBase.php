@@ -37,9 +37,12 @@ final class WhoisBase implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'whois_server' => $this->whoisServer,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'whois_server' => $this->whoisServer,
+            ],
+        );
     }
 
     /**

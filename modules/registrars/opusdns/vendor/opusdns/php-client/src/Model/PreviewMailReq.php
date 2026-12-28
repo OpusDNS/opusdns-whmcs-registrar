@@ -45,11 +45,15 @@ final class PreviewMailReq implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'language_code' => $this->languageCode,
-            'template_name' => $this->templateName,
-            'branding_document' => $this->brandingDocument,
-        ]);
+        return Serializer::object(
+            required: [
+                'language_code' => $this->languageCode,
+                'template_name' => $this->templateName,
+            ],
+            optional: [
+                'branding_document' => $this->brandingDocument,
+            ],
+        );
     }
 
     /**

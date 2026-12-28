@@ -38,9 +38,12 @@ final class NorIdDeclarationConfirmRequest implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'accept_name' => $this->acceptName,
-        ]);
+        return Serializer::object(
+            required: [
+                'accept_name' => $this->acceptName,
+            ],
+            optional: [],
+        );
     }
 
     /**

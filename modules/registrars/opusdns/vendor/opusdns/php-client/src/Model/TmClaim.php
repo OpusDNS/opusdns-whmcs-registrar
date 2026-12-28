@@ -58,15 +58,19 @@ final class TmClaim implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'goods_and_services' => $this->goodsAndServices,
-            'holders' => $this->holders,
-            'jur_desc' => $this->jurDesc,
-            'mark_name' => $this->markName,
-            'class_descs' => $this->classDescs,
-            'contacts' => $this->contacts,
-            'not_exact_match' => $this->notExactMatch,
-        ]);
+        return Serializer::object(
+            required: [
+                'goods_and_services' => $this->goodsAndServices,
+                'holders' => $this->holders,
+                'jur_desc' => $this->jurDesc,
+                'mark_name' => $this->markName,
+            ],
+            optional: [
+                'class_descs' => $this->classDescs,
+                'contacts' => $this->contacts,
+                'not_exact_match' => $this->notExactMatch,
+            ],
+        );
     }
 
     /**

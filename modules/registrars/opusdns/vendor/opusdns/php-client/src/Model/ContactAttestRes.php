@@ -37,9 +37,12 @@ final class ContactAttestRes implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'verifications' => $this->verifications,
-        ]);
+        return Serializer::object(
+            required: [
+                'verifications' => $this->verifications,
+            ],
+            optional: [],
+        );
     }
 
     /**

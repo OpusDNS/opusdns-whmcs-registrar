@@ -47,12 +47,16 @@ final class DnsZoneCreatePayloadData implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'name' => $this->name,
-            'dnssec_status' => $this->dnssecStatus,
-            'rrsets' => $this->rrsets,
-            'vanity_nameserver_set_id' => $this->vanityNameserverSetId,
-        ]);
+        return Serializer::object(
+            required: [
+                'name' => $this->name,
+            ],
+            optional: [
+                'dnssec_status' => $this->dnssecStatus,
+                'rrsets' => $this->rrsets,
+                'vanity_nameserver_set_id' => $this->vanityNameserverSetId,
+            ],
+        );
     }
 
     /**

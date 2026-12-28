@@ -45,13 +45,17 @@ final class ContactAttestVerificationReq implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'attestation_reference' => $this->attestationReference,
-            'claim' => $this->claim,
-            'method' => $this->method,
-            'proof' => $this->proof,
-            'eid' => $this->eid,
-        ]);
+        return Serializer::object(
+            required: [
+                'attestation_reference' => $this->attestationReference,
+                'claim' => $this->claim,
+                'method' => $this->method,
+                'proof' => $this->proof,
+            ],
+            optional: [
+                'eid' => $this->eid,
+            ],
+        );
     }
 
     /**

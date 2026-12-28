@@ -50,12 +50,16 @@ final class ApiDomainTldSpecificCzModelsRequestAuthcodeResponse implements ApiMo
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'name' => $this->name,
-            'success' => $this->success,
-            'detail' => $this->detail,
-            'recipients' => $this->recipients,
-        ]);
+        return Serializer::object(
+            required: [
+                'name' => $this->name,
+                'success' => $this->success,
+            ],
+            optional: [
+                'detail' => $this->detail,
+                'recipients' => $this->recipients,
+            ],
+        );
     }
 
     /**

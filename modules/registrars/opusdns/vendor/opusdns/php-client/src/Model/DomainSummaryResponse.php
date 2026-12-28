@@ -40,10 +40,13 @@ final class DomainSummaryResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'domains' => $this->domains,
-            'organization_id' => $this->organizationId,
-        ]);
+        return Serializer::object(
+            required: [
+                'domains' => $this->domains,
+                'organization_id' => $this->organizationId,
+            ],
+            optional: [],
+        );
     }
 
     /**

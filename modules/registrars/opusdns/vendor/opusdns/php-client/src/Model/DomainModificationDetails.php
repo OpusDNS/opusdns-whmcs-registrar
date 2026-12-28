@@ -15,8 +15,8 @@ use OpusDNS\Client\Serializer;
 /**
  * The outcome of one part of an update that completed after the request was answered with 202.
  *
- * One event per part, each carrying the request id the 202 returned, so an update made of several
- * parts reports each one without the shape changing.
+ * One event per part, each carrying the id of the job that followed the update as `request_id`, so an
+ * update made of several parts reports each one without the shape changing.
  */
 final class DomainModificationDetails implements ApiModel
 {
@@ -44,11 +44,15 @@ final class DomainModificationDetails implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'part' => $this->part,
-            'request_id' => $this->requestId,
-            'detail_type' => $this->detailType,
-        ]);
+        return Serializer::object(
+            required: [
+                'part' => $this->part,
+                'request_id' => $this->requestId,
+            ],
+            optional: [
+                'detail_type' => $this->detailType,
+            ],
+        );
     }
 
     /**

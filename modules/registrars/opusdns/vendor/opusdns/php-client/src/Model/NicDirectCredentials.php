@@ -37,9 +37,12 @@ final class NicDirectCredentials implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'user_id' => $this->userId,
-        ]);
+        return Serializer::object(
+            required: [
+                'user_id' => $this->userId,
+            ],
+            optional: [],
+        );
     }
 
     /**

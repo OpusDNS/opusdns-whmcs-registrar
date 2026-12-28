@@ -43,11 +43,15 @@ final class DnsRecordResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'rdata' => $this->rdata,
-            'protected' => $this->protected,
-            'protected_reason' => $this->protectedReason,
-        ]);
+        return Serializer::object(
+            required: [
+                'rdata' => $this->rdata,
+            ],
+            optional: [
+                'protected' => $this->protected,
+                'protected_reason' => $this->protectedReason,
+            ],
+        );
     }
 
     /**

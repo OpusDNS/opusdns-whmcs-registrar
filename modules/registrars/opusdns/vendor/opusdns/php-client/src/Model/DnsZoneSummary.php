@@ -40,10 +40,14 @@ final class DnsZoneSummary implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'total_zones' => $this->totalZones,
-            'zones_by_dnssec' => $this->zonesByDnssec === null ? null : ($this->zonesByDnssec === [] ? new \stdClass() : $this->zonesByDnssec),
-        ]);
+        return Serializer::object(
+            required: [
+                'total_zones' => $this->totalZones,
+            ],
+            optional: [
+                'zones_by_dnssec' => $this->zonesByDnssec === null ? null : ($this->zonesByDnssec === [] ? new \stdClass() : $this->zonesByDnssec),
+            ],
+        );
     }
 
     /**

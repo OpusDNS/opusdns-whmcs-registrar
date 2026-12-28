@@ -46,12 +46,16 @@ final class JobBatchRetryResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'batch_id' => $this->batchId,
-            'retried_count' => $this->retriedCount,
-            'blocked_count' => $this->blockedCount,
-            'queued_count' => $this->queuedCount,
-        ]);
+        return Serializer::object(
+            required: [
+                'batch_id' => $this->batchId,
+                'retried_count' => $this->retriedCount,
+            ],
+            optional: [
+                'blocked_count' => $this->blockedCount,
+                'queued_count' => $this->queuedCount,
+            ],
+        );
     }
 
     /**

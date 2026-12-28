@@ -37,9 +37,12 @@ final class DomainForwardPatchOps implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'ops' => $this->ops,
-        ]);
+        return Serializer::object(
+            required: [
+                'ops' => $this->ops,
+            ],
+            optional: [],
+        );
     }
 
     /**

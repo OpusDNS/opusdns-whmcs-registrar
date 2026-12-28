@@ -37,9 +37,12 @@ final class ListBrandingAssetsResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'assets' => $this->assets,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'assets' => $this->assets,
+            ],
+        );
     }
 
     /**

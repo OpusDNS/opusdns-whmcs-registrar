@@ -32,19 +32,19 @@ final class DomainCreateBulkInstance implements ApiModel
      *     `punktum_dk_terms_acceptance`: `true`. `.dk` registration and registrant change. -
      *     `de_general_request_contact`, `de_abuse_contact`: id of a contact whose `.de` attribute set has
      *     `DE_CONTACT_TYPE` = `REQUEST`. `.de` only. Boolean keys also accept `1` and `yes`. Written by the platform
-     *     and rejected if supplied: `verification_required`, `promotion`, `promotion_eligibility`,
-     *     `nor_id_declaration`, `nor_id_declaration_token`, `punktum_dk_tracking_no`, `domain_contact_attributes`,
-     *     `registry_reseller_id`. They are never returned under `attributes`; contact attributes surface on the
-     *     matching `contacts` entry instead. Derived from the signed `.no` applicant declaration and ignored if
-     *     supplied on create: `nor_id_applicant_version`, `nor_id_applicant_accept_name`,
-     *     `nor_id_applicant_accept_date`. On update, every registry stores the supplied attributes, and the update
-     *     is not sent to the registry unless they store; a registry that rejects the change stores nothing. An empty
-     *     value removes the stored attribute, except for `auto_renew_period`, whose only accepted values are
-     *     `monthly` and `yearly`. `.dk` also reads `punktum_dk_terms_acceptance` to confirm a registrant change. An
-     *     update cannot change what the registrant accepted at registration, so these are rejected on update:
-     *     `music_registrant_attestation`, `nic_it_compliance_confirmation`, `travel_industry_acknowledgement` and
-     *     the three `nor_id_applicant_*` keys. `punktum_dk_terms_acceptance` and `internet_ee_registrant_agreement`
-     *     stay settable for a registrant change but cannot be removed with an empty value.
+     *     and rejected if supplied: `promotion`, `promotion_eligibility`, `nor_id_declaration`,
+     *     `nor_id_declaration_token`, `punktum_dk_tracking_no`, `domain_contact_attributes`, `registry_reseller_id`.
+     *     They are never returned under `attributes`; contact attributes surface on the matching `contacts` entry
+     *     instead. Derived from the signed `.no` applicant declaration and ignored if supplied on create:
+     *     `nor_id_applicant_version`, `nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`. On update,
+     *     every registry stores the supplied attributes, and the update is not sent to the registry unless they
+     *     store; a registry that rejects the change stores nothing. An empty value removes the stored attribute,
+     *     except for `auto_renew_period`, whose only accepted values are `monthly` and `yearly`. `.dk` also reads
+     *     `punktum_dk_terms_acceptance` to confirm a registrant change. An update cannot change what the registrant
+     *     accepted at registration, so these are rejected on update: `music_registrant_attestation`,
+     *     `nic_it_compliance_confirmation`, `travel_industry_acknowledgement` and the three `nor_id_applicant_*`
+     *     keys. `punktum_dk_terms_acceptance` and `internet_ee_registrant_agreement` stay settable for a registrant
+     *     change but cannot be removed with an empty value.
      * @param string|null $authCode Override auth code for this domain
      * @param array<string, list<ContactHandle>>|null $contacts Override contacts for this domain
      * @param bool|null $createZone Override create_zone for this domain
@@ -94,18 +94,22 @@ final class DomainCreateBulkInstance implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'name' => $this->name,
-            'attributes' => $this->attributes === null ? null : ($this->attributes === [] ? new \stdClass() : $this->attributes),
-            'auth_code' => $this->authCode,
-            'contacts' => $this->contacts === null ? null : ($this->contacts === [] ? new \stdClass() : $this->contacts),
-            'create_zone' => $this->createZone,
-            'custom_fields' => $this->customFields,
-            'expected_price' => $this->expectedPrice,
-            'nameservers' => $this->nameservers,
-            'period' => $this->period,
-            'renewal_mode' => $this->renewalMode,
-        ]);
+        return Serializer::object(
+            required: [
+                'name' => $this->name,
+            ],
+            optional: [
+                'attributes' => $this->attributes === null ? null : ($this->attributes === [] ? new \stdClass() : $this->attributes),
+                'auth_code' => $this->authCode,
+                'contacts' => $this->contacts === null ? null : ($this->contacts === [] ? new \stdClass() : $this->contacts),
+                'create_zone' => $this->createZone,
+                'custom_fields' => $this->customFields,
+                'expected_price' => $this->expectedPrice,
+                'nameservers' => $this->nameservers,
+                'period' => $this->period,
+                'renewal_mode' => $this->renewalMode,
+            ],
+        );
     }
 
     /**

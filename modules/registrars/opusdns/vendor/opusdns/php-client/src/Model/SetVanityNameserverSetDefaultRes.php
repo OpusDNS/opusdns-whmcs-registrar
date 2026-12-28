@@ -38,9 +38,12 @@ final class SetVanityNameserverSetDefaultRes implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'vanity_nameserver_set' => $this->vanityNameserverSet,
-        ]);
+        return Serializer::object(
+            required: [
+                'vanity_nameserver_set' => $this->vanityNameserverSet,
+            ],
+            optional: [],
+        );
     }
 
     /**

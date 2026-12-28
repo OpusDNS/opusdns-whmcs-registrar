@@ -42,11 +42,14 @@ final class EmailForwardAlias implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'alias' => $this->alias,
-            'email_forward_alias_id' => $this->emailForwardAliasId,
-            'forward_to' => $this->forwardTo,
-        ]);
+        return Serializer::object(
+            required: [
+                'alias' => $this->alias,
+                'email_forward_alias_id' => $this->emailForwardAliasId,
+                'forward_to' => $this->forwardTo,
+            ],
+            optional: [],
+        );
     }
 
     /**

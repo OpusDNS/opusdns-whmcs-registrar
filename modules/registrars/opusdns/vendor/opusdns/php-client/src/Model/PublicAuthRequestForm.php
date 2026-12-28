@@ -44,11 +44,14 @@ final class PublicAuthRequestForm implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'client_id' => $this->clientId,
-            'client_secret' => $this->clientSecret,
-            'grant_type' => $this->grantType,
-        ]);
+        return Serializer::object(
+            required: [
+                'client_id' => $this->clientId,
+                'client_secret' => $this->clientSecret,
+                'grant_type' => $this->grantType,
+            ],
+            optional: [],
+        );
     }
 
     /**

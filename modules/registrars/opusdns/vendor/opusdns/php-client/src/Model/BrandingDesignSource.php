@@ -45,13 +45,16 @@ final class BrandingDesignSource implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'kind' => $this->kind,
-            'logo_asset_url' => $this->logoAssetUrl,
-            'preset_id' => $this->presetId,
-            'signals' => $this->signals,
-            'url' => $this->url,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'kind' => $this->kind,
+                'logo_asset_url' => $this->logoAssetUrl,
+                'preset_id' => $this->presetId,
+                'signals' => $this->signals,
+                'url' => $this->url,
+            ],
+        );
     }
 
     /**

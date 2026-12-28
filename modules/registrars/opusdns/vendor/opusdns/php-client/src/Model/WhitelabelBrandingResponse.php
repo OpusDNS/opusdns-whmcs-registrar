@@ -100,26 +100,30 @@ final class WhitelabelBrandingResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'auth_hostname' => $this->authHostname,
-            'base_label' => $this->baseLabel,
-            'created_on' => $this->createdOn,
-            'hostname' => $this->hostname,
-            'onboarding_status' => $this->onboardingStatus,
-            'organization_id' => $this->organizationId,
-            'tier' => $this->tier,
-            'updated_on' => $this->updatedOn,
-            'verification_domain' => $this->verificationDomain,
-            'whitelabel_branding_id' => $this->whitelabelBrandingId,
-            'base_auth_hostname' => $this->baseAuthHostname,
-            'base_hostname' => $this->baseHostname,
-            'enabled' => $this->enabled,
-            'failure_code' => $this->failureCode,
-            'failure_detail' => $this->failureDetail,
-            'failure_type' => $this->failureType,
-            'keycloak_client_id' => $this->keycloakClientId,
-            'subscription' => $this->subscription,
-        ]);
+        return Serializer::object(
+            required: [
+                'auth_hostname' => $this->authHostname,
+                'base_label' => $this->baseLabel,
+                'created_on' => $this->createdOn,
+                'hostname' => $this->hostname,
+                'onboarding_status' => $this->onboardingStatus,
+                'organization_id' => $this->organizationId,
+                'tier' => $this->tier,
+                'updated_on' => $this->updatedOn,
+                'verification_domain' => $this->verificationDomain,
+                'whitelabel_branding_id' => $this->whitelabelBrandingId,
+                'failure_type' => $this->failureType,
+                'keycloak_client_id' => $this->keycloakClientId,
+            ],
+            optional: [
+                'base_auth_hostname' => $this->baseAuthHostname,
+                'base_hostname' => $this->baseHostname,
+                'enabled' => $this->enabled,
+                'failure_code' => $this->failureCode,
+                'failure_detail' => $this->failureDetail,
+                'subscription' => $this->subscription,
+            ],
+        );
     }
 
     /**

@@ -43,12 +43,16 @@ final class BrandingDesignContextPayload implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'results' => $this->results,
-            'actions' => $this->actions,
-            'diff' => $this->diff,
-            'source' => $this->source,
-        ]);
+        return Serializer::object(
+            required: [
+                'results' => $this->results,
+            ],
+            optional: [
+                'actions' => $this->actions,
+                'diff' => $this->diff,
+                'source' => $this->source,
+            ],
+        );
     }
 
     /**

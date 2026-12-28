@@ -75,21 +75,25 @@ final class ContactCreatePayloadData implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'city' => $this->city,
-            'country' => $this->country,
-            'disclose' => $this->disclose,
-            'email' => $this->email,
-            'first_name' => $this->firstName,
-            'last_name' => $this->lastName,
-            'phone' => $this->phone,
-            'postal_code' => $this->postalCode,
-            'street' => $this->street,
-            'fax' => $this->fax,
-            'org' => $this->org,
-            'state' => $this->state,
-            'title' => $this->title,
-        ]);
+        return Serializer::object(
+            required: [
+                'city' => $this->city,
+                'country' => $this->country,
+                'disclose' => $this->disclose,
+                'email' => $this->email,
+                'first_name' => $this->firstName,
+                'last_name' => $this->lastName,
+                'phone' => $this->phone,
+                'postal_code' => $this->postalCode,
+                'street' => $this->street,
+            ],
+            optional: [
+                'fax' => $this->fax,
+                'org' => $this->org,
+                'state' => $this->state,
+                'title' => $this->title,
+            ],
+        );
     }
 
     /**

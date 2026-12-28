@@ -70,18 +70,22 @@ final class ObjectCustomFieldResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'custom_field_id' => $this->customFieldId,
-            'inherited' => $this->inherited,
-            'key' => $this->key,
-            'label' => $this->label,
-            'type' => $this->type,
-            'config' => $this->config === null ? null : ($this->config === [] ? new \stdClass() : $this->config),
-            'priority' => $this->priority,
-            'required' => $this->required,
-            'value' => $this->value,
-            'visible' => $this->visible,
-        ]);
+        return Serializer::object(
+            required: [
+                'custom_field_id' => $this->customFieldId,
+                'inherited' => $this->inherited,
+                'key' => $this->key,
+                'label' => $this->label,
+                'type' => $this->type,
+                'value' => $this->value,
+            ],
+            optional: [
+                'config' => $this->config === null ? null : ($this->config === [] ? new \stdClass() : $this->config),
+                'priority' => $this->priority,
+                'required' => $this->required,
+                'visible' => $this->visible,
+            ],
+        );
     }
 
     /**

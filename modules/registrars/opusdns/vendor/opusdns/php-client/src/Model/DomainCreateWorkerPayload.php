@@ -38,11 +38,14 @@ final class DomainCreateWorkerPayload implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'domain' => $this->domain,
-            'operation' => $this->operation,
-            'type' => $this->type,
-        ]);
+        return Serializer::object(
+            required: [
+                'domain' => $this->domain,
+                'operation' => $this->operation,
+                'type' => $this->type,
+            ],
+            optional: [],
+        );
     }
 
     /**

@@ -36,23 +36,24 @@ final class DomainCreatePayloadData implements ApiModel
      *     `punktum_dk_terms_acceptance`: `true`. `.dk` registration and registrant change. -
      *     `de_general_request_contact`, `de_abuse_contact`: id of a contact whose `.de` attribute set has
      *     `DE_CONTACT_TYPE` = `REQUEST`. `.de` only. Boolean keys also accept `1` and `yes`. Written by the platform
-     *     and rejected if supplied: `verification_required`, `promotion`, `promotion_eligibility`,
-     *     `nor_id_declaration`, `nor_id_declaration_token`, `punktum_dk_tracking_no`, `domain_contact_attributes`,
-     *     `registry_reseller_id`. They are never returned under `attributes`; contact attributes surface on the
-     *     matching `contacts` entry instead. Derived from the signed `.no` applicant declaration and ignored if
-     *     supplied on create: `nor_id_applicant_version`, `nor_id_applicant_accept_name`,
-     *     `nor_id_applicant_accept_date`. On update, every registry stores the supplied attributes, and the update
-     *     is not sent to the registry unless they store; a registry that rejects the change stores nothing. An empty
-     *     value removes the stored attribute, except for `auto_renew_period`, whose only accepted values are
-     *     `monthly` and `yearly`. `.dk` also reads `punktum_dk_terms_acceptance` to confirm a registrant change. An
-     *     update cannot change what the registrant accepted at registration, so these are rejected on update:
-     *     `music_registrant_attestation`, `nic_it_compliance_confirmation`, `travel_industry_acknowledgement` and
-     *     the three `nor_id_applicant_*` keys. `punktum_dk_terms_acceptance` and `internet_ee_registrant_agreement`
-     *     stay settable for a registrant change but cannot be removed with an empty value.
+     *     and rejected if supplied: `promotion`, `promotion_eligibility`, `nor_id_declaration`,
+     *     `nor_id_declaration_token`, `punktum_dk_tracking_no`, `domain_contact_attributes`, `registry_reseller_id`.
+     *     They are never returned under `attributes`; contact attributes surface on the matching `contacts` entry
+     *     instead. Derived from the signed `.no` applicant declaration and ignored if supplied on create:
+     *     `nor_id_applicant_version`, `nor_id_applicant_accept_name`, `nor_id_applicant_accept_date`. On update,
+     *     every registry stores the supplied attributes, and the update is not sent to the registry unless they
+     *     store; a registry that rejects the change stores nothing. An empty value removes the stored attribute,
+     *     except for `auto_renew_period`, whose only accepted values are `monthly` and `yearly`. `.dk` also reads
+     *     `punktum_dk_terms_acceptance` to confirm a registrant change. An update cannot change what the registrant
+     *     accepted at registration, so these are rejected on update: `music_registrant_attestation`,
+     *     `nic_it_compliance_confirmation`, `travel_industry_acknowledgement` and the three `nor_id_applicant_*`
+     *     keys. `punktum_dk_terms_acceptance` and `internet_ee_registrant_agreement` stay settable for a registrant
+     *     change but cannot be removed with an empty value.
      * @param string|null $authCode The auth code used for the domain
      * @param string|null $claimsNoticeAcceptanceHash During the claims phase domain names that match a trademark
      *     registered in the Trademark Clearinghouse require an acceptance by the registrant.
-     * @param bool $createZone Create a zone for the domain on OpusDNS nameserver infrastructure
+     * @param bool $createZone Create a zone for the domain on OpusDNS nameserver infrastructure. `true` needs
+     *     `dns:manage`.
      * @param list<CustomFieldInitialValue>|null $customFields Custom-field values, each validated for its field's
      *     type; a field left out takes its default, and one sent with a null value stays empty. The request is
      *     refused, naming the keys, when a required field would end up without a value.
@@ -99,19 +100,23 @@ final class DomainCreatePayloadData implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'contacts' => ($this->contacts === [] ? new \stdClass() : $this->contacts),
-            'name' => $this->name,
-            'period' => $this->period,
-            'renewal_mode' => $this->renewalMode,
-            'attributes' => $this->attributes === null ? null : ($this->attributes === [] ? new \stdClass() : $this->attributes),
-            'auth_code' => $this->authCode,
-            'claims_notice_acceptance_hash' => $this->claimsNoticeAcceptanceHash,
-            'create_zone' => $this->createZone,
-            'custom_fields' => $this->customFields,
-            'expected_price' => $this->expectedPrice,
-            'nameservers' => $this->nameservers,
-        ]);
+        return Serializer::object(
+            required: [
+                'contacts' => ($this->contacts === [] ? new \stdClass() : $this->contacts),
+                'name' => $this->name,
+                'period' => $this->period,
+                'renewal_mode' => $this->renewalMode,
+            ],
+            optional: [
+                'attributes' => $this->attributes === null ? null : ($this->attributes === [] ? new \stdClass() : $this->attributes),
+                'auth_code' => $this->authCode,
+                'claims_notice_acceptance_hash' => $this->claimsNoticeAcceptanceHash,
+                'create_zone' => $this->createZone,
+                'custom_fields' => $this->customFields,
+                'expected_price' => $this->expectedPrice,
+                'nameservers' => $this->nameservers,
+            ],
+        );
     }
 
     /**

@@ -53,14 +53,18 @@ final class EmailForwardMetrics implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'by_status' => ($this->byStatus === [] ? new \stdClass() : $this->byStatus),
-            'filters' => $this->filters,
-            'rates' => $this->rates,
-            'total_logs' => $this->totalLogs,
-            'alias_count' => $this->aliasCount,
-            'by_alias' => $this->byAlias,
-        ]);
+        return Serializer::object(
+            required: [
+                'by_status' => ($this->byStatus === [] ? new \stdClass() : $this->byStatus),
+                'filters' => $this->filters,
+                'rates' => $this->rates,
+                'total_logs' => $this->totalLogs,
+            ],
+            optional: [
+                'alias_count' => $this->aliasCount,
+                'by_alias' => $this->byAlias,
+            ],
+        );
     }
 
     /**

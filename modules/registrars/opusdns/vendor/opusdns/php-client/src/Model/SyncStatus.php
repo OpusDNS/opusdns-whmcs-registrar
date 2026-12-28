@@ -80,22 +80,26 @@ final class SyncStatus implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'batch_id' => $this->batchId,
-            'created_on' => $this->createdOn,
-            'failed' => $this->failed,
-            'progress_percentage' => $this->progressPercentage,
-            'queued' => $this->queued,
-            'running' => $this->running,
-            'status' => $this->status,
-            'succeeded' => $this->succeeded,
-            'total' => $this->total,
-            'updated_on' => $this->updatedOn,
-            'completed_on' => $this->completedOn,
-            'error_code' => $this->errorCode,
-            'error_detail' => $this->errorDetail,
-            'error_message' => $this->errorMessage,
-        ]);
+        return Serializer::object(
+            required: [
+                'batch_id' => $this->batchId,
+                'created_on' => $this->createdOn,
+                'failed' => $this->failed,
+                'progress_percentage' => $this->progressPercentage,
+                'queued' => $this->queued,
+                'running' => $this->running,
+                'status' => $this->status,
+                'succeeded' => $this->succeeded,
+                'total' => $this->total,
+                'updated_on' => $this->updatedOn,
+            ],
+            optional: [
+                'completed_on' => $this->completedOn,
+                'error_code' => $this->errorCode,
+                'error_detail' => $this->errorDetail,
+                'error_message' => $this->errorMessage,
+            ],
+        );
     }
 
     /**

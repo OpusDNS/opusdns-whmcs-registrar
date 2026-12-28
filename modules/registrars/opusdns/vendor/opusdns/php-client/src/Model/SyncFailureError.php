@@ -59,15 +59,19 @@ final class SyncFailureError implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'code' => $this->code,
-            'detail' => $this->detail,
-            'retryable' => $this->retryable,
-            'status' => $this->status,
-            'title' => $this->title,
-            'type' => $this->type,
-            'registrar_error' => $this->registrarError,
-        ]);
+        return Serializer::object(
+            required: [
+                'code' => $this->code,
+                'detail' => $this->detail,
+                'retryable' => $this->retryable,
+                'status' => $this->status,
+                'title' => $this->title,
+                'type' => $this->type,
+            ],
+            optional: [
+                'registrar_error' => $this->registrarError,
+            ],
+        );
     }
 
     /**

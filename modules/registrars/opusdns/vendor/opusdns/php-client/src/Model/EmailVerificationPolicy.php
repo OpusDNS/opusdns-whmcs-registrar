@@ -57,16 +57,19 @@ final class EmailVerificationPolicy implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'communication' => $this->communication,
-            'contact_roles' => $this->contactRoles,
-            'enabled' => $this->enabled,
-            'suspension_delay' => $this->suspensionDelay,
-            'suspension_on_failure' => $this->suspensionOnFailure,
-            'trigger' => $this->trigger,
-            'verification_method' => $this->verificationMethod,
-            'validity_period' => $this->validityPeriod,
-        ]);
+        return Serializer::object(
+            required: [
+                'communication' => $this->communication,
+                'contact_roles' => $this->contactRoles,
+                'enabled' => $this->enabled,
+                'suspension_delay' => $this->suspensionDelay,
+                'suspension_on_failure' => $this->suspensionOnFailure,
+                'trigger' => $this->trigger,
+                'verification_method' => $this->verificationMethod,
+                'validity_period' => $this->validityPeriod,
+            ],
+            optional: [],
+        );
     }
 
     /**

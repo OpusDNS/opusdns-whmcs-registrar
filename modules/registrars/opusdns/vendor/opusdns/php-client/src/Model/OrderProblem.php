@@ -47,12 +47,16 @@ final class OrderProblem implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'code' => $this->code,
-            'status' => $this->status,
-            'title' => $this->title,
-            'detail' => $this->detail,
-        ]);
+        return Serializer::object(
+            required: [
+                'code' => $this->code,
+                'status' => $this->status,
+                'title' => $this->title,
+            ],
+            optional: [
+                'detail' => $this->detail,
+            ],
+        );
     }
 
     /**

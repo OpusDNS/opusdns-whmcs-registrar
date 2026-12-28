@@ -51,16 +51,20 @@ final class DomainForward implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'created_on' => $this->createdOn,
-            'domain_forward_id' => $this->domainForwardId,
-            'enabled' => $this->enabled,
-            'hostname' => $this->hostname,
-            'updated_on' => $this->updatedOn,
-            'http' => $this->http,
-            'https' => $this->https,
-            'parking_id' => $this->parkingId,
-        ]);
+        return Serializer::object(
+            required: [
+                'created_on' => $this->createdOn,
+                'domain_forward_id' => $this->domainForwardId,
+                'enabled' => $this->enabled,
+                'hostname' => $this->hostname,
+                'updated_on' => $this->updatedOn,
+            ],
+            optional: [
+                'http' => $this->http,
+                'https' => $this->https,
+                'parking_id' => $this->parkingId,
+            ],
+        );
     }
 
     /**

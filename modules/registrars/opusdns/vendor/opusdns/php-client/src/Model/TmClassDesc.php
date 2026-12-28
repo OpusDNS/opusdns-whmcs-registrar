@@ -43,10 +43,13 @@ final class TmClassDesc implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'class_num' => $this->classNum,
-            'description' => $this->description,
-        ]);
+        return Serializer::object(
+            required: [
+                'class_num' => $this->classNum,
+                'description' => $this->description,
+            ],
+            optional: [],
+        );
     }
 
     /**

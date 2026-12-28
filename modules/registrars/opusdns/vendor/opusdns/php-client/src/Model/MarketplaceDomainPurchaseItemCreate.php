@@ -52,12 +52,16 @@ final class MarketplaceDomainPurchaseItemCreate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'domain' => $this->domain,
-            'expected_price' => $this->expectedPrice,
-            'marketplace' => $this->marketplace,
-            'type' => $this->type,
-        ]);
+        return Serializer::object(
+            required: [
+                'domain' => $this->domain,
+                'expected_price' => $this->expectedPrice,
+                'marketplace' => $this->marketplace,
+            ],
+            optional: [
+                'type' => $this->type,
+            ],
+        );
     }
 
     /**

@@ -37,9 +37,12 @@ final class PremiumPricingResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'prices' => $this->prices,
-        ]);
+        return Serializer::object(
+            required: [
+                'prices' => $this->prices,
+            ],
+            optional: [],
+        );
     }
 
     /**

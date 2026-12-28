@@ -37,9 +37,12 @@ final class DomainStatusResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'status' => $this->status,
-        ]);
+        return Serializer::object(
+            required: [
+                'status' => $this->status,
+            ],
+            optional: [],
+        );
     }
 
     /**

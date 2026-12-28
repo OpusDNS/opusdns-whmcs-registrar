@@ -49,13 +49,17 @@ final class BrandingAsset implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'asset_id' => $this->assetId,
-            'asset_url' => $this->assetUrl,
-            'size_bytes' => $this->sizeBytes,
-            'updated_on' => $this->updatedOn,
-            'content_type' => $this->contentType,
-        ]);
+        return Serializer::object(
+            required: [
+                'asset_id' => $this->assetId,
+                'asset_url' => $this->assetUrl,
+                'size_bytes' => $this->sizeBytes,
+                'updated_on' => $this->updatedOn,
+            ],
+            optional: [
+                'content_type' => $this->contentType,
+            ],
+        );
     }
 
     /**

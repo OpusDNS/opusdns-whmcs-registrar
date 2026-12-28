@@ -44,10 +44,13 @@ final class Auth implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'authority' => $this->authority,
-            'client_id' => $this->clientId,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'authority' => $this->authority,
+                'client_id' => $this->clientId,
+            ],
+        );
     }
 
     /**

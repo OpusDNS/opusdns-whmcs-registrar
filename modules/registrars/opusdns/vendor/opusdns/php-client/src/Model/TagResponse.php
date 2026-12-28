@@ -60,16 +60,20 @@ final class TagResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'color' => $this->color,
-            'created_on' => $this->createdOn,
-            'label' => $this->label,
-            'tag_id' => $this->tagId,
-            'type' => $this->type,
-            'updated_on' => $this->updatedOn,
-            'description' => $this->description,
-            'object_count' => $this->objectCount,
-        ]);
+        return Serializer::object(
+            required: [
+                'color' => $this->color,
+                'created_on' => $this->createdOn,
+                'label' => $this->label,
+                'tag_id' => $this->tagId,
+                'type' => $this->type,
+                'updated_on' => $this->updatedOn,
+            ],
+            optional: [
+                'description' => $this->description,
+                'object_count' => $this->objectCount,
+            ],
+        );
     }
 
     /**

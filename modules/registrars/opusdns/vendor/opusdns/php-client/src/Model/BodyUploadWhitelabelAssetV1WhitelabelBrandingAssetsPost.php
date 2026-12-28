@@ -37,9 +37,12 @@ final class BodyUploadWhitelabelAssetV1WhitelabelBrandingAssetsPost implements A
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'file' => $this->file,
-        ]);
+        return Serializer::object(
+            required: [
+                'file' => $this->file,
+            ],
+            optional: [],
+        );
     }
 
     /**

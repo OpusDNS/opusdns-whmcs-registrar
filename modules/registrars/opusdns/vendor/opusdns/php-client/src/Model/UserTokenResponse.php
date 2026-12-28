@@ -42,13 +42,17 @@ final class UserTokenResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'access_token' => $this->accessToken,
-            'expires_in' => $this->expiresIn,
-            'refresh_expires_in' => $this->refreshExpiresIn,
-            'refresh_token' => $this->refreshToken,
-            'token_type' => $this->tokenType,
-        ]);
+        return Serializer::object(
+            required: [
+                'access_token' => $this->accessToken,
+                'expires_in' => $this->expiresIn,
+                'refresh_expires_in' => $this->refreshExpiresIn,
+                'refresh_token' => $this->refreshToken,
+            ],
+            optional: [
+                'token_type' => $this->tokenType,
+            ],
+        );
     }
 
     /**

@@ -47,12 +47,15 @@ final class ParkingMetricsResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'metrics' => $this->metrics,
-            'renewal_cost' => $this->renewalCost,
-            'renewal_cost_currency' => $this->renewalCostCurrency,
-            'revenue_progress' => $this->revenueProgress,
-        ]);
+        return Serializer::object(
+            required: [
+                'metrics' => $this->metrics,
+                'renewal_cost' => $this->renewalCost,
+                'renewal_cost_currency' => $this->renewalCostCurrency,
+                'revenue_progress' => $this->revenueProgress,
+            ],
+            optional: [],
+        );
     }
 
     /**

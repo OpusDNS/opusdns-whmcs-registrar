@@ -51,13 +51,17 @@ final class LocalPresenceBase implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'required' => $this->required,
-            'eligible_countries' => $this->eligibleCountries,
-            'exemptions' => $this->exemptions,
-            'requirement' => $this->requirement,
-            'type' => $this->type,
-        ]);
+        return Serializer::object(
+            required: [
+                'required' => $this->required,
+            ],
+            optional: [
+                'eligible_countries' => $this->eligibleCountries,
+                'exemptions' => $this->exemptions,
+                'requirement' => $this->requirement,
+                'type' => $this->type,
+            ],
+        );
     }
 
     /**

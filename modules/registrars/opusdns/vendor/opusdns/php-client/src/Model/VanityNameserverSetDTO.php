@@ -49,13 +49,17 @@ final class VanityNameserverSetDTO implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'name' => $this->name,
-            'parent_domain_name' => $this->parentDomainName,
-            'set_id' => $this->setId,
-            'soa_rname' => $this->soaRname,
-            'nameservers' => $this->nameservers,
-        ]);
+        return Serializer::object(
+            required: [
+                'name' => $this->name,
+                'parent_domain_name' => $this->parentDomainName,
+                'set_id' => $this->setId,
+                'soa_rname' => $this->soaRname,
+            ],
+            optional: [
+                'nameservers' => $this->nameservers,
+            ],
+        );
     }
 
     /**

@@ -40,12 +40,16 @@ final class DomainForwardCreateRequest implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'hostname' => $this->hostname,
-            'enabled' => $this->enabled,
-            'http' => $this->http,
-            'https' => $this->https,
-        ]);
+        return Serializer::object(
+            required: [
+                'hostname' => $this->hostname,
+            ],
+            optional: [
+                'enabled' => $this->enabled,
+                'http' => $this->http,
+                'https' => $this->https,
+            ],
+        );
     }
 
     /**

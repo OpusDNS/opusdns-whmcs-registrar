@@ -36,10 +36,13 @@ final class SignupResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'organization' => $this->organization,
-            'user' => $this->user,
-        ]);
+        return Serializer::object(
+            required: [
+                'organization' => $this->organization,
+                'user' => $this->user,
+            ],
+            optional: [],
+        );
     }
 
     /**

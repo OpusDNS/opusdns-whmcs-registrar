@@ -42,11 +42,14 @@ final class MailTemplateVariable implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'required' => $this->required,
-            'sample' => $this->sample,
-            'type' => $this->type,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'required' => $this->required,
+                'sample' => $this->sample,
+                'type' => $this->type,
+            ],
+        );
     }
 
     /**

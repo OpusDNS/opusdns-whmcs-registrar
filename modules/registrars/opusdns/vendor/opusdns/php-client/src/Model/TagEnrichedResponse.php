@@ -44,11 +44,14 @@ final class TagEnrichedResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'color' => $this->color,
-            'label' => $this->label,
-            'tag_id' => $this->tagId,
-        ]);
+        return Serializer::object(
+            required: [
+                'color' => $this->color,
+                'label' => $this->label,
+                'tag_id' => $this->tagId,
+            ],
+            optional: [],
+        );
     }
 
     /**

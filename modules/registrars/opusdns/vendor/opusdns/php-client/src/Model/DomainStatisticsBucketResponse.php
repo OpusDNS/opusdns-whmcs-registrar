@@ -84,20 +84,23 @@ final class DomainStatisticsBucketResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'partial' => $this->partial,
-            'period_end' => $this->periodEnd->format('Y-m-d'),
-            'period_start' => $this->periodStart->format('Y-m-d'),
-            'covered_from' => $this->coveredFrom === null ? null : $this->coveredFrom->format('Y-m-d'),
-            'covered_to' => $this->coveredTo === null ? null : $this->coveredTo->format('Y-m-d'),
-            'create' => $this->create,
-            'delete' => $this->delete,
-            'net' => $this->net,
-            'renew' => $this->renew,
-            'restore' => $this->restore,
-            'transfer' => $this->transfer,
-            'transfer_out' => $this->transferOut,
-        ]);
+        return Serializer::object(
+            required: [
+                'partial' => $this->partial,
+                'period_end' => $this->periodEnd->format('Y-m-d'),
+                'period_start' => $this->periodStart->format('Y-m-d'),
+                'covered_from' => $this->coveredFrom === null ? null : $this->coveredFrom->format('Y-m-d'),
+                'covered_to' => $this->coveredTo === null ? null : $this->coveredTo->format('Y-m-d'),
+                'create' => $this->create,
+                'delete' => $this->delete,
+                'net' => $this->net,
+                'renew' => $this->renew,
+                'restore' => $this->restore,
+                'transfer' => $this->transfer,
+                'transfer_out' => $this->transferOut,
+            ],
+            optional: [],
+        );
     }
 
     /**

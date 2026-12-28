@@ -66,17 +66,21 @@ final class PublicRoleDefinition implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'built_in' => $this->builtIn,
-            'label' => $this->label,
-            'name' => $this->name,
-            'permissions' => $this->permissions,
-            'created_on' => $this->createdOn,
-            'description' => $this->description,
-            'own_organization' => $this->ownOrganization,
-            'sub_organizations' => $this->subOrganizations,
-            'updated_on' => $this->updatedOn,
-        ]);
+        return Serializer::object(
+            required: [
+                'built_in' => $this->builtIn,
+                'label' => $this->label,
+                'name' => $this->name,
+                'permissions' => $this->permissions,
+            ],
+            optional: [
+                'created_on' => $this->createdOn,
+                'description' => $this->description,
+                'own_organization' => $this->ownOrganization,
+                'sub_organizations' => $this->subOrganizations,
+                'updated_on' => $this->updatedOn,
+            ],
+        );
     }
 
     /**

@@ -66,19 +66,22 @@ final class OrganizationUpdate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'address_1' => $this->address1,
-            'address_2' => $this->address2,
-            'business_number' => $this->businessNumber,
-            'city' => $this->city,
-            'country_code' => $this->countryCode,
-            'default_locale' => $this->defaultLocale,
-            'name' => $this->name,
-            'postal_code' => $this->postalCode,
-            'state' => $this->state,
-            'tax_id' => $this->taxId,
-            'tax_id_type' => $this->taxIdType,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'address_1' => $this->address1,
+                'address_2' => $this->address2,
+                'business_number' => $this->businessNumber,
+                'city' => $this->city,
+                'country_code' => $this->countryCode,
+                'default_locale' => $this->defaultLocale,
+                'name' => $this->name,
+                'postal_code' => $this->postalCode,
+                'state' => $this->state,
+                'tax_id' => $this->taxId,
+                'tax_id_type' => $this->taxIdType,
+            ],
+        );
     }
 
     /**

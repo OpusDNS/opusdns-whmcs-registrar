@@ -42,11 +42,14 @@ final class DomainForwardZone implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'domain_forwards' => $this->domainForwards,
-            'zone_id' => $this->zoneId,
-            'zone_name' => $this->zoneName,
-        ]);
+        return Serializer::object(
+            required: [
+                'domain_forwards' => $this->domainForwards,
+                'zone_id' => $this->zoneId,
+                'zone_name' => $this->zoneName,
+            ],
+            optional: [],
+        );
     }
 
     /**

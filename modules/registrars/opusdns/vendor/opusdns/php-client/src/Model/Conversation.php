@@ -59,18 +59,22 @@ final class Conversation implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'conversation_id' => $this->conversationId,
-            'created_at' => $this->createdAt,
-            'organization_id' => $this->organizationId,
-            'updated_at' => $this->updatedAt,
-            'user_id' => $this->userId,
-            'last_message_at' => $this->lastMessageAt,
-            'message_count' => $this->messageCount,
-            'metadata' => $this->metadata === null ? null : ($this->metadata === [] ? new \stdClass() : $this->metadata),
-            'summary' => $this->summary,
-            'title' => $this->title,
-        ]);
+        return Serializer::object(
+            required: [
+                'conversation_id' => $this->conversationId,
+                'created_at' => $this->createdAt,
+                'organization_id' => $this->organizationId,
+                'updated_at' => $this->updatedAt,
+                'user_id' => $this->userId,
+            ],
+            optional: [
+                'last_message_at' => $this->lastMessageAt,
+                'message_count' => $this->messageCount,
+                'metadata' => $this->metadata === null ? null : ($this->metadata === [] ? new \stdClass() : $this->metadata),
+                'summary' => $this->summary,
+                'title' => $this->title,
+            ],
+        );
     }
 
     /**

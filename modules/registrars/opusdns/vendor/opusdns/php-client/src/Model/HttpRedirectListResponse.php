@@ -62,17 +62,21 @@ final class HttpRedirectListResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'redirect_code' => $this->redirectCode,
-            'request_hostname' => $this->requestHostname,
-            'request_path' => $this->requestPath,
-            'request_protocol' => $this->requestProtocol,
-            'target_hostname' => $this->targetHostname,
-            'target_path' => $this->targetPath,
-            'target_protocol' => $this->targetProtocol,
-            'protected' => $this->protected,
-            'request_subdomain' => $this->requestSubdomain,
-        ]);
+        return Serializer::object(
+            required: [
+                'redirect_code' => $this->redirectCode,
+                'request_hostname' => $this->requestHostname,
+                'request_path' => $this->requestPath,
+                'request_protocol' => $this->requestProtocol,
+                'target_hostname' => $this->targetHostname,
+                'target_path' => $this->targetPath,
+                'target_protocol' => $this->targetProtocol,
+            ],
+            optional: [
+                'protected' => $this->protected,
+                'request_subdomain' => $this->requestSubdomain,
+            ],
+        );
     }
 
     /**

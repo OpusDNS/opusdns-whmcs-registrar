@@ -61,16 +61,20 @@ final class CreateJobBatchResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'batch_id' => $this->batchId,
-            'jobs_created' => $this->jobsCreated,
-            'jobs_failed' => $this->jobsFailed,
-            'status_url' => $this->statusUrl,
-            'total_commands' => $this->totalCommands,
-            'duplicates' => $this->duplicates,
-            'errors' => $this->errors,
-            'jobs_duplicated' => $this->jobsDuplicated,
-        ]);
+        return Serializer::object(
+            required: [
+                'batch_id' => $this->batchId,
+                'jobs_created' => $this->jobsCreated,
+                'jobs_failed' => $this->jobsFailed,
+                'status_url' => $this->statusUrl,
+                'total_commands' => $this->totalCommands,
+            ],
+            optional: [
+                'duplicates' => $this->duplicates,
+                'errors' => $this->errors,
+                'jobs_duplicated' => $this->jobsDuplicated,
+            ],
+        );
     }
 
     /**

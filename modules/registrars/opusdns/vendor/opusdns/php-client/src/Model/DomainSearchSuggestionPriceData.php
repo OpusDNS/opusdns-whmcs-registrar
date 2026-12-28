@@ -38,11 +38,14 @@ final class DomainSearchSuggestionPriceData implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'currency' => $this->currency,
-            'period' => $this->period,
-            'amount' => $this->amount,
-        ]);
+        return Serializer::object(
+            required: [
+                'currency' => $this->currency,
+                'period' => $this->period,
+                'amount' => $this->amount,
+            ],
+            optional: [],
+        );
     }
 
     /**

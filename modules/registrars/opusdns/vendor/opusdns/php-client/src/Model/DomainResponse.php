@@ -47,7 +47,10 @@ final class DomainResponse implements ApiModel
      * @param bool $isPremium Whether the registry labelled this domain premium when we registered or transferred it
      *     in. Set then and not changed afterwards; a premium domain renews at the price the registry quotes at
      *     renewal time.
-     * @param list<Nameserver>|null $nameservers The nameservers of the domain
+     * @param list<DomainMarketplaceListingResponse>|null $marketplaceListings The domain's marketplace listings that
+     *     are `pending`, `active` or `withdrawing`, or `sold` with the sale still in progress, newest first; empty
+     *     when there is none. Null unless `include=marketplace_listings` is requested.
+     * @param list<Nameserver>|null $nameservers The nameservers of the domain in the order they were set.
      * @param \DateTimeImmutable|null $nextActionOn When the action in `next_action_type` is due. Null when
      *     `next_action_type` is null. Can lie in the past while the action is still being retried.
      * @param NextActionType|string|null $nextActionType What OpusDNS does to the domain next on its own: `renew`
@@ -103,6 +106,7 @@ final class DomainResponse implements ApiModel
         public readonly ?\DateTimeImmutable $expiresOn = null,
         public readonly ?array $hosts = null,
         public readonly bool $isPremium = false,
+        public readonly ?array $marketplaceListings = null,
         public readonly ?array $nameservers = null,
         public readonly ?\DateTimeImmutable $nextActionOn = null,
         public readonly NextActionType|string|null $nextActionType = null,
@@ -149,6 +153,7 @@ final class DomainResponse implements ApiModel
             expiresOn: isset($data['expires_on']) ? new \DateTimeImmutable($data['expires_on']) : null,
             hosts: isset($data['hosts']) ? array_map(static fn (array $item): DomainHostResponse => DomainHostResponse::fromArray($item), $data['hosts']) : null,
             isPremium: $data['is_premium'] ?? false,
+            marketplaceListings: isset($data['marketplace_listings']) ? array_map(static fn (array $item): DomainMarketplaceListingResponse => DomainMarketplaceListingResponse::fromArray($item), $data['marketplace_listings']) : null,
             nameservers: isset($data['nameservers']) ? array_map(static fn (array $item): Nameserver => Nameserver::fromArray($item), $data['nameservers']) : null,
             nextActionOn: isset($data['next_action_on']) ? new \DateTimeImmutable($data['next_action_on']) : null,
             nextActionType: isset($data['next_action_type']) ? NextActionType::tryFrom($data['next_action_type']) ?? $data['next_action_type'] : null,
@@ -175,45 +180,50 @@ final class DomainResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'name' => $this->name,
-            'name_ace' => $this->nameAce,
-            'name_unicode' => $this->nameUnicode,
-            'roid' => $this->roid,
-            'sld' => $this->sld,
-            'tld' => $this->tld,
-            'active_verifications' => $this->activeVerifications,
-            'auth_code' => $this->authCode,
-            'auth_code_expires_on' => $this->authCodeExpiresOn,
-            'canceled_on' => $this->canceledOn,
-            'connected_account' => $this->connectedAccount,
-            'contacts' => $this->contacts,
-            'created_on' => $this->createdOn,
-            'custom_fields' => $this->customFields,
-            'deleted_on' => $this->deletedOn,
-            'domain_id' => $this->domainId,
-            'expires_on' => $this->expiresOn,
-            'hosts' => $this->hosts,
-            'is_premium' => $this->isPremium,
-            'nameservers' => $this->nameservers,
-            'next_action_on' => $this->nextActionOn,
-            'next_action_type' => $this->nextActionType,
-            'owner_id' => $this->ownerId,
-            'read_only' => $this->readOnly,
-            'registered_on' => $this->registeredOn,
-            'registrant_change' => $this->registrantChange,
-            'registry_account_id' => $this->registryAccountId,
-            'registry_statuses' => $this->registryStatuses,
-            'renewal_mode' => $this->renewalMode,
-            'renewal_period' => $this->renewalPeriod,
-            'renewal_price' => $this->renewalPrice,
-            'status_tags' => $this->statusTags,
-            'tags' => $this->tags,
-            'transfer_lock' => $this->transferLock,
-            'transferred_on' => $this->transferredOn,
-            'updated_on' => $this->updatedOn,
-            'verification_required' => $this->verificationRequired,
-        ]);
+        return Serializer::object(
+            required: [
+                'name' => $this->name,
+                'name_ace' => $this->nameAce,
+                'name_unicode' => $this->nameUnicode,
+                'roid' => $this->roid,
+                'sld' => $this->sld,
+                'tld' => $this->tld,
+            ],
+            optional: [
+                'active_verifications' => $this->activeVerifications,
+                'auth_code' => $this->authCode,
+                'auth_code_expires_on' => $this->authCodeExpiresOn,
+                'canceled_on' => $this->canceledOn,
+                'connected_account' => $this->connectedAccount,
+                'contacts' => $this->contacts,
+                'created_on' => $this->createdOn,
+                'custom_fields' => $this->customFields,
+                'deleted_on' => $this->deletedOn,
+                'domain_id' => $this->domainId,
+                'expires_on' => $this->expiresOn,
+                'hosts' => $this->hosts,
+                'is_premium' => $this->isPremium,
+                'marketplace_listings' => $this->marketplaceListings,
+                'nameservers' => $this->nameservers,
+                'next_action_on' => $this->nextActionOn,
+                'next_action_type' => $this->nextActionType,
+                'owner_id' => $this->ownerId,
+                'read_only' => $this->readOnly,
+                'registered_on' => $this->registeredOn,
+                'registrant_change' => $this->registrantChange,
+                'registry_account_id' => $this->registryAccountId,
+                'registry_statuses' => $this->registryStatuses,
+                'renewal_mode' => $this->renewalMode,
+                'renewal_period' => $this->renewalPeriod,
+                'renewal_price' => $this->renewalPrice,
+                'status_tags' => $this->statusTags,
+                'tags' => $this->tags,
+                'transfer_lock' => $this->transferLock,
+                'transferred_on' => $this->transferredOn,
+                'updated_on' => $this->updatedOn,
+                'verification_required' => $this->verificationRequired,
+            ],
+        );
     }
 
     /**

@@ -37,9 +37,12 @@ final class DomainHostResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'host_id' => $this->hostId,
-        ]);
+        return Serializer::object(
+            required: [
+                'host_id' => $this->hostId,
+            ],
+            optional: [],
+        );
     }
 
     /**

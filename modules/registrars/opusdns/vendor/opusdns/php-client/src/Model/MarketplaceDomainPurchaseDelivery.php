@@ -44,10 +44,14 @@ final class MarketplaceDomainPurchaseDelivery implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'auth_code' => $this->authCode,
-            'auth_code_expires_on' => $this->authCodeExpiresOn,
-        ]);
+        return Serializer::object(
+            required: [
+                'auth_code' => $this->authCode,
+            ],
+            optional: [
+                'auth_code_expires_on' => $this->authCodeExpiresOn,
+            ],
+        );
     }
 
     /**

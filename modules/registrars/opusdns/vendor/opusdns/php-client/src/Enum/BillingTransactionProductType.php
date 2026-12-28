@@ -23,5 +23,6 @@ enum BillingTransactionProductType: string
     case AMS_DOMAIN_LIFECYCLE = 'ams_domain_lifecycle';
     case AMS_MAINTENANCE_FEE = 'ams_maintenance_fee';
     case DE_AUTHINFO2 = 'de_authinfo2';
+    case CANCEL_FEE = 'cancel_fee';
     case MARKETPLACE_DOMAIN_PURCHASE = 'marketplace_domain_purchase';
 }

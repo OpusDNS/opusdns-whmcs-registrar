@@ -2,17 +2,17 @@
     "packages": [
         {
             "name": "opusdns/php-client",
-            "version": "v1.3.8",
-            "version_normalized": "1.3.8.0",
+            "version": "v1.4.1",
+            "version_normalized": "1.4.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/OpusDNS/opusdns-php-client.git",
-                "reference": "007f550b8ee194d8a3a71cac8e19a7a26be502a2"
+                "reference": "26e2b5479458aef9f9345c1dc19a963acbd4b8e3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/OpusDNS/opusdns-php-client/zipball/007f550b8ee194d8a3a71cac8e19a7a26be502a2",
-                "reference": "007f550b8ee194d8a3a71cac8e19a7a26be502a2",
+                "url": "https://api.github.com/repos/OpusDNS/opusdns-php-client/zipball/26e2b5479458aef9f9345c1dc19a963acbd4b8e3",
+                "reference": "26e2b5479458aef9f9345c1dc19a963acbd4b8e3",
                 "shasum": ""
             },
             "require": {
@@ -23,17 +23,17 @@
                 "psr/http-message": "^1.1 || ^2.0"
             },
             "require-dev": {
-                "guzzlehttp/guzzle": "^8.8",
-                "nette/php-generator": "^4.2.4",
-                "phpstan/phpstan": "^2.4",
+                "guzzlehttp/guzzle": "^8.9.1",
+                "nette/php-generator": "^4.2.5",
+                "phpstan/phpstan": "^2.4.1",
                 "phpunit/phpunit": "^10.5.67 || ^11.5 || ^12.5 || ^13.5",
                 "symfony/yaml": "^6.4.51 || ^7.4 || ^8.2"
             },
             "suggest": {
                 "guzzlehttp/guzzle": "Provides the PSR-18 client and PSR-17 factories that Client::create() uses by default"
             },
-            "time": "2026-12-16T07:18:05+00:00",
-            "published-time": "2026-12-16T07:18:31+00:00",
+            "time": "2026-12-28T10:02:39+00:00",
+            "published-time": "2026-12-28T10:03:09+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -51,7 +51,7 @@
                 "docs": "https://developers.opusdns.com/",
                 "email": "support@opusdns.com",
                 "issues": "https://github.com/OpusDNS/opusdns-php-client/issues",
-                "source": "https://github.com/OpusDNS/opusdns-php-client/tree/v1.3.8"
+                "source": "https://github.com/OpusDNS/opusdns-php-client/tree/v1.4.1"
             },
             "install-path": "../opusdns/php-client"
         },

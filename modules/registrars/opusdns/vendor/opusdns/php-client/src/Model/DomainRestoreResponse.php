@@ -43,11 +43,14 @@ final class DomainRestoreResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'domain_id' => $this->domainId,
-            'name' => $this->name,
-            'restored_at' => $this->restoredAt,
-        ]);
+        return Serializer::object(
+            required: [
+                'domain_id' => $this->domainId,
+                'name' => $this->name,
+                'restored_at' => $this->restoredAt,
+            ],
+            optional: [],
+        );
     }
 
     /**

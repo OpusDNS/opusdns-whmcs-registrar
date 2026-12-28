@@ -59,16 +59,20 @@ final class ContactAttributeSetResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'attributes' => ($this->attributes === [] ? new \stdClass() : $this->attributes),
-            'contact_attribute_set_id' => $this->contactAttributeSetId,
-            'created_on' => $this->createdOn,
-            'label' => $this->label,
-            'organization_id' => $this->organizationId,
-            'tld' => $this->tld,
-            'updated_on' => $this->updatedOn,
-            'linked_contacts' => $this->linkedContacts,
-        ]);
+        return Serializer::object(
+            required: [
+                'attributes' => ($this->attributes === [] ? new \stdClass() : $this->attributes),
+                'contact_attribute_set_id' => $this->contactAttributeSetId,
+                'created_on' => $this->createdOn,
+                'label' => $this->label,
+                'organization_id' => $this->organizationId,
+                'tld' => $this->tld,
+                'updated_on' => $this->updatedOn,
+            ],
+            optional: [
+                'linked_contacts' => $this->linkedContacts,
+            ],
+        );
     }
 
     /**

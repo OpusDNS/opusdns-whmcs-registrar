@@ -46,12 +46,15 @@ final class HTTPValidationError implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'errors' => $this->errors,
-            'status' => $this->status,
-            'title' => $this->title,
-            'type' => $this->type,
-        ]);
+        return Serializer::object(
+            required: [
+                'errors' => $this->errors,
+                'status' => $this->status,
+                'title' => $this->title,
+                'type' => $this->type,
+            ],
+            optional: [],
+        );
     }
 
     /**

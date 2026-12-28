@@ -37,10 +37,13 @@ final class VerificationDeadline implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'date' => $this->date,
-            'type' => $this->type,
-        ]);
+        return Serializer::object(
+            required: [
+                'date' => $this->date,
+                'type' => $this->type,
+            ],
+            optional: [],
+        );
     }
 
     /**

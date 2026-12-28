@@ -58,12 +58,16 @@ final class WhitelabelUpgradeToPlus implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'auth_subdomain' => $this->authSubdomain,
-            'hostname' => $this->hostname,
-            'create_zone' => $this->createZone,
-            'dashboard_subdomain' => $this->dashboardSubdomain,
-        ]);
+        return Serializer::object(
+            required: [
+                'auth_subdomain' => $this->authSubdomain,
+                'hostname' => $this->hostname,
+            ],
+            optional: [
+                'create_zone' => $this->createZone,
+                'dashboard_subdomain' => $this->dashboardSubdomain,
+            ],
+        );
     }
 
     /**

@@ -37,9 +37,12 @@ final class DomainCheckResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'results' => $this->results,
-        ]);
+        return Serializer::object(
+            required: [
+                'results' => $this->results,
+            ],
+            optional: [],
+        );
     }
 
     /**

@@ -48,12 +48,16 @@ final class TagCreate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'label' => $this->label,
-            'type' => $this->type,
-            'color' => $this->color,
-            'description' => $this->description,
-        ]);
+        return Serializer::object(
+            required: [
+                'label' => $this->label,
+                'type' => $this->type,
+            ],
+            optional: [
+                'color' => $this->color,
+                'description' => $this->description,
+            ],
+        );
     }
 
     /**

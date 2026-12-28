@@ -50,14 +50,18 @@ final class Message implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'content' => $this->content,
-            'conversation_id' => $this->conversationId,
-            'created_at' => $this->createdAt,
-            'message_id' => $this->messageId,
-            'role' => $this->role,
-            'metadata' => $this->metadata === null ? null : ($this->metadata === [] ? new \stdClass() : $this->metadata),
-        ]);
+        return Serializer::object(
+            required: [
+                'content' => $this->content,
+                'conversation_id' => $this->conversationId,
+                'created_at' => $this->createdAt,
+                'message_id' => $this->messageId,
+                'role' => $this->role,
+            ],
+            optional: [
+                'metadata' => $this->metadata === null ? null : ($this->metadata === [] ? new \stdClass() : $this->metadata),
+            ],
+        );
     }
 
     /**

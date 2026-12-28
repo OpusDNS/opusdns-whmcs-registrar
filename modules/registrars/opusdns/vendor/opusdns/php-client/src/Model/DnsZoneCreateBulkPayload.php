@@ -40,10 +40,13 @@ final class DnsZoneCreateBulkPayload implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'instances' => $this->instances,
-            'template' => $this->template,
-        ]);
+        return Serializer::object(
+            required: [
+                'instances' => $this->instances,
+                'template' => $this->template,
+            ],
+            optional: [],
+        );
     }
 
     /**

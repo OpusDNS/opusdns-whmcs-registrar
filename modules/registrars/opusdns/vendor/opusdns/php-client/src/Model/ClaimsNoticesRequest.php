@@ -38,9 +38,12 @@ final class ClaimsNoticesRequest implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'claims_keys' => $this->claimsKeys,
-        ]);
+        return Serializer::object(
+            required: [
+                'claims_keys' => $this->claimsKeys,
+            ],
+            optional: [],
+        );
     }
 
     /**

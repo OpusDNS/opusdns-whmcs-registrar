@@ -45,12 +45,16 @@ final class MemoryFactCreateRequest implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'key' => $this->key,
-            'kind' => $this->kind,
-            'ttl_seconds' => $this->ttlSeconds,
-            'value' => $this->value === null ? null : ($this->value === [] ? new \stdClass() : $this->value),
-        ]);
+        return Serializer::object(
+            required: [
+                'key' => $this->key,
+                'kind' => $this->kind,
+            ],
+            optional: [
+                'ttl_seconds' => $this->ttlSeconds,
+                'value' => $this->value === null ? null : ($this->value === [] ? new \stdClass() : $this->value),
+            ],
+        );
     }
 
     /**

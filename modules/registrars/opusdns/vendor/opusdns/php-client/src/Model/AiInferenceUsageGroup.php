@@ -48,14 +48,17 @@ final class AiInferenceUsageGroup implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'cache_read_tokens' => $this->cacheReadTokens,
-            'cache_write_tokens' => $this->cacheWriteTokens,
-            'input_tokens' => $this->inputTokens,
-            'model' => $this->model,
-            'output_tokens' => $this->outputTokens,
-            'request_count' => $this->requestCount,
-        ]);
+        return Serializer::object(
+            required: [
+                'cache_read_tokens' => $this->cacheReadTokens,
+                'cache_write_tokens' => $this->cacheWriteTokens,
+                'input_tokens' => $this->inputTokens,
+                'model' => $this->model,
+                'output_tokens' => $this->outputTokens,
+                'request_count' => $this->requestCount,
+            ],
+            optional: [],
+        );
     }
 
     /**

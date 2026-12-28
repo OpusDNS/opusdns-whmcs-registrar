@@ -43,10 +43,14 @@ final class RequiredClaim implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'claim' => $this->claim,
-            'accepted_proofs' => $this->acceptedProofs,
-        ]);
+        return Serializer::object(
+            required: [
+                'claim' => $this->claim,
+            ],
+            optional: [
+                'accepted_proofs' => $this->acceptedProofs,
+            ],
+        );
     }
 
     /**

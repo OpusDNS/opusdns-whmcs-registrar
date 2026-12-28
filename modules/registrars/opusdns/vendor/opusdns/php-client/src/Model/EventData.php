@@ -50,12 +50,16 @@ final class EventData implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'message' => $this->message,
-            'details' => $this->details,
-            'error' => $this->error,
-            'version' => $this->version,
-        ]);
+        return Serializer::object(
+            required: [
+                'message' => $this->message,
+            ],
+            optional: [
+                'details' => $this->details,
+                'error' => $this->error,
+                'version' => $this->version,
+            ],
+        );
     }
 
     /**

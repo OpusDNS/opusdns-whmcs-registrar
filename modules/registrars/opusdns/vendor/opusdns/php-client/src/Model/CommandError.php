@@ -55,14 +55,18 @@ final class CommandError implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'error' => $this->error,
-            'index' => $this->index,
-            'code' => $this->code,
-            'instance_index' => $this->instanceIndex,
-            'resource_key' => $this->resourceKey,
-            'type' => $this->type,
-        ]);
+        return Serializer::object(
+            required: [
+                'error' => $this->error,
+                'index' => $this->index,
+            ],
+            optional: [
+                'code' => $this->code,
+                'instance_index' => $this->instanceIndex,
+                'resource_key' => $this->resourceKey,
+                'type' => $this->type,
+            ],
+        );
     }
 
     /**

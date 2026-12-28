@@ -64,16 +64,20 @@ final class DomainSearchSuggestionWithPrice implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'available' => $this->available,
-            'domain' => $this->domain,
-            'premium' => $this->premium,
-            'price' => $this->price,
-            'connected_account' => $this->connectedAccount,
-            'error' => $this->error,
-            'marketplace' => $this->marketplace,
-            'renewal_price' => $this->renewalPrice,
-        ]);
+        return Serializer::object(
+            required: [
+                'available' => $this->available,
+                'domain' => $this->domain,
+                'premium' => $this->premium,
+                'price' => $this->price,
+            ],
+            optional: [
+                'connected_account' => $this->connectedAccount,
+                'error' => $this->error,
+                'marketplace' => $this->marketplace,
+                'renewal_price' => $this->renewalPrice,
+            ],
+        );
     }
 
     /**

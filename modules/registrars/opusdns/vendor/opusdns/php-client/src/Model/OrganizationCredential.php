@@ -68,18 +68,22 @@ final class OrganizationCredential implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'api_key_id' => $this->apiKeyId,
-            'status' => $this->status,
-            'api_key_description' => $this->apiKeyDescription,
-            'api_key_name' => $this->apiKeyName,
-            'created_on' => $this->createdOn,
-            'deleted_on' => $this->deletedOn,
-            'expires_at' => $this->expiresAt,
-            'last_used_on' => $this->lastUsedOn,
-            'organization_id' => $this->organizationId,
-            'role' => $this->role,
-        ]);
+        return Serializer::object(
+            required: [
+                'api_key_id' => $this->apiKeyId,
+                'status' => $this->status,
+            ],
+            optional: [
+                'api_key_description' => $this->apiKeyDescription,
+                'api_key_name' => $this->apiKeyName,
+                'created_on' => $this->createdOn,
+                'deleted_on' => $this->deletedOn,
+                'expires_at' => $this->expiresAt,
+                'last_used_on' => $this->lastUsedOn,
+                'organization_id' => $this->organizationId,
+                'role' => $this->role,
+            ],
+        );
     }
 
     /**

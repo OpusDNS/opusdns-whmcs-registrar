@@ -54,15 +54,19 @@ final class OrganizationAttribute implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'key' => $this->key,
-            'organization_attribute_id' => $this->organizationAttributeId,
-            'created_on' => $this->createdOn,
-            'private' => $this->private,
-            'protected' => $this->protected,
-            'updated_on' => $this->updatedOn,
-            'value' => $this->value,
-        ]);
+        return Serializer::object(
+            required: [
+                'key' => $this->key,
+                'organization_attribute_id' => $this->organizationAttributeId,
+            ],
+            optional: [
+                'created_on' => $this->createdOn,
+                'private' => $this->private,
+                'protected' => $this->protected,
+                'updated_on' => $this->updatedOn,
+                'value' => $this->value,
+            ],
+        );
     }
 
     /**

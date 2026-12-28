@@ -41,9 +41,12 @@ final class ZoneVanitySetUpdate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'vanity_nameserver_set_id' => $this->vanityNameserverSetId,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'vanity_nameserver_set_id' => $this->vanityNameserverSetId,
+            ],
+        );
     }
 
     /**

@@ -28,7 +28,8 @@ final class DomainPreRegistrationRegistration implements ApiModel
      *     `max` of each role the phase supports. A role the phase requires that is missing is listed in
      *     `missing_contacts`. Ignored for Priority Access (`limited_registration`), which takes the matching
      *     domain's contacts.
-     * @param bool $createZone Create a zone for the domain on OpusDNS nameserver infrastructure
+     * @param bool $createZone Create a zone for the domain on OpusDNS nameserver infrastructure. `true` needs
+     *     `dns:manage`.
      * @param list<Nameserver>|null $nameservers The name servers for the domain
      */
     public function __construct(
@@ -61,14 +62,18 @@ final class DomainPreRegistrationRegistration implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'period' => $this->period,
-            'renewal_mode' => $this->renewalMode,
-            'attributes' => $this->attributes === null ? null : ($this->attributes === [] ? new \stdClass() : $this->attributes),
-            'contacts' => $this->contacts === null ? null : ($this->contacts === [] ? new \stdClass() : $this->contacts),
-            'create_zone' => $this->createZone,
-            'nameservers' => $this->nameservers,
-        ]);
+        return Serializer::object(
+            required: [
+                'period' => $this->period,
+                'renewal_mode' => $this->renewalMode,
+            ],
+            optional: [
+                'attributes' => $this->attributes === null ? null : ($this->attributes === [] ? new \stdClass() : $this->attributes),
+                'contacts' => $this->contacts === null ? null : ($this->contacts === [] ? new \stdClass() : $this->contacts),
+                'create_zone' => $this->createZone,
+                'nameservers' => $this->nameservers,
+            ],
+        );
     }
 
     /**

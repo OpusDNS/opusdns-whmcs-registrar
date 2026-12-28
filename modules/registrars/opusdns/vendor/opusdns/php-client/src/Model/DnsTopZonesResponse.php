@@ -56,14 +56,17 @@ final class DnsTopZonesResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'period' => $this->period,
-            'period_end' => $this->periodEnd->format('Y-m-d'),
-            'period_start' => $this->periodStart->format('Y-m-d'),
-            'rank_by' => $this->rankBy,
-            'results' => $this->results,
-            'statistics_updated_at' => $this->statisticsUpdatedAt,
-        ]);
+        return Serializer::object(
+            required: [
+                'period' => $this->period,
+                'period_end' => $this->periodEnd->format('Y-m-d'),
+                'period_start' => $this->periodStart->format('Y-m-d'),
+                'rank_by' => $this->rankBy,
+                'results' => $this->results,
+                'statistics_updated_at' => $this->statisticsUpdatedAt,
+            ],
+            optional: [],
+        );
     }
 
     /**

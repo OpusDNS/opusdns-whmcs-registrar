@@ -73,20 +73,24 @@ final class DomainDnssecDataResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'algorithm' => $this->algorithm,
-            'record_type' => $this->recordType,
-            'created_on' => $this->createdOn,
-            'digest' => $this->digest,
-            'digest_type' => $this->digestType,
-            'domain_dnssec_data_id' => $this->domainDnssecDataId,
-            'domain_id' => $this->domainId,
-            'flags' => $this->flags,
-            'key_tag' => $this->keyTag,
-            'protocol' => $this->protocol,
-            'public_key' => $this->publicKey,
-            'updated_on' => $this->updatedOn,
-        ]);
+        return Serializer::object(
+            required: [
+                'algorithm' => $this->algorithm,
+                'record_type' => $this->recordType,
+            ],
+            optional: [
+                'created_on' => $this->createdOn,
+                'digest' => $this->digest,
+                'digest_type' => $this->digestType,
+                'domain_dnssec_data_id' => $this->domainDnssecDataId,
+                'domain_id' => $this->domainId,
+                'flags' => $this->flags,
+                'key_tag' => $this->keyTag,
+                'protocol' => $this->protocol,
+                'public_key' => $this->publicKey,
+                'updated_on' => $this->updatedOn,
+            ],
+        );
     }
 
     /**

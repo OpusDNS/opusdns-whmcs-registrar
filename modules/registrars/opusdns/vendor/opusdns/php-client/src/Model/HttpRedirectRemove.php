@@ -41,12 +41,16 @@ final class HttpRedirectRemove implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'request_hostname' => $this->requestHostname,
-            'request_path' => $this->requestPath,
-            'request_protocol' => $this->requestProtocol,
-            'request_subdomain' => $this->requestSubdomain,
-        ]);
+        return Serializer::object(
+            required: [
+                'request_hostname' => $this->requestHostname,
+                'request_path' => $this->requestPath,
+                'request_protocol' => $this->requestProtocol,
+            ],
+            optional: [
+                'request_subdomain' => $this->requestSubdomain,
+            ],
+        );
     }
 
     /**

@@ -40,10 +40,13 @@ final class DnsZonePatchRrsetsBulkInstance implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'ops' => $this->ops,
-            'zone_name' => $this->zoneName,
-        ]);
+        return Serializer::object(
+            required: [
+                'ops' => $this->ops,
+                'zone_name' => $this->zoneName,
+            ],
+            optional: [],
+        );
     }
 
     /**

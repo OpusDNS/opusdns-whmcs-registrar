@@ -36,10 +36,13 @@ final class EventError implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'code' => $this->code,
-            'detail' => $this->detail,
-        ]);
+        return Serializer::object(
+            required: [
+                'code' => $this->code,
+                'detail' => $this->detail,
+            ],
+            optional: [],
+        );
     }
 
     /**

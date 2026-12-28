@@ -55,16 +55,20 @@ final class SupportTicketContext implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'context_id' => $this->contextId,
-            'conversation_id' => $this->conversationId,
-            'created_at' => $this->createdAt,
-            'organization_id' => $this->organizationId,
-            'payload' => $this->payload,
-            'user_id' => $this->userId,
-            'kind' => $this->kind,
-            'sent_at' => $this->sentAt,
-        ]);
+        return Serializer::object(
+            required: [
+                'context_id' => $this->contextId,
+                'conversation_id' => $this->conversationId,
+                'created_at' => $this->createdAt,
+                'organization_id' => $this->organizationId,
+                'payload' => $this->payload,
+                'user_id' => $this->userId,
+            ],
+            optional: [
+                'kind' => $this->kind,
+                'sent_at' => $this->sentAt,
+            ],
+        );
     }
 
     /**

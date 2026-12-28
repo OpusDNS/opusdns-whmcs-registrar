@@ -41,12 +41,15 @@ final class DnsRrsetWithOneRecordPatch implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'name' => $this->name,
-            'rdata' => $this->rdata,
-            'ttl' => $this->ttl,
-            'type' => $this->type,
-        ]);
+        return Serializer::object(
+            required: [
+                'name' => $this->name,
+                'rdata' => $this->rdata,
+                'ttl' => $this->ttl,
+                'type' => $this->type,
+            ],
+            optional: [],
+        );
     }
 
     /**

@@ -62,17 +62,21 @@ final class ParkingResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'created_on' => $this->createdOn,
-            'domain' => $this->domain,
-            'enabled' => $this->enabled,
-            'parking_id' => $this->parkingId,
-            'updated_on' => $this->updatedOn,
-            'compliance_status' => $this->complianceStatus,
-            'content_language' => $this->contentLanguage,
-            'content_url' => $this->contentUrl,
-            'note' => $this->note,
-        ]);
+        return Serializer::object(
+            required: [
+                'created_on' => $this->createdOn,
+                'domain' => $this->domain,
+                'enabled' => $this->enabled,
+                'parking_id' => $this->parkingId,
+                'updated_on' => $this->updatedOn,
+            ],
+            optional: [
+                'compliance_status' => $this->complianceStatus,
+                'content_language' => $this->contentLanguage,
+                'content_url' => $this->contentUrl,
+                'note' => $this->note,
+            ],
+        );
     }
 
     /**

@@ -37,9 +37,12 @@ final class ClearVanityNameserverSetDefaultRes implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'cleared' => $this->cleared,
-        ]);
+        return Serializer::object(
+            required: [
+                'cleared' => $this->cleared,
+            ],
+            optional: [],
+        );
     }
 
     /**

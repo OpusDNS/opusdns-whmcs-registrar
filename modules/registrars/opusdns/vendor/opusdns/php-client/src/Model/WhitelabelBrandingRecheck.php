@@ -55,12 +55,15 @@ final class WhitelabelBrandingRecheck implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'auth_subdomain' => $this->authSubdomain,
-            'create_zone' => $this->createZone,
-            'dashboard_subdomain' => $this->dashboardSubdomain,
-            'hostname' => $this->hostname,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'auth_subdomain' => $this->authSubdomain,
+                'create_zone' => $this->createZone,
+                'dashboard_subdomain' => $this->dashboardSubdomain,
+                'hostname' => $this->hostname,
+            ],
+        );
     }
 
     /**

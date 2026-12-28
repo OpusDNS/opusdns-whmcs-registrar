@@ -48,11 +48,15 @@ final class CustomFieldInitialValue implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'value' => $this->value,
-            'custom_field_id' => $this->customFieldId,
-            'key' => $this->key,
-        ]);
+        return Serializer::object(
+            required: [
+                'value' => $this->value,
+            ],
+            optional: [
+                'custom_field_id' => $this->customFieldId,
+                'key' => $this->key,
+            ],
+        );
     }
 
     /**

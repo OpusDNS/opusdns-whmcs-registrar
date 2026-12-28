@@ -52,14 +52,17 @@ final class PaginationMetadataDTO implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'current_page' => $this->currentPage,
-            'has_next_page' => $this->hasNextPage,
-            'has_previous_page' => $this->hasPreviousPage,
-            'page_size' => $this->pageSize,
-            'total_items' => $this->totalItems,
-            'total_pages' => $this->totalPages,
-        ]);
+        return Serializer::object(
+            required: [
+                'current_page' => $this->currentPage,
+                'has_next_page' => $this->hasNextPage,
+                'has_previous_page' => $this->hasPreviousPage,
+                'page_size' => $this->pageSize,
+                'total_items' => $this->totalItems,
+                'total_pages' => $this->totalPages,
+            ],
+            optional: [],
+        );
     }
 
     /**

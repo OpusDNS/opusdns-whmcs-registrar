@@ -98,27 +98,31 @@ final class TransferPoliciesBase implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'authinfo_required' => $this->authinfoRequired,
-            'transfer_lock_policy' => $this->transferLockPolicy,
-            'authinfo_max_length' => $this->authinfoMaxLength,
-            'authinfo_min_length' => $this->authinfoMinLength,
-            'authinfo_pattern' => $this->authinfoPattern,
-            'authinfo_set_by_registrar' => $this->authinfoSetByRegistrar,
-            'authinfo_time_limited' => $this->authinfoTimeLimited,
-            'authinfo_validity_period' => $this->authinfoValidityPeriod,
-            'contacts_in_transfer_command' => $this->contactsInTransferCommand,
-            'info_contact_authinfo' => $this->infoContactAuthinfo,
-            'info_domain_authinfo' => $this->infoDomainAuthinfo,
-            'post_transfer_requirements' => $this->postTransferRequirements,
-            'supported' => $this->supported,
-            'transfer_ack' => $this->transferAck,
-            'transfer_email_required' => $this->transferEmailRequired,
-            'transfer_nack' => $this->transferNack,
-            'transfer_renewal_period' => $this->transferRenewalPeriod,
-            'transfer_renews_domain' => $this->transferRenewsDomain,
-            'transfer_time' => $this->transferTime,
-        ]);
+        return Serializer::object(
+            required: [
+                'authinfo_required' => $this->authinfoRequired,
+                'transfer_lock_policy' => $this->transferLockPolicy,
+            ],
+            optional: [
+                'authinfo_max_length' => $this->authinfoMaxLength,
+                'authinfo_min_length' => $this->authinfoMinLength,
+                'authinfo_pattern' => $this->authinfoPattern,
+                'authinfo_set_by_registrar' => $this->authinfoSetByRegistrar,
+                'authinfo_time_limited' => $this->authinfoTimeLimited,
+                'authinfo_validity_period' => $this->authinfoValidityPeriod,
+                'contacts_in_transfer_command' => $this->contactsInTransferCommand,
+                'info_contact_authinfo' => $this->infoContactAuthinfo,
+                'info_domain_authinfo' => $this->infoDomainAuthinfo,
+                'post_transfer_requirements' => $this->postTransferRequirements,
+                'supported' => $this->supported,
+                'transfer_ack' => $this->transferAck,
+                'transfer_email_required' => $this->transferEmailRequired,
+                'transfer_nack' => $this->transferNack,
+                'transfer_renewal_period' => $this->transferRenewalPeriod,
+                'transfer_renews_domain' => $this->transferRenewsDomain,
+                'transfer_time' => $this->transferTime,
+            ],
+        );
     }
 
     /**

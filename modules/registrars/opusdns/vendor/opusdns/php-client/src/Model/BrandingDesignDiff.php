@@ -39,10 +39,13 @@ final class BrandingDesignDiff implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'changed_paths' => $this->changedPaths,
-            'merged_with_current' => $this->mergedWithCurrent,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'changed_paths' => $this->changedPaths,
+                'merged_with_current' => $this->mergedWithCurrent,
+            ],
+        );
     }
 
     /**

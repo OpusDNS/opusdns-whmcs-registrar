@@ -59,16 +59,20 @@ final class JobBatchMetadataResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'batch_id' => $this->batchId,
-            'created_on' => $this->createdOn,
-            'job_counts' => $this->jobCounts,
-            'status' => $this->status,
-            'total_jobs' => $this->totalJobs,
-            'finished_at' => $this->finishedAt,
-            'label' => $this->label,
-            'started_at' => $this->startedAt,
-        ]);
+        return Serializer::object(
+            required: [
+                'batch_id' => $this->batchId,
+                'created_on' => $this->createdOn,
+                'job_counts' => $this->jobCounts,
+                'status' => $this->status,
+                'total_jobs' => $this->totalJobs,
+            ],
+            optional: [
+                'finished_at' => $this->finishedAt,
+                'label' => $this->label,
+                'started_at' => $this->startedAt,
+            ],
+        );
     }
 
     /**

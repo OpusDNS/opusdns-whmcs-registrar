@@ -51,14 +51,18 @@ final class AuditCoverage implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'not_checked' => $this->notChecked,
-            'domain_checker' => $this->domainChecker,
-            'index' => $this->index,
-            'newest_sync' => $this->newestSync,
-            'oldest_sync' => $this->oldestSync,
-            'opusdns_api' => $this->opusdnsApi,
-        ]);
+        return Serializer::object(
+            required: [
+                'not_checked' => $this->notChecked,
+            ],
+            optional: [
+                'domain_checker' => $this->domainChecker,
+                'index' => $this->index,
+                'newest_sync' => $this->newestSync,
+                'oldest_sync' => $this->oldestSync,
+                'opusdns_api' => $this->opusdnsApi,
+            ],
+        );
     }
 
     /**

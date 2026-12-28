@@ -49,13 +49,17 @@ final class DomainModificationPart implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'fields' => $this->fields,
-            'status' => $this->status,
-            'after' => $this->after,
-            'before' => $this->before,
-            'message' => $this->message,
-        ]);
+        return Serializer::object(
+            required: [
+                'fields' => $this->fields,
+                'status' => $this->status,
+            ],
+            optional: [
+                'after' => $this->after,
+                'before' => $this->before,
+                'message' => $this->message,
+            ],
+        );
     }
 
     /**

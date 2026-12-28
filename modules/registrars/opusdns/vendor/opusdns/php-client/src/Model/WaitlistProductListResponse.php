@@ -40,9 +40,12 @@ final class WaitlistProductListResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'products' => $this->products,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'products' => $this->products,
+            ],
+        );
     }
 
     /**

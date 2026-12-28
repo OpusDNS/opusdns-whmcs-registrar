@@ -41,10 +41,13 @@ final class PricingPeriod implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'unit' => $this->unit,
-            'value' => $this->value,
-        ]);
+        return Serializer::object(
+            required: [
+                'unit' => $this->unit,
+                'value' => $this->value,
+            ],
+            optional: [],
+        );
     }
 
     /**

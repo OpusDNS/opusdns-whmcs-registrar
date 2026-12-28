@@ -53,13 +53,17 @@ final class DomainAuthCodeResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'delivery' => $this->delivery,
-            'name' => $this->name,
-            'auth_code' => $this->authCode,
-            'auth_code_expires_on' => $this->authCodeExpiresOn,
-            'recipients' => $this->recipients,
-        ]);
+        return Serializer::object(
+            required: [
+                'delivery' => $this->delivery,
+                'name' => $this->name,
+            ],
+            optional: [
+                'auth_code' => $this->authCode,
+                'auth_code_expires_on' => $this->authCodeExpiresOn,
+                'recipients' => $this->recipients,
+            ],
+        );
     }
 
     /**

@@ -45,11 +45,15 @@ final class PremiumDomainsBase implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'supported' => $this->supported,
-            'affects' => $this->affects,
-            'source' => $this->source,
-        ]);
+        return Serializer::object(
+            required: [
+                'supported' => $this->supported,
+            ],
+            optional: [
+                'affects' => $this->affects,
+                'source' => $this->source,
+            ],
+        );
     }
 
     /**

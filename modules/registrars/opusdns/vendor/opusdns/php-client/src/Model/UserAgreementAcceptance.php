@@ -47,12 +47,16 @@ final class UserAgreementAcceptance implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'accepted' => $this->accepted,
-            'type' => $this->type,
-            'url' => $this->url,
-            'version' => $this->version,
-        ]);
+        return Serializer::object(
+            required: [
+                'accepted' => $this->accepted,
+                'type' => $this->type,
+            ],
+            optional: [
+                'url' => $this->url,
+                'version' => $this->version,
+            ],
+        );
     }
 
     /**

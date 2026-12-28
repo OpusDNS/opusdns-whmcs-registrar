@@ -37,9 +37,12 @@ final class DomainForwardProtocolSetRequest implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'redirects' => $this->redirects,
-        ]);
+        return Serializer::object(
+            required: [
+                'redirects' => $this->redirects,
+            ],
+            optional: [],
+        );
     }
 
     /**

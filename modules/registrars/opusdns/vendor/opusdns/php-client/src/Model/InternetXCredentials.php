@@ -19,7 +19,7 @@ final class InternetXCredentials implements ApiModel
      * @param string $username User name at the registrar
      * @param bool $allowWhoisPrivacyOff When transfer-on-renew is enabled, allow OpusDNS to turn off a domain's
      *     WHOIS privacy at InterNetX so the transfer can go through
-     * @param int $context Your AutoDNS context; keep 4 unless your account uses another
+     * @param int $context Context ID at AutoDNS
      * @param bool $includeSubAccounts Also sync the domains, zones and contacts of the account's sub-accounts
      */
     public function __construct(
@@ -50,13 +50,17 @@ final class InternetXCredentials implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'password' => $this->password,
-            'username' => $this->username,
-            'allow_whois_privacy_off' => $this->allowWhoisPrivacyOff,
-            'context' => $this->context,
-            'include_sub_accounts' => $this->includeSubAccounts,
-        ]);
+        return Serializer::object(
+            required: [
+                'password' => $this->password,
+                'username' => $this->username,
+            ],
+            optional: [
+                'allow_whois_privacy_off' => $this->allowWhoisPrivacyOff,
+                'context' => $this->context,
+                'include_sub_accounts' => $this->includeSubAccounts,
+            ],
+        );
     }
 
     /**

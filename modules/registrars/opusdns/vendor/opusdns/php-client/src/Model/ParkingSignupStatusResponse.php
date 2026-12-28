@@ -46,11 +46,15 @@ final class ParkingSignupStatusResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'has_accepted_agreement' => $this->hasAcceptedAgreement,
-            'accepted_at' => $this->acceptedAt,
-            'agreement_version' => $this->agreementVersion,
-        ]);
+        return Serializer::object(
+            required: [
+                'has_accepted_agreement' => $this->hasAcceptedAgreement,
+            ],
+            optional: [
+                'accepted_at' => $this->acceptedAt,
+                'agreement_version' => $this->agreementVersion,
+            ],
+        );
     }
 
     /**

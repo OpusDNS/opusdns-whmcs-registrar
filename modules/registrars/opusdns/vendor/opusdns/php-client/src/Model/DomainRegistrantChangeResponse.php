@@ -74,20 +74,24 @@ final class DomainRegistrantChangeResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'created_on' => $this->createdOn,
-            'domain_id' => $this->domainId,
-            'material' => $this->material,
-            'new_registrant' => $this->newRegistrant,
-            'previous_registrant' => $this->previousRegistrant,
-            'registrant_change_id' => $this->registrantChangeId,
-            'status' => $this->status,
-            'transfer_lock_opt_out' => $this->transferLockOptOut,
-            'confirmation_deadline' => $this->confirmationDeadline,
-            'confirmation_method' => $this->confirmationMethod,
-            'failure_reason' => $this->failureReason,
-            'transfer_lock_until' => $this->transferLockUntil,
-        ]);
+        return Serializer::object(
+            required: [
+                'created_on' => $this->createdOn,
+                'domain_id' => $this->domainId,
+                'material' => $this->material,
+                'new_registrant' => $this->newRegistrant,
+                'previous_registrant' => $this->previousRegistrant,
+                'registrant_change_id' => $this->registrantChangeId,
+                'status' => $this->status,
+                'transfer_lock_opt_out' => $this->transferLockOptOut,
+                'confirmation_deadline' => $this->confirmationDeadline,
+                'confirmation_method' => $this->confirmationMethod,
+                'failure_reason' => $this->failureReason,
+            ],
+            optional: [
+                'transfer_lock_until' => $this->transferLockUntil,
+            ],
+        );
     }
 
     /**

@@ -89,26 +89,30 @@ final class TldSpecificationResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'characters' => $this->characters,
-            'dns_configuration' => $this->dnsConfiguration,
-            'domain_lifecycle' => $this->domainLifecycle,
-            'domain_statuses' => $this->domainStatuses,
-            'idn' => $this->idn,
-            'tlds' => $this->tlds,
-            'transfer_policies' => $this->transferPolicies,
-            'contacts' => $this->contacts,
-            'launch_phases' => $this->launchPhases,
-            'legal_requirements' => $this->legalRequirements,
-            'local_presence' => $this->localPresence,
-            'parking_enabled' => $this->parkingEnabled,
-            'premium_domains' => $this->premiumDomains,
-            'rdap' => $this->rdap,
-            'registry_lock' => $this->registryLock,
-            'reserved_domains' => $this->reservedDomains,
-            'verification_policies' => $this->verificationPolicies === null ? null : ($this->verificationPolicies === [] ? new \stdClass() : $this->verificationPolicies),
-            'whois' => $this->whois,
-        ]);
+        return Serializer::object(
+            required: [
+                'characters' => $this->characters,
+                'dns_configuration' => $this->dnsConfiguration,
+                'domain_lifecycle' => $this->domainLifecycle,
+                'domain_statuses' => $this->domainStatuses,
+                'idn' => $this->idn,
+                'tlds' => $this->tlds,
+                'transfer_policies' => $this->transferPolicies,
+            ],
+            optional: [
+                'contacts' => $this->contacts,
+                'launch_phases' => $this->launchPhases,
+                'legal_requirements' => $this->legalRequirements,
+                'local_presence' => $this->localPresence,
+                'parking_enabled' => $this->parkingEnabled,
+                'premium_domains' => $this->premiumDomains,
+                'rdap' => $this->rdap,
+                'registry_lock' => $this->registryLock,
+                'reserved_domains' => $this->reservedDomains,
+                'verification_policies' => $this->verificationPolicies === null ? null : ($this->verificationPolicies === [] ? new \stdClass() : $this->verificationPolicies),
+                'whois' => $this->whois,
+            ],
+        );
     }
 
     /**

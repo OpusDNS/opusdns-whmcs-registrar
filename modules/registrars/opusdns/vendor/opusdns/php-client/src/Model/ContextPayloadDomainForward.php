@@ -44,11 +44,15 @@ final class ContextPayloadDomainForward implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'results' => $this->results,
-            'meta' => $this->meta,
-            'pagination' => $this->pagination,
-        ]);
+        return Serializer::object(
+            required: [
+                'results' => $this->results,
+            ],
+            optional: [
+                'meta' => $this->meta,
+                'pagination' => $this->pagination,
+            ],
+        );
     }
 
     /**

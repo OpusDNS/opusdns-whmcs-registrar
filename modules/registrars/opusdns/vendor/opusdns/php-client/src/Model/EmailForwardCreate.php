@@ -41,11 +41,15 @@ final class EmailForwardCreate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'hostname' => $this->hostname,
-            'aliases' => $this->aliases,
-            'enabled' => $this->enabled,
-        ]);
+        return Serializer::object(
+            required: [
+                'hostname' => $this->hostname,
+            ],
+            optional: [
+                'aliases' => $this->aliases,
+                'enabled' => $this->enabled,
+            ],
+        );
     }
 
     /**

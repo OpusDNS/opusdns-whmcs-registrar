@@ -317,7 +317,8 @@ final class ContactService
     /**
      * Email Verify Contact
      *
-     * Serves the link in the verification mail; not meant for integrations.
+     * Serves the link of verification mails sent before they linked to the confirmation page directly; not
+     * meant for integrations.
      *
      * @param string|null $xDatetimeFormat Deprecated: has no effect and will be removed from this specification on
      *     2026-11-12; the API keeps ignoring it if sent. Response datetimes are always normalized to UTC and
@@ -341,7 +342,8 @@ final class ContactService
      *
      * Required permissions: contacts:read
      *
-     * @param list<ContactIncludeField|string>|null $include
+     * @param list<ContactIncludeField|string>|null $include Include additional data in the response. Can be
+     *     specified multiple times.
      * @param string|null $xDatetimeFormat Deprecated: has no effect and will be removed from this specification on
      *     2026-11-12; the API keeps ignoring it if sent. Response datetimes are always normalized to UTC and
      *     serialized as RFC 3339 with a `Z` suffix.

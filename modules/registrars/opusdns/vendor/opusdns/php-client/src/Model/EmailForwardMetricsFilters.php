@@ -46,12 +46,16 @@ final class EmailForwardMetricsFilters implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'domain' => $this->domain,
-            'end_time' => $this->endTime,
-            'include_aliases' => $this->includeAliases,
-            'start_time' => $this->startTime,
-        ]);
+        return Serializer::object(
+            required: [
+                'domain' => $this->domain,
+            ],
+            optional: [
+                'end_time' => $this->endTime,
+                'include_aliases' => $this->includeAliases,
+                'start_time' => $this->startTime,
+            ],
+        );
     }
 
     /**

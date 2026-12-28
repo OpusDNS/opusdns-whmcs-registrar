@@ -12,4 +12,5 @@ namespace OpusDNS\Client\Enum;
 enum ContactIncludeField: string
 {
     case TAGS = 'tags';
+    case ADDRESS_SCORING = 'address-scoring';
 }

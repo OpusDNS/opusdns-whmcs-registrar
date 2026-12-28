@@ -52,15 +52,18 @@ final class AuditRule implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'fix' => $this->fix,
-            'id' => $this->id,
-            'sample' => $this->sample,
-            'count' => $this->count,
-            'explanation' => $this->explanation,
-            'severity' => $this->severity,
-            'title' => $this->title,
-        ]);
+        return Serializer::object(
+            required: [
+                'fix' => $this->fix,
+                'id' => $this->id,
+                'sample' => $this->sample,
+                'count' => $this->count,
+                'explanation' => $this->explanation,
+                'severity' => $this->severity,
+                'title' => $this->title,
+            ],
+            optional: [],
+        );
     }
 
     /**

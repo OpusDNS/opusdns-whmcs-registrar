@@ -48,12 +48,15 @@ final class DomainRenewalPriceResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'currency' => $this->currency,
-            'is_premium' => $this->isPremium,
-            'period' => $this->period,
-            'price' => $this->price,
-        ]);
+        return Serializer::object(
+            required: [
+                'currency' => $this->currency,
+                'is_premium' => $this->isPremium,
+                'period' => $this->period,
+                'price' => $this->price,
+            ],
+            optional: [],
+        );
     }
 
     /**

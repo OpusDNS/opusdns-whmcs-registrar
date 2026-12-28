@@ -60,15 +60,19 @@ final class PremiumPriceEntryRes implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'action' => $this->action,
-            'currency' => $this->currency,
-            'price' => $this->price,
-            'quote_currency' => $this->quoteCurrency,
-            'quote_price' => $this->quotePrice,
-            'registry_fee' => $this->registryFee,
-            'registry_fee_currency' => $this->registryFeeCurrency,
-        ]);
+        return Serializer::object(
+            required: [
+                'action' => $this->action,
+                'currency' => $this->currency,
+                'price' => $this->price,
+            ],
+            optional: [
+                'quote_currency' => $this->quoteCurrency,
+                'quote_price' => $this->quotePrice,
+                'registry_fee' => $this->registryFee,
+                'registry_fee_currency' => $this->registryFeeCurrency,
+            ],
+        );
     }
 
     /**

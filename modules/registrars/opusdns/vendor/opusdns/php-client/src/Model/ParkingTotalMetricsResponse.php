@@ -40,10 +40,13 @@ final class ParkingTotalMetricsResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'total_count' => $this->totalCount,
-            'total_metrics' => $this->totalMetrics,
-        ]);
+        return Serializer::object(
+            required: [
+                'total_count' => $this->totalCount,
+                'total_metrics' => $this->totalMetrics,
+            ],
+            optional: [],
+        );
     }
 
     /**

@@ -38,11 +38,14 @@ final class ParkingDisableWorkerPayload implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'operation' => $this->operation,
-            'parking' => $this->parking,
-            'type' => $this->type,
-        ]);
+        return Serializer::object(
+            required: [
+                'operation' => $this->operation,
+                'parking' => $this->parking,
+                'type' => $this->type,
+            ],
+            optional: [],
+        );
     }
 
     /**

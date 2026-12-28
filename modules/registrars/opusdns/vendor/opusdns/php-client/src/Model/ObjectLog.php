@@ -71,18 +71,22 @@ final class ObjectLog implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'action' => $this->action,
-            'created_on' => $this->createdOn,
-            'object_id' => $this->objectId,
-            'object_log_id' => $this->objectLogId,
-            'object_type' => $this->objectType,
-            'changes' => $this->changes,
-            'details' => $this->details === null ? null : ($this->details === [] ? new \stdClass() : $this->details),
-            'performed_by_id' => $this->performedById,
-            'performed_by_type' => $this->performedByType,
-            'server_request_id' => $this->serverRequestId,
-        ]);
+        return Serializer::object(
+            required: [
+                'action' => $this->action,
+                'created_on' => $this->createdOn,
+                'object_id' => $this->objectId,
+                'object_log_id' => $this->objectLogId,
+                'object_type' => $this->objectType,
+            ],
+            optional: [
+                'changes' => $this->changes,
+                'details' => $this->details === null ? null : ($this->details === [] ? new \stdClass() : $this->details),
+                'performed_by_id' => $this->performedById,
+                'performed_by_type' => $this->performedByType,
+                'server_request_id' => $this->serverRequestId,
+            ],
+        );
     }
 
     /**

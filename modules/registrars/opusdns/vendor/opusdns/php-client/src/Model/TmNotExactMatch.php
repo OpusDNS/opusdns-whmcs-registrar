@@ -46,11 +46,14 @@ final class TmNotExactMatch implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'court' => $this->court,
-            'intro' => $this->intro,
-            'udrp' => $this->udrp,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'court' => $this->court,
+                'intro' => $this->intro,
+                'udrp' => $this->udrp,
+            ],
+        );
     }
 
     /**

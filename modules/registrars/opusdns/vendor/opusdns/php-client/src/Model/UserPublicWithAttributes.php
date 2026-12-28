@@ -80,22 +80,26 @@ final class UserPublicWithAttributes implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'email' => $this->email,
-            'first_name' => $this->firstName,
-            'last_name' => $this->lastName,
-            'locale' => $this->locale,
-            'provisioned_by' => $this->provisionedBy,
-            'sso_managed_fields' => $this->ssoManagedFields,
-            'username' => $this->username,
-            'created_on' => $this->createdOn,
-            'identity_provider' => $this->identityProvider,
-            'organization_id' => $this->organizationId,
-            'phone' => $this->phone,
-            'updated_on' => $this->updatedOn,
-            'user_attributes' => $this->userAttributes === null ? null : ($this->userAttributes === [] ? new \stdClass() : $this->userAttributes),
-            'user_id' => $this->userId,
-        ]);
+        return Serializer::object(
+            required: [
+                'email' => $this->email,
+                'first_name' => $this->firstName,
+                'last_name' => $this->lastName,
+                'locale' => $this->locale,
+                'provisioned_by' => $this->provisionedBy,
+                'sso_managed_fields' => $this->ssoManagedFields,
+                'username' => $this->username,
+                'identity_provider' => $this->identityProvider,
+            ],
+            optional: [
+                'created_on' => $this->createdOn,
+                'organization_id' => $this->organizationId,
+                'phone' => $this->phone,
+                'updated_on' => $this->updatedOn,
+                'user_attributes' => $this->userAttributes === null ? null : ($this->userAttributes === [] ? new \stdClass() : $this->userAttributes),
+                'user_id' => $this->userId,
+            ],
+        );
     }
 
     /**

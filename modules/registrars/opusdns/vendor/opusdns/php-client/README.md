@@ -156,8 +156,10 @@ every enumeration is a backed `enum` in `OpusDNS\Client\Enum`.
 - Every service method that takes a body accepts either the model or a plain array with the JSON field names.
 - Models implement `JsonSerializable`, so `json_encode($domain)` and framework JSON responses produce the API's
   own shape.
-- `toArray()` omits properties that are `null`. `new DomainUpdate(authCode: null)` therefore leaves the auth code
-  untouched. To send an explicit `null`, pass a plain array: `updateDomain('example.com', ['auth_code' => null])`.
+- `toArray()` omits optional properties that are `null`. `new DomainUpdate(authCode: null)` therefore leaves the
+  auth code untouched.
+- A property the specification requires is always sent, also when it is `null`.
+  `new CustomFieldValueSet(value: null, key: 'colour')` sends `{"value":null,"key":"colour"}`.
 - Enumerated fields are typed as the enum or its raw value, for example `RenewalMode|string`. Known values
   hydrate to the enum case, so `$domain->renewalMode === RenewalMode::EXPIRE` works; a value this version of
   the client does not know is kept as the raw string, so `match` expressions need a default arm.

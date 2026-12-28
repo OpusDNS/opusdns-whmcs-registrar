@@ -55,13 +55,17 @@ final class CustomRoleCreate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'name' => $this->name,
-            'permissions' => $this->permissions,
-            'description' => $this->description,
-            'own_organization' => $this->ownOrganization,
-            'sub_organizations' => $this->subOrganizations,
-        ]);
+        return Serializer::object(
+            required: [
+                'name' => $this->name,
+                'permissions' => $this->permissions,
+            ],
+            optional: [
+                'description' => $this->description,
+                'own_organization' => $this->ownOrganization,
+                'sub_organizations' => $this->subOrganizations,
+            ],
+        );
     }
 
     /**

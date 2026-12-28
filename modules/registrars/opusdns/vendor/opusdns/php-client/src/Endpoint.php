@@ -71,7 +71,7 @@ final class Endpoint
     /** GET, POST */
     public const CONNECT_REGISTRARS = '/v1/connect/registrars';
 
-    /** GET, PUT, DELETE */
+    /** GET, PUT, PATCH, DELETE */
     public const CONNECT_REGISTRARS_BY_REGISTRAR_CREDENTIAL_ID = '/v1/connect/registrars/{registrar_credential_id}';
 
     /** GET, POST, DELETE */
@@ -228,7 +228,7 @@ final class Endpoint
     public const DOMAINS_TLD_SPECIFIC_CZ_BY_DOMAIN_REFERENCE_AUTH_CODE_REQUEST = '/v1/domains/tld-specific/cz/{domain_reference}/auth_code/request';
 
     /** POST */
-    public const DOMAINS_TLD_SPECIFIC_DE_BY_DOMAIN_REFERENCE_AUTHINFO2 = '/v1/domains/tld-specific/de/{domain_reference}/authinfo2';
+    public const DOMAINS_TLD_SPECIFIC_DE_BY_DOMAIN_NAME_AUTHINFO2 = '/v1/domains/tld-specific/de/{domain_name}/authinfo2';
 
     /** POST */
     public const DOMAINS_TLD_SPECIFIC_DE_BY_DOMAIN_REFERENCE_TRANSIT = '/v1/domains/tld-specific/de/{domain_reference}/transit';
@@ -277,6 +277,15 @@ final class Endpoint
 
     /** POST */
     public const DOMAINS_BY_DOMAIN_REFERENCE_DNSSEC_ENABLE = '/v1/domains/{domain_reference}/dnssec/enable';
+
+    /** GET, POST, DELETE */
+    public const DOMAINS_BY_DOMAIN_REFERENCE_REGISTRANT_CHANGE = '/v1/domains/{domain_reference}/registrant-change';
+
+    /** POST */
+    public const DOMAINS_BY_DOMAIN_REFERENCE_REGISTRANT_CHANGE_CONFIRM = '/v1/domains/{domain_reference}/registrant-change/confirm';
+
+    /** GET */
+    public const DOMAINS_BY_DOMAIN_REFERENCE_REGISTRANT_CHANGES = '/v1/domains/{domain_reference}/registrant-changes';
 
     /** POST */
     public const DOMAINS_BY_DOMAIN_REFERENCE_RENEW = '/v1/domains/{domain_reference}/renew';

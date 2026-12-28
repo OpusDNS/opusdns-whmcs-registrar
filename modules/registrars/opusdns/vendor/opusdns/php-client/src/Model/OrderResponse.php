@@ -65,16 +65,20 @@ final class OrderResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'created_on' => $this->createdOn,
-            'items' => $this->items,
-            'order_id' => $this->orderId,
-            'status' => $this->status,
-            'updated_on' => $this->updatedOn,
-            'currency' => $this->currency,
-            'refused' => $this->refused,
-            'total_price' => $this->totalPrice,
-        ]);
+        return Serializer::object(
+            required: [
+                'created_on' => $this->createdOn,
+                'items' => $this->items,
+                'order_id' => $this->orderId,
+                'status' => $this->status,
+                'updated_on' => $this->updatedOn,
+                'currency' => $this->currency,
+                'total_price' => $this->totalPrice,
+            ],
+            optional: [
+                'refused' => $this->refused,
+            ],
+        );
     }
 
     /**

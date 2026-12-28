@@ -53,14 +53,18 @@ final class AuditFix implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'fix_context_id' => $this->fixContextId,
-            'fixable_count' => $this->fixableCount,
-            'hint' => $this->hint,
-            'reason' => $this->reason,
-            'template' => $this->template === null ? null : ($this->template === [] ? new \stdClass() : $this->template),
-            'tool' => $this->tool,
-        ]);
+        return Serializer::object(
+            required: [
+                'hint' => $this->hint,
+            ],
+            optional: [
+                'fix_context_id' => $this->fixContextId,
+                'fixable_count' => $this->fixableCount,
+                'reason' => $this->reason,
+                'template' => $this->template === null ? null : ($this->template === [] ? new \stdClass() : $this->template),
+                'tool' => $this->tool,
+            ],
+        );
     }
 
     /**

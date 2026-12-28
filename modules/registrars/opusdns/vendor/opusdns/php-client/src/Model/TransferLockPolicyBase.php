@@ -40,10 +40,13 @@ final class TransferLockPolicyBase implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'supported_by_registrar' => $this->supportedByRegistrar,
-            'supported_by_registry' => $this->supportedByRegistry,
-        ]);
+        return Serializer::object(
+            required: [
+                'supported_by_registrar' => $this->supportedByRegistrar,
+                'supported_by_registry' => $this->supportedByRegistry,
+            ],
+            optional: [],
+        );
     }
 
     /**

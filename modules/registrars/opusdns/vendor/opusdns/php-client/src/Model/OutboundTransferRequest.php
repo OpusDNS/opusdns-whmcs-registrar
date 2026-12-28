@@ -38,9 +38,12 @@ final class OutboundTransferRequest implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'action' => $this->action,
-        ]);
+        return Serializer::object(
+            required: [
+                'action' => $this->action,
+            ],
+            optional: [],
+        );
     }
 
     /**

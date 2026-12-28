@@ -54,13 +54,16 @@ final class CustomRoleUpdate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'description' => $this->description,
-            'name' => $this->name,
-            'own_organization' => $this->ownOrganization,
-            'permissions' => $this->permissions,
-            'sub_organizations' => $this->subOrganizations,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'description' => $this->description,
+                'name' => $this->name,
+                'own_organization' => $this->ownOrganization,
+                'permissions' => $this->permissions,
+                'sub_organizations' => $this->subOrganizations,
+            ],
+        );
     }
 
     /**

@@ -37,10 +37,13 @@ final class CreateReportReq implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'registrar_credential_id' => $this->registrarCredentialId,
-            'report_type' => $this->reportType,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'registrar_credential_id' => $this->registrarCredentialId,
+                'report_type' => $this->reportType,
+            ],
+        );
     }
 
     /**

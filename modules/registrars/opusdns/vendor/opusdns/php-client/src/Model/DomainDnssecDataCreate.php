@@ -61,16 +61,20 @@ final class DomainDnssecDataCreate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'algorithm' => $this->algorithm,
-            'record_type' => $this->recordType,
-            'digest' => $this->digest,
-            'digest_type' => $this->digestType,
-            'flags' => $this->flags,
-            'key_tag' => $this->keyTag,
-            'protocol' => $this->protocol,
-            'public_key' => $this->publicKey,
-        ]);
+        return Serializer::object(
+            required: [
+                'algorithm' => $this->algorithm,
+                'record_type' => $this->recordType,
+            ],
+            optional: [
+                'digest' => $this->digest,
+                'digest_type' => $this->digestType,
+                'flags' => $this->flags,
+                'key_tag' => $this->keyTag,
+                'protocol' => $this->protocol,
+                'public_key' => $this->publicKey,
+            ],
+        );
     }
 
     /**

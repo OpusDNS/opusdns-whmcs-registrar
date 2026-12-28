@@ -43,11 +43,15 @@ final class DomainRenewRequest implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'current_expiry_date' => $this->currentExpiryDate,
-            'period' => $this->period,
-            'expected_price' => $this->expectedPrice,
-        ]);
+        return Serializer::object(
+            required: [
+                'current_expiry_date' => $this->currentExpiryDate,
+                'period' => $this->period,
+            ],
+            optional: [
+                'expected_price' => $this->expectedPrice,
+            ],
+        );
     }
 
     /**

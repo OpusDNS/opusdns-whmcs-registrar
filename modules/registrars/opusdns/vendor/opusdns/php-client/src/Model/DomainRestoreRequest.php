@@ -43,11 +43,14 @@ final class DomainRestoreRequest implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'additional_info' => $this->additionalInfo,
-            'expected_price' => $this->expectedPrice,
-            'reason' => $this->reason,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'additional_info' => $this->additionalInfo,
+                'expected_price' => $this->expectedPrice,
+                'reason' => $this->reason,
+            ],
+        );
     }
 
     /**

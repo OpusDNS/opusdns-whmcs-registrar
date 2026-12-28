@@ -38,11 +38,15 @@ final class OrganizationTokenResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'access_token' => $this->accessToken,
-            'expires_in' => $this->expiresIn,
-            'token_type' => $this->tokenType,
-        ]);
+        return Serializer::object(
+            required: [
+                'access_token' => $this->accessToken,
+                'expires_in' => $this->expiresIn,
+            ],
+            optional: [
+                'token_type' => $this->tokenType,
+            ],
+        );
     }
 
     /**

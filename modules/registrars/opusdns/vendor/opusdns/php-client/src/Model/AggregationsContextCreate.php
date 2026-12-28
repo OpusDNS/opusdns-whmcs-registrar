@@ -36,10 +36,14 @@ final class AggregationsContextCreate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'payload' => $this->payload,
-            'kind' => $this->kind,
-        ]);
+        return Serializer::object(
+            required: [
+                'payload' => $this->payload,
+            ],
+            optional: [
+                'kind' => $this->kind,
+            ],
+        );
     }
 
     /**

@@ -52,16 +52,20 @@ final class ContactVerificationStatus implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'claim' => $this->claim,
-            'state' => $this->state,
-            'attestation_reference' => $this->attestationReference,
-            'eid' => $this->eid,
-            'expires_on' => $this->expiresOn,
-            'method' => $this->method,
-            'proof' => $this->proof,
-            'verified_on' => $this->verifiedOn,
-        ]);
+        return Serializer::object(
+            required: [
+                'claim' => $this->claim,
+                'state' => $this->state,
+            ],
+            optional: [
+                'attestation_reference' => $this->attestationReference,
+                'eid' => $this->eid,
+                'expires_on' => $this->expiresOn,
+                'method' => $this->method,
+                'proof' => $this->proof,
+                'verified_on' => $this->verifiedOn,
+            ],
+        );
     }
 
     /**

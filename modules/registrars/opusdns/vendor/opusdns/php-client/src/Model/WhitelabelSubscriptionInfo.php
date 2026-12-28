@@ -58,13 +58,17 @@ final class WhitelabelSubscriptionInfo implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'period' => $this->period,
-            'renewal_mode' => $this->renewalMode,
-            'expires_on' => $this->expiresOn,
-            'grace_period_ends_at' => $this->gracePeriodEndsAt,
-            'renew_scheduled_at' => $this->renewScheduledAt,
-        ]);
+        return Serializer::object(
+            required: [
+                'period' => $this->period,
+                'renewal_mode' => $this->renewalMode,
+            ],
+            optional: [
+                'expires_on' => $this->expiresOn,
+                'grace_period_ends_at' => $this->gracePeriodEndsAt,
+                'renew_scheduled_at' => $this->renewScheduledAt,
+            ],
+        );
     }
 
     /**

@@ -41,10 +41,13 @@ final class DnsStatisticsTotalsResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'nxdomain_count' => $this->nxdomainCount,
-            'query_count' => $this->queryCount,
-        ]);
+        return Serializer::object(
+            required: [
+                'nxdomain_count' => $this->nxdomainCount,
+                'query_count' => $this->queryCount,
+            ],
+            optional: [],
+        );
     }
 
     /**

@@ -98,26 +98,30 @@ final class JobResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'attempts' => $this->attempts,
-            'created_on' => $this->createdOn,
-            'job_id' => $this->jobId,
-            'status' => $this->status,
-            'command' => $this->command,
-            'display' => $this->display,
-            'domain_name' => $this->domainName,
-            'error_class' => $this->errorClass,
-            'error_code' => $this->errorCode,
-            'error_details' => $this->errorDetails === null ? null : ($this->errorDetails === [] ? new \stdClass() : $this->errorDetails),
-            'error_message' => $this->errorMessage,
-            'finished_at' => $this->finishedAt,
-            'operation' => $this->operation,
-            'paused_at' => $this->pausedAt,
-            'payload' => $this->payload,
-            'resource_key' => $this->resourceKey,
-            'result' => $this->result,
-            'started_at' => $this->startedAt,
-        ]);
+        return Serializer::object(
+            required: [
+                'attempts' => $this->attempts,
+                'created_on' => $this->createdOn,
+                'job_id' => $this->jobId,
+                'status' => $this->status,
+            ],
+            optional: [
+                'command' => $this->command,
+                'display' => $this->display,
+                'domain_name' => $this->domainName,
+                'error_class' => $this->errorClass,
+                'error_code' => $this->errorCode,
+                'error_details' => $this->errorDetails === null ? null : ($this->errorDetails === [] ? new \stdClass() : $this->errorDetails),
+                'error_message' => $this->errorMessage,
+                'finished_at' => $this->finishedAt,
+                'operation' => $this->operation,
+                'paused_at' => $this->pausedAt,
+                'payload' => $this->payload,
+                'resource_key' => $this->resourceKey,
+                'result' => $this->result,
+                'started_at' => $this->startedAt,
+            ],
+        );
     }
 
     /**

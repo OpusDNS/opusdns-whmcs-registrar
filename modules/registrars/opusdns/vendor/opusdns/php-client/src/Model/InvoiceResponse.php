@@ -81,22 +81,25 @@ final class InvoiceResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'amount' => $this->amount,
-            'currency' => $this->currency,
-            'document_type' => $this->documentType,
-            'external_id' => $this->externalId,
-            'fees_amount' => $this->feesAmount,
-            'invoice_type' => $this->invoiceType,
-            'issuing_date' => $this->issuingDate,
-            'number' => $this->number,
-            'payment_due_date' => $this->paymentDueDate,
-            'payment_overdue' => $this->paymentOverdue,
-            'payment_status' => $this->paymentStatus,
-            'status' => $this->status,
-            'taxes_amount' => $this->taxesAmount,
-            'file_url' => $this->fileUrl,
-        ]);
+        return Serializer::object(
+            required: [
+                'amount' => $this->amount,
+                'currency' => $this->currency,
+                'document_type' => $this->documentType,
+                'external_id' => $this->externalId,
+                'fees_amount' => $this->feesAmount,
+                'invoice_type' => $this->invoiceType,
+                'issuing_date' => $this->issuingDate,
+                'number' => $this->number,
+                'payment_due_date' => $this->paymentDueDate,
+                'payment_overdue' => $this->paymentOverdue,
+                'payment_status' => $this->paymentStatus,
+                'status' => $this->status,
+                'taxes_amount' => $this->taxesAmount,
+                'file_url' => $this->fileUrl,
+            ],
+            optional: [],
+        );
     }
 
     /**

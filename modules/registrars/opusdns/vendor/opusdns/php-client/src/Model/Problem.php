@@ -45,13 +45,17 @@ final class Problem implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'status' => $this->status,
-            'title' => $this->title,
-            'type' => $this->type,
-            'code' => $this->code,
-            'detail' => $this->detail,
-        ]);
+        return Serializer::object(
+            required: [
+                'status' => $this->status,
+                'title' => $this->title,
+                'type' => $this->type,
+            ],
+            optional: [
+                'code' => $this->code,
+                'detail' => $this->detail,
+            ],
+        );
     }
 
     /**

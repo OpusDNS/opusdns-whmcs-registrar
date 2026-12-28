@@ -174,7 +174,11 @@ final class JobsService
     /**
      * Create a batch of commands for async execution
      *
-     * Required permissions: contacts:manage, dns:manage, domains:manage, jobs:manage, parking:manage, vanity_ns:manage
+     * A batch needs the permissions of its commands; `x-required-permissions-by-command` lists them per
+     * command. A domain create or transfer with `create_zone`, and a domain forward create with
+     * `auto_create_zone`, needs `dns:manage` as well. In `domain_create_bulk` and `domain_transfer_bulk`
+     * an instance's `create_zone` replaces the template's. When a permission is missing, the whole batch
+     * is refused, and the error names each missing permission and the commands that need it.
      *
      * @param JobBatchRequest|array<string, mixed> $body
      * @param string|null $xDatetimeFormat Deprecated: has no effect and will be removed from this specification on

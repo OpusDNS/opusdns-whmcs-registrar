@@ -43,11 +43,14 @@ final class ProductCreateRes implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'product_name' => $this->productName,
-            'subscribable_id' => $this->subscribableId,
-            'subscription_id' => $this->subscriptionId,
-        ]);
+        return Serializer::object(
+            required: [
+                'product_name' => $this->productName,
+                'subscribable_id' => $this->subscribableId,
+                'subscription_id' => $this->subscriptionId,
+            ],
+            optional: [],
+        );
     }
 
     /**

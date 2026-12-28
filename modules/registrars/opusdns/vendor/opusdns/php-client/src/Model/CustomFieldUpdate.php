@@ -52,13 +52,16 @@ final class CustomFieldUpdate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'config' => $this->config === null ? null : ($this->config === [] ? new \stdClass() : $this->config),
-            'label' => $this->label,
-            'priority' => $this->priority,
-            'required' => $this->required,
-            'visible' => $this->visible,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'config' => $this->config === null ? null : ($this->config === [] ? new \stdClass() : $this->config),
+                'label' => $this->label,
+                'priority' => $this->priority,
+                'required' => $this->required,
+                'visible' => $this->visible,
+            ],
+        );
     }
 
     /**

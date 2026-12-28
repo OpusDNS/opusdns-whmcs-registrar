@@ -47,11 +47,15 @@ final class DomainContactResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'contact_id' => $this->contactId,
-            'contact_type' => $this->contactType,
-            'attributes' => $this->attributes === null ? null : ($this->attributes === [] ? new \stdClass() : $this->attributes),
-        ]);
+        return Serializer::object(
+            required: [
+                'contact_id' => $this->contactId,
+                'contact_type' => $this->contactType,
+            ],
+            optional: [
+                'attributes' => $this->attributes === null ? null : ($this->attributes === [] ? new \stdClass() : $this->attributes),
+            ],
+        );
     }
 
     /**

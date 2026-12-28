@@ -49,13 +49,17 @@ final class TmAddr implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'cc' => $this->cc,
-            'city' => $this->city,
-            'street' => $this->street,
-            'pc' => $this->pc,
-            'sp' => $this->sp,
-        ]);
+        return Serializer::object(
+            required: [
+                'cc' => $this->cc,
+                'city' => $this->city,
+                'street' => $this->street,
+            ],
+            optional: [
+                'pc' => $this->pc,
+                'sp' => $this->sp,
+            ],
+        );
     }
 
     /**

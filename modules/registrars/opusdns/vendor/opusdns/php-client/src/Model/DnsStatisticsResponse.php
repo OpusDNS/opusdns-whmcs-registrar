@@ -67,16 +67,19 @@ final class DnsStatisticsResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'buckets' => $this->buckets,
-            'end_date' => $this->endDate->format('Y-m-d'),
-            'granularity' => $this->granularity,
-            'start_date' => $this->startDate->format('Y-m-d'),
-            'statistics_updated_at' => $this->statisticsUpdatedAt,
-            'totals' => $this->totals,
-            'data_available_from' => $this->dataAvailableFrom === null ? null : $this->dataAvailableFrom->format('Y-m-d'),
-            'data_available_to' => $this->dataAvailableTo === null ? null : $this->dataAvailableTo->format('Y-m-d'),
-        ]);
+        return Serializer::object(
+            required: [
+                'buckets' => $this->buckets,
+                'end_date' => $this->endDate->format('Y-m-d'),
+                'granularity' => $this->granularity,
+                'start_date' => $this->startDate->format('Y-m-d'),
+                'statistics_updated_at' => $this->statisticsUpdatedAt,
+                'totals' => $this->totals,
+                'data_available_from' => $this->dataAvailableFrom === null ? null : $this->dataAvailableFrom->format('Y-m-d'),
+                'data_available_to' => $this->dataAvailableTo === null ? null : $this->dataAvailableTo->format('Y-m-d'),
+            ],
+            optional: [],
+        );
     }
 
     /**

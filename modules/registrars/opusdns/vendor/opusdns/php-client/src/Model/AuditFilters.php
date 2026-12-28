@@ -46,12 +46,15 @@ final class AuditFilters implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'name_list' => $this->nameList,
-            'registrar' => $this->registrar,
-            'tld' => $this->tld,
-            'names' => $this->names,
-        ]);
+        return Serializer::object(
+            required: [
+                'name_list' => $this->nameList,
+                'registrar' => $this->registrar,
+                'tld' => $this->tld,
+                'names' => $this->names,
+            ],
+            optional: [],
+        );
     }
 
     /**

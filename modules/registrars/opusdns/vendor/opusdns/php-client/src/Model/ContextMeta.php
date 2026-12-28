@@ -36,10 +36,13 @@ final class ContextMeta implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'processing_time_ms' => $this->processingTimeMs,
-            'total' => $this->total,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'processing_time_ms' => $this->processingTimeMs,
+                'total' => $this->total,
+            ],
+        );
     }
 
     /**

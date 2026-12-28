@@ -39,10 +39,14 @@ final class MemoryFactListResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'results' => $this->results,
-            'next_cursor' => $this->nextCursor,
-        ]);
+        return Serializer::object(
+            required: [
+                'results' => $this->results,
+            ],
+            optional: [
+                'next_cursor' => $this->nextCursor,
+            ],
+        );
     }
 
     /**

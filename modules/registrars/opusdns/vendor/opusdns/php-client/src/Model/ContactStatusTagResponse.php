@@ -48,12 +48,16 @@ final class ContactStatusTagResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'color' => $this->color,
-            'label' => $this->label,
-            'tag_type' => $this->tagType,
-            'description' => $this->description,
-        ]);
+        return Serializer::object(
+            required: [
+                'color' => $this->color,
+                'label' => $this->label,
+                'tag_type' => $this->tagType,
+            ],
+            optional: [
+                'description' => $this->description,
+            ],
+        );
     }
 
     /**

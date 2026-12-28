@@ -51,14 +51,18 @@ final class DnsRrsetResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'name' => $this->name,
-            'ttl' => $this->ttl,
-            'type' => $this->type,
-            'protected' => $this->protected,
-            'protected_reason' => $this->protectedReason,
-            'records' => $this->records,
-        ]);
+        return Serializer::object(
+            required: [
+                'name' => $this->name,
+                'ttl' => $this->ttl,
+                'type' => $this->type,
+            ],
+            optional: [
+                'protected' => $this->protected,
+                'protected_reason' => $this->protectedReason,
+                'records' => $this->records,
+            ],
+        );
     }
 
     /**

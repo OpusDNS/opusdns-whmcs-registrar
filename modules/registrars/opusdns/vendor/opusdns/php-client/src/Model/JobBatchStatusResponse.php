@@ -72,20 +72,24 @@ final class JobBatchStatusResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'batch_id' => $this->batchId,
-            'canceled' => $this->canceled,
-            'dead_letter' => $this->deadLetter,
-            'failed' => $this->failed,
-            'progress_percentage' => $this->progressPercentage,
-            'queued' => $this->queued,
-            'running' => $this->running,
-            'succeeded' => $this->succeeded,
-            'total' => $this->total,
-            'blocked' => $this->blocked,
-            'label' => $this->label,
-            'paused' => $this->paused,
-        ]);
+        return Serializer::object(
+            required: [
+                'batch_id' => $this->batchId,
+                'canceled' => $this->canceled,
+                'dead_letter' => $this->deadLetter,
+                'failed' => $this->failed,
+                'progress_percentage' => $this->progressPercentage,
+                'queued' => $this->queued,
+                'running' => $this->running,
+                'succeeded' => $this->succeeded,
+                'total' => $this->total,
+            ],
+            optional: [
+                'blocked' => $this->blocked,
+                'label' => $this->label,
+                'paused' => $this->paused,
+            ],
+        );
     }
 
     /**

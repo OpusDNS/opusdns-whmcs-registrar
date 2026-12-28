@@ -41,9 +41,12 @@ final class VanityNsCheckPublicReq implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'set_id' => $this->setId,
-        ]);
+        return Serializer::object(
+            required: [
+                'set_id' => $this->setId,
+            ],
+            optional: [],
+        );
     }
 
     /**

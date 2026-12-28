@@ -44,11 +44,14 @@ final class ObjectCustomFieldChangeResult implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'changed' => $this->changed,
-            'name' => $this->name,
-            'object_id' => $this->objectId,
-        ]);
+        return Serializer::object(
+            required: [
+                'changed' => $this->changed,
+                'name' => $this->name,
+                'object_id' => $this->objectId,
+            ],
+            optional: [],
+        );
     }
 
     /**

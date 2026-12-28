@@ -53,11 +53,14 @@ final class WhitelabelBrandingPatch implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'enabled' => $this->enabled,
-            'label' => $this->label,
-            'renewal_mode' => $this->renewalMode,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'enabled' => $this->enabled,
+                'label' => $this->label,
+                'renewal_mode' => $this->renewalMode,
+            ],
+        );
     }
 
     /**

@@ -117,24 +117,28 @@ final class DomainPreRegistrationDetail implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'contacts' => $this->contacts,
-            'domain' => $this->domain,
-            'hold_on' => $this->holdOn,
-            'missing_confirmations' => $this->missingConfirmations,
-            'missing_contacts' => $this->missingContacts,
-            'needs_action' => $this->needsAction,
-            'phase' => $this->phase,
-            'phase_starts_on' => $this->phaseStartsOn,
-            'premium' => $this->premium,
-            'stage' => $this->stage,
-            'domain_id' => $this->domainId,
-            'eligible_from' => $this->eligibleFrom,
-            'matching_domain' => $this->matchingDomain,
-            'new_price' => $this->newPrice,
-            'new_price_currency' => $this->newPriceCurrency,
-            'signed_mark_status' => $this->signedMarkStatus,
-        ]);
+        return Serializer::object(
+            required: [
+                'contacts' => $this->contacts,
+                'domain' => $this->domain,
+                'hold_on' => $this->holdOn,
+                'missing_confirmations' => $this->missingConfirmations,
+                'missing_contacts' => $this->missingContacts,
+                'needs_action' => $this->needsAction,
+                'phase' => $this->phase,
+                'phase_starts_on' => $this->phaseStartsOn,
+                'premium' => $this->premium,
+                'stage' => $this->stage,
+            ],
+            optional: [
+                'domain_id' => $this->domainId,
+                'eligible_from' => $this->eligibleFrom,
+                'matching_domain' => $this->matchingDomain,
+                'new_price' => $this->newPrice,
+                'new_price_currency' => $this->newPriceCurrency,
+                'signed_mark_status' => $this->signedMarkStatus,
+            ],
+        );
     }
 
     /**

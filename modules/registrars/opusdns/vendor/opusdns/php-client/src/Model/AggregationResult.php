@@ -50,15 +50,19 @@ final class AggregationResult implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'name' => $this->name,
-            'type' => $this->type,
-            'field' => $this->field,
-            'other_count' => $this->otherCount,
-            'rows' => $this->rows,
-            'value' => $this->value,
-            'values' => $this->values === null ? null : ($this->values === [] ? new \stdClass() : $this->values),
-        ]);
+        return Serializer::object(
+            required: [
+                'name' => $this->name,
+                'type' => $this->type,
+            ],
+            optional: [
+                'field' => $this->field,
+                'other_count' => $this->otherCount,
+                'rows' => $this->rows,
+                'value' => $this->value,
+                'values' => $this->values === null ? null : ($this->values === [] ? new \stdClass() : $this->values),
+            ],
+        );
     }
 
     /**

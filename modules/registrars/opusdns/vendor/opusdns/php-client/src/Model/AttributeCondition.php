@@ -45,11 +45,14 @@ final class AttributeCondition implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'field' => $this->field,
-            'operator' => $this->operator,
-            'value' => $this->value,
-        ]);
+        return Serializer::object(
+            required: [
+                'field' => $this->field,
+                'operator' => $this->operator,
+                'value' => $this->value,
+            ],
+            optional: [],
+        );
     }
 
     /**

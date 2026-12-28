@@ -40,10 +40,14 @@ final class EmailForwardUpdateBulkTemplate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'enabled' => $this->enabled,
-            'aliases' => $this->aliases,
-        ]);
+        return Serializer::object(
+            required: [
+                'enabled' => $this->enabled,
+            ],
+            optional: [
+                'aliases' => $this->aliases,
+            ],
+        );
     }
 
     /**

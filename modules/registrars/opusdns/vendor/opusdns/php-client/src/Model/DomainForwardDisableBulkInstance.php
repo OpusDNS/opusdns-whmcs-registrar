@@ -37,9 +37,12 @@ final class DomainForwardDisableBulkInstance implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'hostname' => $this->hostname,
-        ]);
+        return Serializer::object(
+            required: [
+                'hostname' => $this->hostname,
+            ],
+            optional: [],
+        );
     }
 
     /**

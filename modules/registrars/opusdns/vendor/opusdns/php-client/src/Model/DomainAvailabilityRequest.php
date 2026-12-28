@@ -45,10 +45,14 @@ final class DomainAvailabilityRequest implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'domains' => $this->domains,
-            'marketplaces' => $this->marketplaces,
-        ]);
+        return Serializer::object(
+            required: [
+                'domains' => $this->domains,
+            ],
+            optional: [
+                'marketplaces' => $this->marketplaces,
+            ],
+        );
     }
 
     /**

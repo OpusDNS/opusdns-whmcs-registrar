@@ -55,15 +55,18 @@ final class UserUpdate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'email' => $this->email,
-            'first_name' => $this->firstName,
-            'last_name' => $this->lastName,
-            'locale' => $this->locale,
-            'phone' => $this->phone,
-            'user_attributes' => $this->userAttributes,
-            'username' => $this->username,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'email' => $this->email,
+                'first_name' => $this->firstName,
+                'last_name' => $this->lastName,
+                'locale' => $this->locale,
+                'phone' => $this->phone,
+                'user_attributes' => $this->userAttributes,
+                'username' => $this->username,
+            ],
+        );
     }
 
     /**

@@ -49,12 +49,15 @@ final class SyncFailure implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'batch_id' => $this->batchId,
-            'created_on' => $this->createdOn,
-            'domain_name' => $this->domainName,
-            'error' => $this->error,
-        ]);
+        return Serializer::object(
+            required: [
+                'batch_id' => $this->batchId,
+                'created_on' => $this->createdOn,
+                'domain_name' => $this->domainName,
+                'error' => $this->error,
+            ],
+            optional: [],
+        );
     }
 
     /**

@@ -37,9 +37,12 @@ final class OwnershipTransferRequest implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'to_user_id' => $this->toUserId,
-        ]);
+        return Serializer::object(
+            required: [
+                'to_user_id' => $this->toUserId,
+            ],
+            optional: [],
+        );
     }
 
     /**

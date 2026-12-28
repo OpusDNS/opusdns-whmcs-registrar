@@ -67,15 +67,18 @@ final class ZoneStatisticsBucketResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'partial' => $this->partial,
-            'period_end' => $this->periodEnd->format('Y-m-d'),
-            'period_start' => $this->periodStart->format('Y-m-d'),
-            'covered_from' => $this->coveredFrom === null ? null : $this->coveredFrom->format('Y-m-d'),
-            'covered_to' => $this->coveredTo === null ? null : $this->coveredTo->format('Y-m-d'),
-            'nxdomain_count' => $this->nxdomainCount,
-            'query_count' => $this->queryCount,
-        ]);
+        return Serializer::object(
+            required: [
+                'partial' => $this->partial,
+                'period_end' => $this->periodEnd->format('Y-m-d'),
+                'period_start' => $this->periodStart->format('Y-m-d'),
+                'covered_from' => $this->coveredFrom === null ? null : $this->coveredFrom->format('Y-m-d'),
+                'covered_to' => $this->coveredTo === null ? null : $this->coveredTo->format('Y-m-d'),
+                'nxdomain_count' => $this->nxdomainCount,
+                'query_count' => $this->queryCount,
+            ],
+            optional: [],
+        );
     }
 
     /**

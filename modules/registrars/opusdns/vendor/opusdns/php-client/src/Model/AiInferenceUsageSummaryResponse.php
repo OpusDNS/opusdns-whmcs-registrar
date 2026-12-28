@@ -43,12 +43,16 @@ final class AiInferenceUsageSummaryResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'end_date' => $this->endDate->format('Y-m-d'),
-            'groups' => $this->groups,
-            'start_date' => $this->startDate->format('Y-m-d'),
-            'product' => $this->product,
-        ]);
+        return Serializer::object(
+            required: [
+                'end_date' => $this->endDate->format('Y-m-d'),
+                'groups' => $this->groups,
+                'start_date' => $this->startDate->format('Y-m-d'),
+            ],
+            optional: [
+                'product' => $this->product,
+            ],
+        );
     }
 
     /**

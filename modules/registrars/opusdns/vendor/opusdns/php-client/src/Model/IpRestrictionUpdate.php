@@ -45,10 +45,13 @@ final class IpRestrictionUpdate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'ip_network' => $this->ipNetwork,
-            'last_used_on' => $this->lastUsedOn,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'ip_network' => $this->ipNetwork,
+                'last_used_on' => $this->lastUsedOn,
+            ],
+        );
     }
 
     /**

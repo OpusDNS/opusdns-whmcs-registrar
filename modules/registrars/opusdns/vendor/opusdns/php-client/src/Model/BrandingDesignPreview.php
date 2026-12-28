@@ -50,17 +50,20 @@ final class BrandingDesignPreview implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'dark_strategy' => $this->darkStrategy,
-            'font_family' => $this->fontFamily,
-            'mood' => $this->mood,
-            'neutral_tint' => $this->neutralTint,
-            'preset_base' => $this->presetBase,
-            'primary_color' => $this->primaryColor,
-            'radius_rem' => $this->radiusRem,
-            'recolor_preset' => $this->recolorPreset,
-            'swatches' => $this->swatches,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'dark_strategy' => $this->darkStrategy,
+                'font_family' => $this->fontFamily,
+                'mood' => $this->mood,
+                'neutral_tint' => $this->neutralTint,
+                'preset_base' => $this->presetBase,
+                'primary_color' => $this->primaryColor,
+                'radius_rem' => $this->radiusRem,
+                'recolor_preset' => $this->recolorPreset,
+                'swatches' => $this->swatches,
+            ],
+        );
     }
 
     /**

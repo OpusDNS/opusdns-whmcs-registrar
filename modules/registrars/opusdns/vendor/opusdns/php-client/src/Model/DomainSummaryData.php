@@ -59,15 +59,18 @@ final class DomainSummaryData implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'by_account_type' => ($this->byAccountType === [] ? new \stdClass() : $this->byAccountType),
-            'by_organization' => ($this->byOrganization === [] ? new \stdClass() : $this->byOrganization),
-            'by_status' => ($this->byStatus === [] ? new \stdClass() : $this->byStatus),
-            'by_status_tag' => ($this->byStatusTag === [] ? new \stdClass() : $this->byStatusTag),
-            'by_tld' => ($this->byTld === [] ? new \stdClass() : $this->byTld),
-            'expiring_soon' => $this->expiringSoon,
-            'total_count' => $this->totalCount,
-        ]);
+        return Serializer::object(
+            required: [
+                'by_account_type' => ($this->byAccountType === [] ? new \stdClass() : $this->byAccountType),
+                'by_organization' => ($this->byOrganization === [] ? new \stdClass() : $this->byOrganization),
+                'by_status' => ($this->byStatus === [] ? new \stdClass() : $this->byStatus),
+                'by_status_tag' => ($this->byStatusTag === [] ? new \stdClass() : $this->byStatusTag),
+                'by_tld' => ($this->byTld === [] ? new \stdClass() : $this->byTld),
+                'expiring_soon' => $this->expiringSoon,
+                'total_count' => $this->totalCount,
+            ],
+            optional: [],
+        );
     }
 
     /**

@@ -48,12 +48,16 @@ final class RegistrantChangeField implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'key' => $this->key,
-            'type' => $this->type,
-            'required' => $this->required,
-            'values' => $this->values,
-        ]);
+        return Serializer::object(
+            required: [
+                'key' => $this->key,
+                'type' => $this->type,
+            ],
+            optional: [
+                'required' => $this->required,
+                'values' => $this->values,
+            ],
+        );
     }
 
     /**

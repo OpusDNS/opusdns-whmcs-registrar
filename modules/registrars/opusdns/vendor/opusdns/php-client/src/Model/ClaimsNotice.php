@@ -64,18 +64,22 @@ final class ClaimsNotice implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'claims_key' => $this->claimsKey,
-            'claims_notice_acceptance_hash' => $this->claimsNoticeAcceptanceHash,
-            'label' => $this->label,
-            'claims' => $this->claims,
-            'notice_footer' => $this->noticeFooter,
-            'notice_footer_url' => $this->noticeFooterUrl,
-            'notice_intro' => $this->noticeIntro,
-            'notice_not_exact_match_intro' => $this->noticeNotExactMatchIntro,
-            'notice_title' => $this->noticeTitle,
-            'rendered_html' => $this->renderedHtml,
-        ]);
+        return Serializer::object(
+            required: [
+                'claims_key' => $this->claimsKey,
+                'claims_notice_acceptance_hash' => $this->claimsNoticeAcceptanceHash,
+                'label' => $this->label,
+            ],
+            optional: [
+                'claims' => $this->claims,
+                'notice_footer' => $this->noticeFooter,
+                'notice_footer_url' => $this->noticeFooterUrl,
+                'notice_intro' => $this->noticeIntro,
+                'notice_not_exact_match_intro' => $this->noticeNotExactMatchIntro,
+                'notice_title' => $this->noticeTitle,
+                'rendered_html' => $this->renderedHtml,
+            ],
+        );
     }
 
     /**

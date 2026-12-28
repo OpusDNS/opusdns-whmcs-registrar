@@ -50,13 +50,17 @@ final class VanityNsCheckRes implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'parent_domain_name' => $this->parentDomainName,
-            'set_id' => $this->setId,
-            'status' => $this->status,
-            'summary' => $this->summary,
-            'checks' => $this->checks,
-        ]);
+        return Serializer::object(
+            required: [
+                'parent_domain_name' => $this->parentDomainName,
+                'set_id' => $this->setId,
+                'status' => $this->status,
+                'summary' => $this->summary,
+            ],
+            optional: [
+                'checks' => $this->checks,
+            ],
+        );
     }
 
     /**

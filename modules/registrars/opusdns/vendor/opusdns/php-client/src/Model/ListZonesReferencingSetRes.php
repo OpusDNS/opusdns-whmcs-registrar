@@ -40,10 +40,14 @@ final class ListZonesReferencingSetRes implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'pagination' => $this->pagination,
-            'results' => $this->results,
-        ]);
+        return Serializer::object(
+            required: [
+                'pagination' => $this->pagination,
+            ],
+            optional: [
+                'results' => $this->results,
+            ],
+        );
     }
 
     /**

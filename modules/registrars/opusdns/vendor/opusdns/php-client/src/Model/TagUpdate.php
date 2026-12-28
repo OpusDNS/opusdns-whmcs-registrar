@@ -44,11 +44,14 @@ final class TagUpdate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'color' => $this->color,
-            'description' => $this->description,
-            'label' => $this->label,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'color' => $this->color,
+                'description' => $this->description,
+                'label' => $this->label,
+            ],
+        );
     }
 
     /**

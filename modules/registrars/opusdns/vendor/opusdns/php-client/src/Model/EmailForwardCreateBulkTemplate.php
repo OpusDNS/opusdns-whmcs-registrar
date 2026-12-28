@@ -43,11 +43,14 @@ final class EmailForwardCreateBulkTemplate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'aliases' => $this->aliases,
-            'auto_create_zone' => $this->autoCreateZone,
-            'enabled' => $this->enabled,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'aliases' => $this->aliases,
+                'auto_create_zone' => $this->autoCreateZone,
+                'enabled' => $this->enabled,
+            ],
+        );
     }
 
     /**

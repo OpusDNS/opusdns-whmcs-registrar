@@ -49,12 +49,16 @@ final class LegalRequirementBase implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'key' => $this->key,
-            'operations' => $this->operations,
-            'type' => $this->type,
-            'url' => $this->url,
-        ]);
+        return Serializer::object(
+            required: [
+                'key' => $this->key,
+                'operations' => $this->operations,
+                'type' => $this->type,
+            ],
+            optional: [
+                'url' => $this->url,
+            ],
+        );
     }
 
     /**

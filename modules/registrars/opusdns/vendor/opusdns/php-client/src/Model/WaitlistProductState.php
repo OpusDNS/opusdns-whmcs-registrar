@@ -61,15 +61,19 @@ final class WaitlistProductState implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'can_apply' => $this->canApply,
-            'description' => $this->description,
-            'display_name' => $this->displayName,
-            'product' => $this->product,
-            'applied_on' => $this->appliedOn,
-            'decided_on' => $this->decidedOn,
-            'status' => $this->status,
-        ]);
+        return Serializer::object(
+            required: [
+                'can_apply' => $this->canApply,
+                'description' => $this->description,
+                'display_name' => $this->displayName,
+                'product' => $this->product,
+            ],
+            optional: [
+                'applied_on' => $this->appliedOn,
+                'decided_on' => $this->decidedOn,
+                'status' => $this->status,
+            ],
+        );
     }
 
     /**

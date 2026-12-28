@@ -37,9 +37,12 @@ final class ParkingCreateBulkTemplate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'enabled' => $this->enabled,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'enabled' => $this->enabled,
+            ],
+        );
     }
 
     /**

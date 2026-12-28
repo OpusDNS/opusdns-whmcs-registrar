@@ -37,9 +37,12 @@ final class ContactAttributeSetUpdate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'label' => $this->label,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'label' => $this->label,
+            ],
+        );
     }
 
     /**

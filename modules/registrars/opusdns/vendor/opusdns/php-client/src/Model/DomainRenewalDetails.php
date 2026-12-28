@@ -36,10 +36,14 @@ final class DomainRenewalDetails implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'expires_on' => $this->expiresOn,
-            'detail_type' => $this->detailType,
-        ]);
+        return Serializer::object(
+            required: [
+                'expires_on' => $this->expiresOn,
+            ],
+            optional: [
+                'detail_type' => $this->detailType,
+            ],
+        );
     }
 
     /**

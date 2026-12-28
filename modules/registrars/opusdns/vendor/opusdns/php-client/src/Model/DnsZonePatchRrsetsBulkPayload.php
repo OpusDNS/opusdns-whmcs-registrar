@@ -37,9 +37,12 @@ final class DnsZonePatchRrsetsBulkPayload implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'instances' => $this->instances,
-        ]);
+        return Serializer::object(
+            required: [
+                'instances' => $this->instances,
+            ],
+            optional: [],
+        );
     }
 
     /**

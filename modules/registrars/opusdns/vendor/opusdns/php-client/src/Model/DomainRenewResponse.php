@@ -55,14 +55,18 @@ final class DomainRenewResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'method' => $this->method,
-            'name' => $this->name,
-            'period_extended' => $this->periodExtended,
-            'status' => $this->status,
-            'new_expiry_date' => $this->newExpiryDate,
-            'request_id' => $this->requestId,
-        ]);
+        return Serializer::object(
+            required: [
+                'method' => $this->method,
+                'name' => $this->name,
+                'period_extended' => $this->periodExtended,
+                'status' => $this->status,
+            ],
+            optional: [
+                'new_expiry_date' => $this->newExpiryDate,
+                'request_id' => $this->requestId,
+            ],
+        );
     }
 
     /**

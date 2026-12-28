@@ -45,12 +45,16 @@ final class DnsZonePatchRecordsBulkCommand implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'payload' => $this->payload,
-            'command' => $this->command,
-            'idempotency_key' => $this->idempotencyKey,
-            'version' => $this->version,
-        ]);
+        return Serializer::object(
+            required: [
+                'payload' => $this->payload,
+            ],
+            optional: [
+                'command' => $this->command,
+                'idempotency_key' => $this->idempotencyKey,
+                'version' => $this->version,
+            ],
+        );
     }
 
     /**

@@ -77,17 +77,21 @@ final class OrderItemResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'currency' => $this->currency,
-            'delivery_available' => $this->deliveryAvailable,
-            'item_id' => $this->itemId,
-            'price' => $this->price,
-            'status' => $this->status,
-            'type' => $this->type,
-            'domain_pre_registration' => $this->domainPreRegistration,
-            'marketplace_domain_purchase' => $this->marketplaceDomainPurchase,
-            'reason' => $this->reason,
-        ]);
+        return Serializer::object(
+            required: [
+                'currency' => $this->currency,
+                'delivery_available' => $this->deliveryAvailable,
+                'item_id' => $this->itemId,
+                'price' => $this->price,
+                'status' => $this->status,
+                'type' => $this->type,
+            ],
+            optional: [
+                'domain_pre_registration' => $this->domainPreRegistration,
+                'marketplace_domain_purchase' => $this->marketplaceDomainPurchase,
+                'reason' => $this->reason,
+            ],
+        );
     }
 
     /**

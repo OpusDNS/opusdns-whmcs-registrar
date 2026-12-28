@@ -46,12 +46,16 @@ final class OrganizationAttributeCreate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'key' => $this->key,
-            'private' => $this->private,
-            'protected' => $this->protected,
-            'value' => $this->value,
-        ]);
+        return Serializer::object(
+            required: [
+                'key' => $this->key,
+            ],
+            optional: [
+                'private' => $this->private,
+                'protected' => $this->protected,
+                'value' => $this->value,
+            ],
+        );
     }
 
     /**

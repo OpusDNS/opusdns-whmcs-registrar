@@ -39,10 +39,13 @@ final class ConversationPatchRequest implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'metadata' => $this->metadata === null ? null : ($this->metadata === [] ? new \stdClass() : $this->metadata),
-            'title' => $this->title,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'metadata' => $this->metadata === null ? null : ($this->metadata === [] ? new \stdClass() : $this->metadata),
+                'title' => $this->title,
+            ],
+        );
     }
 
     /**

@@ -37,9 +37,12 @@ final class HostUpdate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'ip_addresses' => $this->ipAddresses,
-        ]);
+        return Serializer::object(
+            required: [
+                'ip_addresses' => $this->ipAddresses,
+            ],
+            optional: [],
+        );
     }
 
     /**

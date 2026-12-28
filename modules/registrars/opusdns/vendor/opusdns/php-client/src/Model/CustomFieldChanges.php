@@ -43,10 +43,13 @@ final class CustomFieldChanges implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'add' => $this->add,
-            'remove' => $this->remove,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'add' => $this->add,
+                'remove' => $this->remove,
+            ],
+        );
     }
 
     /**

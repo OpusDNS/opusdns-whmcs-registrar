@@ -84,24 +84,28 @@ final class EmailForwardLog implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'created_on' => $this->createdOn,
-            'domain' => $this->domain,
-            'final_status' => $this->finalStatus,
-            'forward_email' => $this->forwardEmail,
-            'hostname' => $this->hostname,
-            'log_id' => $this->logId,
-            'message_id' => $this->messageId,
-            'recipient_email' => $this->recipientEmail,
-            'sender_email' => $this->senderEmail,
-            'subject' => $this->subject,
-            'synced_on' => $this->syncedOn,
-            'transport' => $this->transport,
-            'events' => $this->events,
-            'forward_name' => $this->forwardName,
-            'recipient_name' => $this->recipientName,
-            'sender_name' => $this->senderName,
-        ]);
+        return Serializer::object(
+            required: [
+                'created_on' => $this->createdOn,
+                'domain' => $this->domain,
+                'final_status' => $this->finalStatus,
+                'forward_email' => $this->forwardEmail,
+                'hostname' => $this->hostname,
+                'log_id' => $this->logId,
+                'message_id' => $this->messageId,
+                'recipient_email' => $this->recipientEmail,
+                'sender_email' => $this->senderEmail,
+                'subject' => $this->subject,
+                'synced_on' => $this->syncedOn,
+                'transport' => $this->transport,
+            ],
+            optional: [
+                'events' => $this->events,
+                'forward_name' => $this->forwardName,
+                'recipient_name' => $this->recipientName,
+                'sender_name' => $this->senderName,
+            ],
+        );
     }
 
     /**

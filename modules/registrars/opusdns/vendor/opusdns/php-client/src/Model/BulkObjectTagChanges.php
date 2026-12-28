@@ -51,13 +51,17 @@ final class BulkObjectTagChanges implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'objects' => $this->objects,
-            'type' => $this->type,
-            'add' => $this->add,
-            'remove' => $this->remove,
-            'replace' => $this->replace,
-        ]);
+        return Serializer::object(
+            required: [
+                'objects' => $this->objects,
+                'type' => $this->type,
+            ],
+            optional: [
+                'add' => $this->add,
+                'remove' => $this->remove,
+                'replace' => $this->replace,
+            ],
+        );
     }
 
     /**

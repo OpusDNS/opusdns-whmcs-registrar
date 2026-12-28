@@ -46,13 +46,17 @@ final class DnsChangesResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'changes' => $this->changes,
-            'num_changes' => $this->numChanges,
-            'zone_name' => $this->zoneName,
-            'changeset_id' => $this->changesetId,
-            'dnssec_registry_publish' => $this->dnssecRegistryPublish,
-        ]);
+        return Serializer::object(
+            required: [
+                'changes' => $this->changes,
+                'num_changes' => $this->numChanges,
+                'zone_name' => $this->zoneName,
+                'changeset_id' => $this->changesetId,
+            ],
+            optional: [
+                'dnssec_registry_publish' => $this->dnssecRegistryPublish,
+            ],
+        );
     }
 
     /**

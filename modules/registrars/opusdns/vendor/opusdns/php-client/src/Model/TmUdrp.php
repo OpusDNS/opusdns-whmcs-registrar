@@ -43,10 +43,13 @@ final class TmUdrp implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'case_no' => $this->caseNo,
-            'udrp_provider' => $this->udrpProvider,
-        ]);
+        return Serializer::object(
+            required: [
+                'case_no' => $this->caseNo,
+                'udrp_provider' => $this->udrpProvider,
+            ],
+            optional: [],
+        );
     }
 
     /**

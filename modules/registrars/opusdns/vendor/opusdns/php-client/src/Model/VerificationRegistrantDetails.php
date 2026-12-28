@@ -38,11 +38,15 @@ final class VerificationRegistrantDetails implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'contact_id' => $this->contactId,
-            'name' => $this->name,
-            'email' => $this->email,
-        ]);
+        return Serializer::object(
+            required: [
+                'contact_id' => $this->contactId,
+                'name' => $this->name,
+            ],
+            optional: [
+                'email' => $this->email,
+            ],
+        );
     }
 
     /**

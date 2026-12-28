@@ -60,14 +60,18 @@ final class ContactAttributeDefinition implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'key' => $this->key,
-            'type' => $this->type,
-            'conditions' => $this->conditions,
-            'contact_roles' => $this->contactRoles,
-            'required' => $this->required,
-            'values' => $this->values,
-        ]);
+        return Serializer::object(
+            required: [
+                'key' => $this->key,
+                'type' => $this->type,
+            ],
+            optional: [
+                'conditions' => $this->conditions,
+                'contact_roles' => $this->contactRoles,
+                'required' => $this->required,
+                'values' => $this->values,
+            ],
+        );
     }
 
     /**

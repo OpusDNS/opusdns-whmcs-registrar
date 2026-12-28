@@ -46,12 +46,16 @@ final class TrademarkClaimsBase implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'supported' => $this->supported,
-            'end_date' => $this->endDate,
-            'start_date' => $this->startDate,
-            'tmch_required' => $this->tmchRequired,
-        ]);
+        return Serializer::object(
+            required: [
+                'supported' => $this->supported,
+            ],
+            optional: [
+                'end_date' => $this->endDate,
+                'start_date' => $this->startDate,
+                'tmch_required' => $this->tmchRequired,
+            ],
+        );
     }
 
     /**

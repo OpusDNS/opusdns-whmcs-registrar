@@ -57,15 +57,19 @@ final class CustomFieldCreate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'key' => $this->key,
-            'label' => $this->label,
-            'type' => $this->type,
-            'config' => $this->config === null ? null : ($this->config === [] ? new \stdClass() : $this->config),
-            'priority' => $this->priority,
-            'required' => $this->required,
-            'visible' => $this->visible,
-        ]);
+        return Serializer::object(
+            required: [
+                'key' => $this->key,
+                'label' => $this->label,
+                'type' => $this->type,
+            ],
+            optional: [
+                'config' => $this->config === null ? null : ($this->config === [] ? new \stdClass() : $this->config),
+                'priority' => $this->priority,
+                'required' => $this->required,
+                'visible' => $this->visible,
+            ],
+        );
     }
 
     /**
