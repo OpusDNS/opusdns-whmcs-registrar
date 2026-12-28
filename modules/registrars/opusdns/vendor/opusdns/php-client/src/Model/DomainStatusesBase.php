@@ -45,11 +45,15 @@ final class DomainStatusesBase implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'default' => $this->default,
-            'supported_statuses' => $this->supportedStatuses,
-            'status_mapping' => $this->statusMapping === null ? null : ($this->statusMapping === [] ? new \stdClass() : $this->statusMapping),
-        ]);
+        return Serializer::object(
+            required: [
+                'default' => $this->default,
+                'supported_statuses' => $this->supportedStatuses,
+            ],
+            optional: [
+                'status_mapping' => $this->statusMapping === null ? null : ($this->statusMapping === [] ? new \stdClass() : $this->statusMapping),
+            ],
+        );
     }
 
     /**

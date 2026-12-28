@@ -42,10 +42,13 @@ final class CommonModelsAvailabilityDatasourceDomainAvailabilityResponse impleme
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'meta' => $this->meta,
-            'results' => $this->results,
-        ]);
+        return Serializer::object(
+            required: [
+                'meta' => $this->meta,
+                'results' => $this->results,
+            ],
+            optional: [],
+        );
     }
 
     /**

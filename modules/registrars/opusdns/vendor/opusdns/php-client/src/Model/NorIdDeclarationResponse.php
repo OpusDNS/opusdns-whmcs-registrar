@@ -74,20 +74,24 @@ final class NorIdDeclarationResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'declaration_contract_text' => $this->declarationContractText,
-            'declaration_header' => $this->declarationHeader,
-            'declaration_introduction' => $this->declarationIntroduction,
-            'declaration_version' => $this->declarationVersion,
-            'domain_name' => $this->domainName,
-            'expires_on' => $this->expiresOn,
-            'organization_id' => $this->organizationId,
-            'status' => $this->status,
-            'subscriber_name' => $this->subscriberName,
-            'identity_type' => $this->identityType,
-            'identity_value' => $this->identityValue,
-            'purpose' => $this->purpose,
-        ]);
+        return Serializer::object(
+            required: [
+                'declaration_contract_text' => $this->declarationContractText,
+                'declaration_header' => $this->declarationHeader,
+                'declaration_introduction' => $this->declarationIntroduction,
+                'declaration_version' => $this->declarationVersion,
+                'domain_name' => $this->domainName,
+                'expires_on' => $this->expiresOn,
+                'organization_id' => $this->organizationId,
+                'status' => $this->status,
+                'subscriber_name' => $this->subscriberName,
+            ],
+            optional: [
+                'identity_type' => $this->identityType,
+                'identity_value' => $this->identityValue,
+                'purpose' => $this->purpose,
+            ],
+        );
     }
 
     /**

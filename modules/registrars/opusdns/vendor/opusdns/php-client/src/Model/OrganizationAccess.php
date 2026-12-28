@@ -44,10 +44,13 @@ final class OrganizationAccess implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'own_organization' => $this->ownOrganization,
-            'sub_organizations' => $this->subOrganizations,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'own_organization' => $this->ownOrganization,
+                'sub_organizations' => $this->subOrganizations,
+            ],
+        );
     }
 
     /**

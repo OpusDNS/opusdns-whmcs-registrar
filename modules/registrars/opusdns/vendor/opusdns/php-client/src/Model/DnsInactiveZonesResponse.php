@@ -54,14 +54,17 @@ final class DnsInactiveZonesResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'pagination' => $this->pagination,
-            'period' => $this->period,
-            'period_end' => $this->periodEnd->format('Y-m-d'),
-            'period_start' => $this->periodStart->format('Y-m-d'),
-            'results' => $this->results,
-            'statistics_updated_at' => $this->statisticsUpdatedAt,
-        ]);
+        return Serializer::object(
+            required: [
+                'pagination' => $this->pagination,
+                'period' => $this->period,
+                'period_end' => $this->periodEnd->format('Y-m-d'),
+                'period_start' => $this->periodStart->format('Y-m-d'),
+                'results' => $this->results,
+                'statistics_updated_at' => $this->statisticsUpdatedAt,
+            ],
+            optional: [],
+        );
     }
 
     /**

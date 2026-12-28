@@ -40,12 +40,15 @@ final class Logo implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'dark' => $this->dark,
-            'favicon' => $this->favicon,
-            'icon' => $this->icon,
-            'light' => $this->light,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'dark' => $this->dark,
+                'favicon' => $this->favicon,
+                'icon' => $this->icon,
+                'light' => $this->light,
+            ],
+        );
     }
 
     /**

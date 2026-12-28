@@ -43,11 +43,14 @@ final class PremiumPricingAction implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'action' => $this->action,
-            'currency' => $this->currency,
-            'price' => $this->price,
-        ]);
+        return Serializer::object(
+            required: [
+                'action' => $this->action,
+                'currency' => $this->currency,
+                'price' => $this->price,
+            ],
+            optional: [],
+        );
     }
 
     /**

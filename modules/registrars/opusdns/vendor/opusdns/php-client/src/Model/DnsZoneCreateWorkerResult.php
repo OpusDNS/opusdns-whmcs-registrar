@@ -36,10 +36,13 @@ final class DnsZoneCreateWorkerResult implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'type' => $this->type,
-            'zone_name' => $this->zoneName,
-        ]);
+        return Serializer::object(
+            required: [
+                'type' => $this->type,
+                'zone_name' => $this->zoneName,
+            ],
+            optional: [],
+        );
     }
 
     /**

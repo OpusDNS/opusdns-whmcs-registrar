@@ -45,12 +45,16 @@ final class MessageCreateRequest implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'content' => $this->content,
-            'role' => $this->role,
-            'metadata' => $this->metadata === null ? null : ($this->metadata === [] ? new \stdClass() : $this->metadata),
-            'n8n_history_id' => $this->n8nHistoryId,
-        ]);
+        return Serializer::object(
+            required: [
+                'content' => $this->content,
+                'role' => $this->role,
+            ],
+            optional: [
+                'metadata' => $this->metadata === null ? null : ($this->metadata === [] ? new \stdClass() : $this->metadata),
+                'n8n_history_id' => $this->n8nHistoryId,
+            ],
+        );
     }
 
     /**

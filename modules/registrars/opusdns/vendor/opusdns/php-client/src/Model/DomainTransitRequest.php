@@ -37,9 +37,12 @@ final class DomainTransitRequest implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'disconnect' => $this->disconnect,
-        ]);
+        return Serializer::object(
+            required: [
+                'disconnect' => $this->disconnect,
+            ],
+            optional: [],
+        );
     }
 
     /**

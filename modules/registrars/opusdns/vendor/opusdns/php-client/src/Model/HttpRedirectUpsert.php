@@ -60,16 +60,20 @@ final class HttpRedirectUpsert implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'redirect_code' => $this->redirectCode,
-            'request_hostname' => $this->requestHostname,
-            'request_path' => $this->requestPath,
-            'request_protocol' => $this->requestProtocol,
-            'target_hostname' => $this->targetHostname,
-            'target_path' => $this->targetPath,
-            'target_protocol' => $this->targetProtocol,
-            'request_subdomain' => $this->requestSubdomain,
-        ]);
+        return Serializer::object(
+            required: [
+                'redirect_code' => $this->redirectCode,
+                'request_hostname' => $this->requestHostname,
+                'request_path' => $this->requestPath,
+                'request_protocol' => $this->requestProtocol,
+                'target_hostname' => $this->targetHostname,
+                'target_path' => $this->targetPath,
+                'target_protocol' => $this->targetProtocol,
+            ],
+            optional: [
+                'request_subdomain' => $this->requestSubdomain,
+            ],
+        );
     }
 
     /**

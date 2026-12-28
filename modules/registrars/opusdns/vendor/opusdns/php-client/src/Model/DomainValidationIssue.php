@@ -59,15 +59,19 @@ final class DomainValidationIssue implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'code' => $this->code,
-            'detail' => $this->detail,
-            'character' => $this->character,
-            'codepoint' => $this->codepoint,
-            'label' => $this->label,
-            'limit' => $this->limit,
-            'position' => $this->position,
-        ]);
+        return Serializer::object(
+            required: [
+                'code' => $this->code,
+                'detail' => $this->detail,
+            ],
+            optional: [
+                'character' => $this->character,
+                'codepoint' => $this->codepoint,
+                'label' => $this->label,
+                'limit' => $this->limit,
+                'position' => $this->position,
+            ],
+        );
     }
 
     /**

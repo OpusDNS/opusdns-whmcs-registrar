@@ -59,18 +59,22 @@ final class PublicReportRes implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'created_on' => $this->createdOn,
-            'organization_id' => $this->organizationId,
-            'report_id' => $this->reportId,
-            'report_type' => $this->reportType,
-            'status' => $this->status,
-            'trigger_type' => $this->triggerType,
-            'updated_on' => $this->updatedOn,
-            'file_size_bytes' => $this->fileSizeBytes,
-            'generated_on' => $this->generatedOn,
-            'record_count' => $this->recordCount,
-        ]);
+        return Serializer::object(
+            required: [
+                'created_on' => $this->createdOn,
+                'organization_id' => $this->organizationId,
+                'report_id' => $this->reportId,
+                'report_type' => $this->reportType,
+                'status' => $this->status,
+                'trigger_type' => $this->triggerType,
+                'updated_on' => $this->updatedOn,
+            ],
+            optional: [
+                'file_size_bytes' => $this->fileSizeBytes,
+                'generated_on' => $this->generatedOn,
+                'record_count' => $this->recordCount,
+            ],
+        );
     }
 
     /**

@@ -48,12 +48,15 @@ final class DomainRegistrarCredentialResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'name' => $this->name,
-            'registrar' => $this->registrar,
-            'registrar_credential_id' => $this->registrarCredentialId,
-            'type' => $this->type,
-        ]);
+        return Serializer::object(
+            required: [
+                'name' => $this->name,
+                'registrar' => $this->registrar,
+                'registrar_credential_id' => $this->registrarCredentialId,
+                'type' => $this->type,
+            ],
+            optional: [],
+        );
     }
 
     /**

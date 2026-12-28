@@ -40,10 +40,13 @@ final class EnomCredentialUpdate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'credentials' => $this->credentials,
-            'registrar' => $this->registrar,
-        ]);
+        return Serializer::object(
+            required: [
+                'credentials' => $this->credentials,
+                'registrar' => $this->registrar,
+            ],
+            optional: [],
+        );
     }
 
     /**

@@ -72,20 +72,24 @@ final class RequestHistory implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'client_ip' => $this->clientIp,
-            'duration' => $this->duration,
-            'method' => $this->method,
-            'path' => $this->path,
-            'request_completed_at' => $this->requestCompletedAt,
-            'request_started_at' => $this->requestStartedAt,
-            'server_request_id' => $this->serverRequestId,
-            'status_code' => $this->statusCode,
-            'performed_by_id' => $this->performedById,
-            'performed_by_type' => $this->performedByType,
-            'request_body' => $this->requestBody === null ? null : ($this->requestBody === [] ? new \stdClass() : $this->requestBody),
-            'response_body' => $this->responseBody === null ? null : ($this->responseBody === [] ? new \stdClass() : $this->responseBody),
-        ]);
+        return Serializer::object(
+            required: [
+                'client_ip' => $this->clientIp,
+                'duration' => $this->duration,
+                'method' => $this->method,
+                'path' => $this->path,
+                'request_completed_at' => $this->requestCompletedAt,
+                'request_started_at' => $this->requestStartedAt,
+                'server_request_id' => $this->serverRequestId,
+                'status_code' => $this->statusCode,
+            ],
+            optional: [
+                'performed_by_id' => $this->performedById,
+                'performed_by_type' => $this->performedByType,
+                'request_body' => $this->requestBody === null ? null : ($this->requestBody === [] ? new \stdClass() : $this->requestBody),
+                'response_body' => $this->responseBody === null ? null : ($this->responseBody === [] ? new \stdClass() : $this->responseBody),
+            ],
+        );
     }
 
     /**

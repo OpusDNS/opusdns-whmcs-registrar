@@ -38,11 +38,14 @@ final class BrandingDesignWrite implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'method' => $this->method,
-            'path' => $this->path,
-            'permission' => $this->permission,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'method' => $this->method,
+                'path' => $this->path,
+                'permission' => $this->permission,
+            ],
+        );
     }
 
     /**

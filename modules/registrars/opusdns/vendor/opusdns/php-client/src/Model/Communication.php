@@ -41,10 +41,13 @@ final class Communication implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'timedelta' => $this->timedelta,
-            'type' => $this->type,
-        ]);
+        return Serializer::object(
+            required: [
+                'timedelta' => $this->timedelta,
+                'type' => $this->type,
+            ],
+            optional: [],
+        );
     }
 
     /**

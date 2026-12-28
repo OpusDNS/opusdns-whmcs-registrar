@@ -38,11 +38,14 @@ final class DnsZonePatchRrsetsWorkerPayload implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'operation' => $this->operation,
-            'zone' => $this->zone,
-            'type' => $this->type,
-        ]);
+        return Serializer::object(
+            required: [
+                'operation' => $this->operation,
+                'zone' => $this->zone,
+                'type' => $this->type,
+            ],
+            optional: [],
+        );
     }
 
     /**

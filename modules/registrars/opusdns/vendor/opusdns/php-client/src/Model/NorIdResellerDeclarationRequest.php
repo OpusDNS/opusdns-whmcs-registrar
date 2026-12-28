@@ -42,10 +42,14 @@ final class NorIdResellerDeclarationRequest implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'accept_name' => $this->acceptName,
-            'accept_date' => $this->acceptDate,
-        ]);
+        return Serializer::object(
+            required: [
+                'accept_name' => $this->acceptName,
+            ],
+            optional: [
+                'accept_date' => $this->acceptDate,
+            ],
+        );
     }
 
     /**

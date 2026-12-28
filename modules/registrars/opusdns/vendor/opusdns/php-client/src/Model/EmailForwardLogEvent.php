@@ -55,15 +55,18 @@ final class EmailForwardLogEvent implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'code' => $this->code,
-            'created' => $this->created,
-            'id' => $this->id,
-            'local' => $this->local,
-            'message' => $this->message,
-            'server' => $this->server,
-            'status' => $this->status,
-        ]);
+        return Serializer::object(
+            required: [
+                'code' => $this->code,
+                'created' => $this->created,
+                'id' => $this->id,
+                'local' => $this->local,
+                'message' => $this->message,
+                'server' => $this->server,
+                'status' => $this->status,
+            ],
+            optional: [],
+        );
     }
 
     /**

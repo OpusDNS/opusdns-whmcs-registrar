@@ -80,20 +80,24 @@ final class VanityNameserverSetSummaryDTO implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'is_default' => $this->isDefault,
-            'name' => $this->name,
-            'organization_id' => $this->organizationId,
-            'parent_domain_name' => $this->parentDomainName,
-            'set_id' => $this->setId,
-            'soa_rname' => $this->soaRname,
-            'status' => $this->status,
-            'expires_on' => $this->expiresOn,
-            'grace_period_ends_at' => $this->gracePeriodEndsAt,
-            'nameservers' => $this->nameservers,
-            'renew_scheduled_at' => $this->renewScheduledAt,
-            'renewal_mode' => $this->renewalMode,
-        ]);
+        return Serializer::object(
+            required: [
+                'is_default' => $this->isDefault,
+                'name' => $this->name,
+                'organization_id' => $this->organizationId,
+                'parent_domain_name' => $this->parentDomainName,
+                'set_id' => $this->setId,
+                'soa_rname' => $this->soaRname,
+                'status' => $this->status,
+            ],
+            optional: [
+                'expires_on' => $this->expiresOn,
+                'grace_period_ends_at' => $this->gracePeriodEndsAt,
+                'nameservers' => $this->nameservers,
+                'renew_scheduled_at' => $this->renewScheduledAt,
+                'renewal_mode' => $this->renewalMode,
+            ],
+        );
     }
 
     /**

@@ -40,10 +40,14 @@ final class IdnBase implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'idn_capable' => $this->idnCapable,
-            'idn_tables' => $this->idnTables,
-        ]);
+        return Serializer::object(
+            required: [
+                'idn_capable' => $this->idnCapable,
+            ],
+            optional: [
+                'idn_tables' => $this->idnTables,
+            ],
+        );
     }
 
     /**

@@ -40,10 +40,13 @@ final class MonikerCredentials implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'api_key' => $this->apiKey,
-            'password' => $this->password,
-        ]);
+        return Serializer::object(
+            required: [
+                'api_key' => $this->apiKey,
+                'password' => $this->password,
+            ],
+            optional: [],
+        );
     }
 
     /**

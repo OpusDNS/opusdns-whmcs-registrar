@@ -36,10 +36,13 @@ final class DomainCreateWorkerResult implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'domain_id' => $this->domainId,
-            'type' => $this->type,
-        ]);
+        return Serializer::object(
+            required: [
+                'domain_id' => $this->domainId,
+                'type' => $this->type,
+            ],
+            optional: [],
+        );
     }
 
     /**

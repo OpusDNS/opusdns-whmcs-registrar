@@ -64,18 +64,22 @@ final class AuditFindingsContextPayload implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'coverage' => $this->coverage,
-            'filters' => $this->filters,
-            'findings' => $this->findings,
-            'rules' => $this->rules,
-            'totals' => $this->totals,
-            'complete' => $this->complete,
-            'generated_at' => $this->generatedAt,
-            'schema' => $this->schema,
-            'scope' => $this->scope,
-            'truncated' => $this->truncated,
-        ]);
+        return Serializer::object(
+            required: [
+                'coverage' => $this->coverage,
+                'filters' => $this->filters,
+                'findings' => $this->findings,
+                'rules' => $this->rules,
+                'totals' => $this->totals,
+                'complete' => $this->complete,
+                'schema' => $this->schema,
+                'scope' => $this->scope,
+                'truncated' => $this->truncated,
+            ],
+            optional: [
+                'generated_at' => $this->generatedAt,
+            ],
+        );
     }
 
     /**

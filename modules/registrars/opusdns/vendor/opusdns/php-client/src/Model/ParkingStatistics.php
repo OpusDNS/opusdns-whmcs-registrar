@@ -53,14 +53,17 @@ final class ParkingStatistics implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'conversions' => $this->conversions,
-            'revenue' => $this->revenue,
-            'revenue_currency' => $this->revenueCurrency,
-            'rpc' => $this->rpc,
-            'rpm' => $this->rpm,
-            'views' => $this->views,
-        ]);
+        return Serializer::object(
+            required: [
+                'conversions' => $this->conversions,
+                'revenue' => $this->revenue,
+                'revenue_currency' => $this->revenueCurrency,
+                'rpc' => $this->rpc,
+                'rpm' => $this->rpm,
+                'views' => $this->views,
+            ],
+            optional: [],
+        );
     }
 
     /**

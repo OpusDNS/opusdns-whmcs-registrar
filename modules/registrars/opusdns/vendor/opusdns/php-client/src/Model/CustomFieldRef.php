@@ -44,10 +44,13 @@ final class CustomFieldRef implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'custom_field_id' => $this->customFieldId,
-            'key' => $this->key,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'custom_field_id' => $this->customFieldId,
+                'key' => $this->key,
+            ],
+        );
     }
 
     /**

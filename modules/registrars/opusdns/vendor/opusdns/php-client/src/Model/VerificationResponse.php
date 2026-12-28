@@ -41,10 +41,14 @@ final class VerificationResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'claims' => $this->claims,
-            'deadlines' => $this->deadlines,
-        ]);
+        return Serializer::object(
+            required: [
+                'claims' => $this->claims,
+            ],
+            optional: [
+                'deadlines' => $this->deadlines,
+            ],
+        );
     }
 
     /**

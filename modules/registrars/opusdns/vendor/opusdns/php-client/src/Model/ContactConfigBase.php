@@ -44,11 +44,14 @@ final class ContactConfigBase implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'max' => $this->max,
-            'min' => $this->min,
-            'type' => $this->type,
-        ]);
+        return Serializer::object(
+            required: [
+                'max' => $this->max,
+                'min' => $this->min,
+                'type' => $this->type,
+            ],
+            optional: [],
+        );
     }
 
     /**

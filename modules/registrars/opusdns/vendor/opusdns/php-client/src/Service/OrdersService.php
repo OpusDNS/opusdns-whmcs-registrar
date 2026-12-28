@@ -105,6 +105,9 @@ final class OrdersService
      * 422 `ERROR_ORDER_ITEMS_REFUSED` with the same `refused` list. Key on `code`: request validation
      * errors are 422 too.
      *
+     * A pre-registration with `registration.create_zone` set to `true` needs `dns:manage` as well as
+     * `domains:manage`. Without it the whole request is refused with 403 and no order is created.
+     *
      * Required permissions: domains:manage
      *
      * @param OrderCreate|array<string, mixed> $body
@@ -262,6 +265,9 @@ final class OrdersService
      * Other item types and items past `requested` cannot be changed (409 `ERROR_ORDER_ITEM_NOT_EDITABLE`).
      * 409 `ERROR_ORDER_ITEM_BUSY` means the item is being processed at that moment: retry after
      * `Retry-After`.
+     *
+     * Setting `registration.create_zone` to `true` needs `dns:manage` as well as `domains:manage`. Without
+     * it the change is refused with 403 and the item stays as it was.
      *
      * Required permissions: domains:manage
      *

@@ -57,16 +57,20 @@ final class UserCreate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'email' => $this->email,
-            'first_name' => $this->firstName,
-            'last_name' => $this->lastName,
-            'locale' => $this->locale,
-            'username' => $this->username,
-            'password' => $this->password,
-            'phone' => $this->phone,
-            'user_attributes' => $this->userAttributes,
-        ]);
+        return Serializer::object(
+            required: [
+                'email' => $this->email,
+                'first_name' => $this->firstName,
+                'last_name' => $this->lastName,
+                'locale' => $this->locale,
+                'username' => $this->username,
+            ],
+            optional: [
+                'password' => $this->password,
+                'phone' => $this->phone,
+                'user_attributes' => $this->userAttributes,
+            ],
+        );
     }
 
     /**

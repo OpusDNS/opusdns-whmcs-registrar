@@ -69,17 +69,21 @@ final class RegistrantChangePolicyBase implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'confirmation' => $this->confirmation,
-            'designated_agent_allowed' => $this->designatedAgentAllowed,
-            'fee' => $this->fee,
-            'prior_registrant_notice' => $this->priorRegistrantNotice,
-            'renews_domain' => $this->renewsDomain,
-            'transfer_lock_after_change' => $this->transferLockAfterChange,
-            'confirmation_fields' => $this->confirmationFields,
-            'confirmation_window' => $this->confirmationWindow,
-            'request_fields' => $this->requestFields,
-        ]);
+        return Serializer::object(
+            required: [
+                'confirmation' => $this->confirmation,
+                'designated_agent_allowed' => $this->designatedAgentAllowed,
+                'fee' => $this->fee,
+                'prior_registrant_notice' => $this->priorRegistrantNotice,
+                'renews_domain' => $this->renewsDomain,
+                'transfer_lock_after_change' => $this->transferLockAfterChange,
+            ],
+            optional: [
+                'confirmation_fields' => $this->confirmationFields,
+                'confirmation_window' => $this->confirmationWindow,
+                'request_fields' => $this->requestFields,
+            ],
+        );
     }
 
     /**

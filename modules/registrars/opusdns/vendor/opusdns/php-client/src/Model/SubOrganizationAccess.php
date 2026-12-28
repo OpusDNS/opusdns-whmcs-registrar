@@ -43,10 +43,14 @@ final class SubOrganizationAccess implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'mode' => $this->mode,
-            'organization_ids' => $this->organizationIds,
-        ]);
+        return Serializer::object(
+            required: [
+                'mode' => $this->mode,
+            ],
+            optional: [
+                'organization_ids' => $this->organizationIds,
+            ],
+        );
     }
 
     /**

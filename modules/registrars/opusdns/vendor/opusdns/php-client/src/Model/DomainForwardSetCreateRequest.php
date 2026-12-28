@@ -40,10 +40,13 @@ final class DomainForwardSetCreateRequest implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'protocol' => $this->protocol,
-            'redirects' => $this->redirects,
-        ]);
+        return Serializer::object(
+            required: [
+                'protocol' => $this->protocol,
+                'redirects' => $this->redirects,
+            ],
+            optional: [],
+        );
     }
 
     /**

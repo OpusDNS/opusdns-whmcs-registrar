@@ -43,11 +43,14 @@ final class EmailForwardAliasMetrics implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'alias' => $this->alias,
-            'by_status' => ($this->byStatus === [] ? new \stdClass() : $this->byStatus),
-            'total_logs' => $this->totalLogs,
-        ]);
+        return Serializer::object(
+            required: [
+                'alias' => $this->alias,
+                'by_status' => ($this->byStatus === [] ? new \stdClass() : $this->byStatus),
+                'total_logs' => $this->totalLogs,
+            ],
+            optional: [],
+        );
     }
 
     /**

@@ -44,11 +44,15 @@ final class ReservedDomainsBase implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'supported' => $this->supported,
-            'source' => $this->source,
-            'url' => $this->url,
-        ]);
+        return Serializer::object(
+            required: [
+                'supported' => $this->supported,
+            ],
+            optional: [
+                'source' => $this->source,
+                'url' => $this->url,
+            ],
+        );
     }
 
     /**

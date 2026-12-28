@@ -43,11 +43,15 @@ final class DomainForwardUpdateBulkTemplate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'enabled' => $this->enabled,
-            'http' => $this->http,
-            'https' => $this->https,
-        ]);
+        return Serializer::object(
+            required: [
+                'enabled' => $this->enabled,
+            ],
+            optional: [
+                'http' => $this->http,
+                'https' => $this->https,
+            ],
+        );
     }
 
     /**

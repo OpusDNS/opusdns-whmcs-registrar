@@ -47,11 +47,14 @@ final class DomainForwardStatisticsBreakdownRow implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'key' => $this->key,
-            'total_visits' => $this->totalVisits,
-            'unique_visits' => $this->uniqueVisits,
-        ]);
+        return Serializer::object(
+            required: [
+                'key' => $this->key,
+                'total_visits' => $this->totalVisits,
+                'unique_visits' => $this->uniqueVisits,
+            ],
+            optional: [],
+        );
     }
 
     /**

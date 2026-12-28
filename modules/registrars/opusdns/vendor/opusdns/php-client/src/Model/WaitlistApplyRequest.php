@@ -40,9 +40,12 @@ final class WaitlistApplyRequest implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'note' => $this->note,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'note' => $this->note,
+            ],
+        );
     }
 
     /**

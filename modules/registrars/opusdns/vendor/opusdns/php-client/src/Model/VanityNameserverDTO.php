@@ -40,10 +40,13 @@ final class VanityNameserverDTO implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'hostname' => $this->hostname,
-            'position' => $this->position,
-        ]);
+        return Serializer::object(
+            required: [
+                'hostname' => $this->hostname,
+                'position' => $this->position,
+            ],
+            optional: [],
+        );
     }
 
     /**

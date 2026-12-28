@@ -37,10 +37,13 @@ final class ContactVerificationEidInformation implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'eid_scheme' => $this->eidScheme,
-            'level_of_assurance' => $this->levelOfAssurance,
-        ]);
+        return Serializer::object(
+            required: [
+                'eid_scheme' => $this->eidScheme,
+                'level_of_assurance' => $this->levelOfAssurance,
+            ],
+            optional: [],
+        );
     }
 
     /**

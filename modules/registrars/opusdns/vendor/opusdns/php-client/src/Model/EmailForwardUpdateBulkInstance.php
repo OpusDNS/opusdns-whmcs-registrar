@@ -46,12 +46,15 @@ final class EmailForwardUpdateBulkInstance implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'aliases' => $this->aliases,
-            'email_forward_id' => $this->emailForwardId,
-            'enabled' => $this->enabled,
-            'hostname' => $this->hostname,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'aliases' => $this->aliases,
+                'email_forward_id' => $this->emailForwardId,
+                'enabled' => $this->enabled,
+                'hostname' => $this->hostname,
+            ],
+        );
     }
 
     /**

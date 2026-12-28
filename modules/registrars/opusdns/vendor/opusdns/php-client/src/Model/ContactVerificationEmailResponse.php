@@ -61,16 +61,20 @@ final class ContactVerificationEmailResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'type' => $this->type,
-            'canceled_on' => $this->canceledOn,
-            'contact_id' => $this->contactId,
-            'contact_verification_id' => $this->contactVerificationId,
-            'created_on' => $this->createdOn,
-            'status' => $this->status,
-            'updated_on' => $this->updatedOn,
-            'verified_on' => $this->verifiedOn,
-        ]);
+        return Serializer::object(
+            required: [
+                'type' => $this->type,
+            ],
+            optional: [
+                'canceled_on' => $this->canceledOn,
+                'contact_id' => $this->contactId,
+                'contact_verification_id' => $this->contactVerificationId,
+                'created_on' => $this->createdOn,
+                'status' => $this->status,
+                'updated_on' => $this->updatedOn,
+                'verified_on' => $this->verifiedOn,
+            ],
+        );
     }
 
     /**

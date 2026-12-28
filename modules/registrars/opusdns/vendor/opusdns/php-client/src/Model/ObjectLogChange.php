@@ -44,11 +44,14 @@ final class ObjectLogChange implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'field' => $this->field,
-            'new_value' => $this->newValue,
-            'old_value' => $this->oldValue,
-        ]);
+        return Serializer::object(
+            required: [
+                'field' => $this->field,
+                'new_value' => $this->newValue,
+                'old_value' => $this->oldValue,
+            ],
+            optional: [],
+        );
     }
 
     /**

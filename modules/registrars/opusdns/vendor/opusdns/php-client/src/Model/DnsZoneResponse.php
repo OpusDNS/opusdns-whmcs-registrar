@@ -61,17 +61,21 @@ final class DnsZoneResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'dns_zone_id' => $this->dnsZoneId,
-            'name' => $this->name,
-            'created_on' => $this->createdOn,
-            'dnssec_status' => $this->dnssecStatus,
-            'domain_parts' => $this->domainParts,
-            'rrsets' => $this->rrsets,
-            'tags' => $this->tags,
-            'updated_on' => $this->updatedOn,
-            'vanity_nameserver_set_id' => $this->vanityNameserverSetId,
-        ]);
+        return Serializer::object(
+            required: [
+                'dns_zone_id' => $this->dnsZoneId,
+                'name' => $this->name,
+            ],
+            optional: [
+                'created_on' => $this->createdOn,
+                'dnssec_status' => $this->dnssecStatus,
+                'domain_parts' => $this->domainParts,
+                'rrsets' => $this->rrsets,
+                'tags' => $this->tags,
+                'updated_on' => $this->updatedOn,
+                'vanity_nameserver_set_id' => $this->vanityNameserverSetId,
+            ],
+        );
     }
 
     /**

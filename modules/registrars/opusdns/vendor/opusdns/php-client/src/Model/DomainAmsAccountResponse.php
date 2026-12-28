@@ -45,11 +45,14 @@ final class DomainAmsAccountResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'registry' => $this->registry,
-            'registry_account_id' => $this->registryAccountId,
-            'type' => $this->type,
-        ]);
+        return Serializer::object(
+            required: [
+                'registry' => $this->registry,
+                'registry_account_id' => $this->registryAccountId,
+                'type' => $this->type,
+            ],
+            optional: [],
+        );
     }
 
     /**

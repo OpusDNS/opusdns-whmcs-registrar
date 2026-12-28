@@ -49,15 +49,18 @@ final class AuditTotals implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'critical' => $this->critical,
-            'domains_checked' => $this->domainsChecked,
-            'findings' => $this->findings,
-            'info' => $this->info,
-            'scans_checked' => $this->scansChecked,
-            'warning' => $this->warning,
-            'zones_checked' => $this->zonesChecked,
-        ]);
+        return Serializer::object(
+            required: [
+                'critical' => $this->critical,
+                'domains_checked' => $this->domainsChecked,
+                'findings' => $this->findings,
+                'info' => $this->info,
+                'scans_checked' => $this->scansChecked,
+                'warning' => $this->warning,
+                'zones_checked' => $this->zonesChecked,
+            ],
+            optional: [],
+        );
     }
 
     /**

@@ -36,10 +36,13 @@ final class ContactCreateWorkerResult implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'contact_id' => $this->contactId,
-            'type' => $this->type,
-        ]);
+        return Serializer::object(
+            required: [
+                'contact_id' => $this->contactId,
+                'type' => $this->type,
+            ],
+            optional: [],
+        );
     }
 
     /**

@@ -45,13 +45,16 @@ final class Content implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'email_blocks' => $this->emailBlocks === null ? null : ($this->emailBlocks === [] ? new \stdClass() : $this->emailBlocks),
-            'footer' => $this->footer,
-            'legal' => $this->legal,
-            'signature' => $this->signature,
-            'support' => $this->support,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'email_blocks' => $this->emailBlocks === null ? null : ($this->emailBlocks === [] ? new \stdClass() : $this->emailBlocks),
+                'footer' => $this->footer,
+                'legal' => $this->legal,
+                'signature' => $this->signature,
+                'support' => $this->support,
+            ],
+        );
     }
 
     /**

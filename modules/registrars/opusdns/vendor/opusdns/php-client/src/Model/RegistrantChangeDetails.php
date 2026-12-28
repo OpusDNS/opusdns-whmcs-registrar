@@ -59,18 +59,22 @@ final class RegistrantChangeDetails implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'new_registrant_id' => $this->newRegistrantId,
-            'prior_registrant_id' => $this->priorRegistrantId,
-            'registrant_change_id' => $this->registrantChangeId,
-            'status' => $this->status,
-            'confirmation_deadline' => $this->confirmationDeadline,
-            'confirmation_method' => $this->confirmationMethod,
-            'detail_type' => $this->detailType,
-            'notification_type' => $this->notificationType,
-            'transfer_lock_opt_out' => $this->transferLockOptOut,
-            'transfer_lock_until' => $this->transferLockUntil,
-        ]);
+        return Serializer::object(
+            required: [
+                'new_registrant_id' => $this->newRegistrantId,
+                'prior_registrant_id' => $this->priorRegistrantId,
+                'registrant_change_id' => $this->registrantChangeId,
+                'status' => $this->status,
+            ],
+            optional: [
+                'confirmation_deadline' => $this->confirmationDeadline,
+                'confirmation_method' => $this->confirmationMethod,
+                'detail_type' => $this->detailType,
+                'notification_type' => $this->notificationType,
+                'transfer_lock_opt_out' => $this->transferLockOptOut,
+                'transfer_lock_until' => $this->transferLockUntil,
+            ],
+        );
     }
 
     /**

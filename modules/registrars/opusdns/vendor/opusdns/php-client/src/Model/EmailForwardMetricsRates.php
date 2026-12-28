@@ -46,12 +46,15 @@ final class EmailForwardMetricsRates implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'bounce_rate' => $this->bounceRate,
-            'delivery_rate' => $this->deliveryRate,
-            'queued_rate' => $this->queuedRate,
-            'refused_rate' => $this->refusedRate,
-        ]);
+        return Serializer::object(
+            required: [
+                'bounce_rate' => $this->bounceRate,
+                'delivery_rate' => $this->deliveryRate,
+                'queued_rate' => $this->queuedRate,
+                'refused_rate' => $this->refusedRate,
+            ],
+            optional: [],
+        );
     }
 
     /**

@@ -41,11 +41,15 @@ final class AggregationsContextPayload implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'aggregations' => $this->aggregations,
-            'question' => $this->question,
-            'total' => $this->total,
-        ]);
+        return Serializer::object(
+            required: [
+                'aggregations' => $this->aggregations,
+                'question' => $this->question,
+            ],
+            optional: [
+                'total' => $this->total,
+            ],
+        );
     }
 
     /**

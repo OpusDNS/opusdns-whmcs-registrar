@@ -43,11 +43,14 @@ final class DomainsExpiringSoon implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'next_30_days' => $this->next30Days,
-            'next_60_days' => $this->next60Days,
-            'next_90_days' => $this->next90Days,
-        ]);
+        return Serializer::object(
+            required: [
+                'next_30_days' => $this->next30Days,
+                'next_60_days' => $this->next60Days,
+                'next_90_days' => $this->next90Days,
+            ],
+            optional: [],
+        );
     }
 
     /**

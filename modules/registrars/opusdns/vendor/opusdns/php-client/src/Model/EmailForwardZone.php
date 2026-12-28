@@ -42,11 +42,14 @@ final class EmailForwardZone implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'email_forwards' => $this->emailForwards,
-            'zone_id' => $this->zoneId,
-            'zone_name' => $this->zoneName,
-        ]);
+        return Serializer::object(
+            required: [
+                'email_forwards' => $this->emailForwards,
+                'zone_id' => $this->zoneId,
+                'zone_name' => $this->zoneName,
+            ],
+            optional: [],
+        );
     }
 
     /**

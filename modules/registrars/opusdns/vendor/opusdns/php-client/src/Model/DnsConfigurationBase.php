@@ -68,18 +68,22 @@ final class DnsConfigurationBase implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'allowed_number_of_nameserver' => $this->allowedNumberOfNameserver,
-            'dnssec_allowed' => $this->dnssecAllowed,
-            'host_objects' => $this->hostObjects,
-            'registry_nameserver_check' => $this->registryNameserverCheck,
-            'registry_root_nameserver_update' => $this->registryRootNameserverUpdate,
-            'czds_available' => $this->czdsAvailable,
-            'dnssec_mandatory' => $this->dnssecMandatory,
-            'dnssec_mode' => $this->dnssecMode,
-            'dnssec_submit_digest_types' => $this->dnssecSubmitDigestTypes,
-            'host_parent_check_tlds' => $this->hostParentCheckTlds,
-        ]);
+        return Serializer::object(
+            required: [
+                'allowed_number_of_nameserver' => $this->allowedNumberOfNameserver,
+                'dnssec_allowed' => $this->dnssecAllowed,
+                'host_objects' => $this->hostObjects,
+                'registry_nameserver_check' => $this->registryNameserverCheck,
+                'registry_root_nameserver_update' => $this->registryRootNameserverUpdate,
+            ],
+            optional: [
+                'czds_available' => $this->czdsAvailable,
+                'dnssec_mandatory' => $this->dnssecMandatory,
+                'dnssec_mode' => $this->dnssecMode,
+                'dnssec_submit_digest_types' => $this->dnssecSubmitDigestTypes,
+                'host_parent_check_tlds' => $this->hostParentCheckTlds,
+            ],
+        );
     }
 
     /**

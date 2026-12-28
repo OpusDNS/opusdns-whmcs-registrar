@@ -54,16 +54,20 @@ final class MemoryFact implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'created_at' => $this->createdAt,
-            'fact_id' => $this->factId,
-            'key' => $this->key,
-            'kind' => $this->kind,
-            'organization_id' => $this->organizationId,
-            'updated_at' => $this->updatedAt,
-            'expires_at' => $this->expiresAt,
-            'value' => $this->value === null ? null : ($this->value === [] ? new \stdClass() : $this->value),
-        ]);
+        return Serializer::object(
+            required: [
+                'created_at' => $this->createdAt,
+                'fact_id' => $this->factId,
+                'key' => $this->key,
+                'kind' => $this->kind,
+                'organization_id' => $this->organizationId,
+                'updated_at' => $this->updatedAt,
+            ],
+            optional: [
+                'expires_at' => $this->expiresAt,
+                'value' => $this->value === null ? null : ($this->value === [] ? new \stdClass() : $this->value),
+            ],
+        );
     }
 
     /**

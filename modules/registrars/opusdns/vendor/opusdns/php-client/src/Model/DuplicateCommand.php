@@ -52,13 +52,17 @@ final class DuplicateCommand implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'existing_job_id' => $this->existingJobId,
-            'index' => $this->index,
-            'existing_batch_id' => $this->existingBatchId,
-            'instance_index' => $this->instanceIndex,
-            'resource_key' => $this->resourceKey,
-        ]);
+        return Serializer::object(
+            required: [
+                'existing_job_id' => $this->existingJobId,
+                'index' => $this->index,
+            ],
+            optional: [
+                'existing_batch_id' => $this->existingBatchId,
+                'instance_index' => $this->instanceIndex,
+                'resource_key' => $this->resourceKey,
+            ],
+        );
     }
 
     /**

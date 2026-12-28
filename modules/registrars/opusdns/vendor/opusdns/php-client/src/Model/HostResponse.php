@@ -49,13 +49,17 @@ final class HostResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'created_on' => $this->createdOn,
-            'host_id' => $this->hostId,
-            'hostname' => $this->hostname,
-            'updated_on' => $this->updatedOn,
-            'ip_addresses' => $this->ipAddresses,
-        ]);
+        return Serializer::object(
+            required: [
+                'created_on' => $this->createdOn,
+                'host_id' => $this->hostId,
+                'hostname' => $this->hostname,
+                'updated_on' => $this->updatedOn,
+            ],
+            optional: [
+                'ip_addresses' => $this->ipAddresses,
+            ],
+        );
     }
 
     /**

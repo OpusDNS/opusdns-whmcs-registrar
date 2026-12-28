@@ -38,11 +38,14 @@ final class BrandingDesignActions implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'can_activate' => $this->canActivate,
-            'download_filename' => $this->downloadFilename,
-            'write' => $this->write,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'can_activate' => $this->canActivate,
+                'download_filename' => $this->downloadFilename,
+                'write' => $this->write,
+            ],
+        );
     }
 
     /**

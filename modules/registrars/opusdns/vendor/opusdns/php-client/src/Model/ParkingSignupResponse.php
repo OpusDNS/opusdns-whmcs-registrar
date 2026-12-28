@@ -43,10 +43,13 @@ final class ParkingSignupResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'agreement_stored' => $this->agreementStored,
-            'success' => $this->success,
-        ]);
+        return Serializer::object(
+            required: [
+                'agreement_stored' => $this->agreementStored,
+                'success' => $this->success,
+            ],
+            optional: [],
+        );
     }
 
     /**

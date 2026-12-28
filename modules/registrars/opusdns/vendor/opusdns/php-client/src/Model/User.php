@@ -76,22 +76,26 @@ final class User implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'email' => $this->email,
-            'first_name' => $this->firstName,
-            'last_name' => $this->lastName,
-            'locale' => $this->locale,
-            'username' => $this->username,
-            'created_on' => $this->createdOn,
-            'deactivated_on' => $this->deactivatedOn,
-            'identity_provider_id' => $this->identityProviderId,
-            'keycloak_user_id' => $this->keycloakUserId,
-            'organization_id' => $this->organizationId,
-            'phone' => $this->phone,
-            'provisioned_by' => $this->provisionedBy,
-            'updated_on' => $this->updatedOn,
-            'user_id' => $this->userId,
-        ]);
+        return Serializer::object(
+            required: [
+                'email' => $this->email,
+                'first_name' => $this->firstName,
+                'last_name' => $this->lastName,
+                'locale' => $this->locale,
+                'username' => $this->username,
+            ],
+            optional: [
+                'created_on' => $this->createdOn,
+                'deactivated_on' => $this->deactivatedOn,
+                'identity_provider_id' => $this->identityProviderId,
+                'keycloak_user_id' => $this->keycloakUserId,
+                'organization_id' => $this->organizationId,
+                'phone' => $this->phone,
+                'provisioned_by' => $this->provisionedBy,
+                'updated_on' => $this->updatedOn,
+                'user_id' => $this->userId,
+            ],
+        );
     }
 
     /**

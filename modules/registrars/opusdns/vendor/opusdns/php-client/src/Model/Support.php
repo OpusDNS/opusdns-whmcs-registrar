@@ -40,12 +40,15 @@ final class Support implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'email' => $this->email,
-            'help_center_url' => $this->helpCenterUrl,
-            'status_url' => $this->statusUrl,
-            'url' => $this->url,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'email' => $this->email,
+                'help_center_url' => $this->helpCenterUrl,
+                'status_url' => $this->statusUrl,
+                'url' => $this->url,
+            ],
+        );
     }
 
     /**

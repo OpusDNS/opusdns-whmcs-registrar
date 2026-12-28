@@ -53,15 +53,19 @@ final class DomainVerificationDetails implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'domain_id' => $this->domainId,
-            'detail_type' => $this->detailType,
-            'registrants' => $this->registrants,
-            'source' => $this->source,
-            'verification_claims' => $this->verificationClaims,
-            'verification_deadlines' => $this->verificationDeadlines,
-            'verification_id' => $this->verificationId,
-        ]);
+        return Serializer::object(
+            required: [
+                'domain_id' => $this->domainId,
+            ],
+            optional: [
+                'detail_type' => $this->detailType,
+                'registrants' => $this->registrants,
+                'source' => $this->source,
+                'verification_claims' => $this->verificationClaims,
+                'verification_deadlines' => $this->verificationDeadlines,
+                'verification_id' => $this->verificationId,
+            ],
+        );
     }
 
     /**

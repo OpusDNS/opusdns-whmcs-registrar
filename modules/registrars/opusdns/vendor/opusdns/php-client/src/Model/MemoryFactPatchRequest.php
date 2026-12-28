@@ -39,10 +39,13 @@ final class MemoryFactPatchRequest implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'ttl_seconds' => $this->ttlSeconds,
-            'value' => $this->value === null ? null : ($this->value === [] ? new \stdClass() : $this->value),
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'ttl_seconds' => $this->ttlSeconds,
+                'value' => $this->value === null ? null : ($this->value === [] ? new \stdClass() : $this->value),
+            ],
+        );
     }
 
     /**

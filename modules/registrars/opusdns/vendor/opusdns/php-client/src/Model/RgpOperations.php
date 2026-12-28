@@ -40,10 +40,13 @@ final class RgpOperations implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'report' => $this->report,
-            'request' => $this->request,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'report' => $this->report,
+                'request' => $this->request,
+            ],
+        );
     }
 
     /**

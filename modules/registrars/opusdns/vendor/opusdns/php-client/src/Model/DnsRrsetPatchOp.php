@@ -37,10 +37,13 @@ final class DnsRrsetPatchOp implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'op' => $this->op,
-            'rrset' => $this->rrset,
-        ]);
+        return Serializer::object(
+            required: [
+                'op' => $this->op,
+                'rrset' => $this->rrset,
+            ],
+            optional: [],
+        );
     }
 
     /**

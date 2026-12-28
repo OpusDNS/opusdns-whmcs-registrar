@@ -44,11 +44,14 @@ final class OutboundTransferResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'action' => $this->action,
-            'domain_id' => $this->domainId,
-            'domain_name' => $this->domainName,
-        ]);
+        return Serializer::object(
+            required: [
+                'action' => $this->action,
+                'domain_id' => $this->domainId,
+                'domain_name' => $this->domainName,
+            ],
+            optional: [],
+        );
     }
 
     /**

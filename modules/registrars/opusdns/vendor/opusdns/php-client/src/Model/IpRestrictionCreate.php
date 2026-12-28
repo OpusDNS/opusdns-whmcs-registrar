@@ -47,10 +47,14 @@ final class IpRestrictionCreate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'ip_network' => $this->ipNetwork,
-            'organization_id' => $this->organizationId,
-        ]);
+        return Serializer::object(
+            required: [
+                'ip_network' => $this->ipNetwork,
+            ],
+            optional: [
+                'organization_id' => $this->organizationId,
+            ],
+        );
     }
 
     /**

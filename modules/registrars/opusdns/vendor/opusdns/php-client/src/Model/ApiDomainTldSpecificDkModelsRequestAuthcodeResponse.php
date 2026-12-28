@@ -52,13 +52,17 @@ final class ApiDomainTldSpecificDkModelsRequestAuthcodeResponse implements ApiMo
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'name' => $this->name,
-            'success' => $this->success,
-            'auth_code' => $this->authCode,
-            'auth_code_expires_on' => $this->authCodeExpiresOn,
-            'detail' => $this->detail,
-        ]);
+        return Serializer::object(
+            required: [
+                'name' => $this->name,
+                'success' => $this->success,
+            ],
+            optional: [
+                'auth_code' => $this->authCode,
+                'auth_code_expires_on' => $this->authCodeExpiresOn,
+                'detail' => $this->detail,
+            ],
+        );
     }
 
     /**

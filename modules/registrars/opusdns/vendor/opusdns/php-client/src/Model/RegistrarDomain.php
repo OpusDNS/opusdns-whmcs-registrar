@@ -54,16 +54,20 @@ final class RegistrarDomain implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'name' => $this->name,
-            'contacts' => ($this->contacts === [] ? new \stdClass() : $this->contacts),
-            'contacts_dedup' => $this->contactsDedup,
-            'expiry_date' => $this->expiryDate,
-            'nameservers' => $this->nameservers,
-            'registrar' => $this->registrar,
-            'statuses' => $this->statuses,
-            'zone' => $this->zone,
-        ]);
+        return Serializer::object(
+            required: [
+                'name' => $this->name,
+            ],
+            optional: [
+                'contacts' => ($this->contacts === [] ? new \stdClass() : $this->contacts),
+                'contacts_dedup' => $this->contactsDedup,
+                'expiry_date' => $this->expiryDate,
+                'nameservers' => $this->nameservers,
+                'registrar' => $this->registrar,
+                'statuses' => $this->statuses,
+                'zone' => $this->zone,
+            ],
+        );
     }
 
     /**

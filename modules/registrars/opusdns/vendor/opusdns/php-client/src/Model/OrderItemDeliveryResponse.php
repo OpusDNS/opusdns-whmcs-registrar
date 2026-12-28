@@ -46,10 +46,14 @@ final class OrderItemDeliveryResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'type' => $this->type,
-            'marketplace_domain_purchase' => $this->marketplaceDomainPurchase,
-        ]);
+        return Serializer::object(
+            required: [
+                'type' => $this->type,
+            ],
+            optional: [
+                'marketplace_domain_purchase' => $this->marketplaceDomainPurchase,
+            ],
+        );
     }
 
     /**

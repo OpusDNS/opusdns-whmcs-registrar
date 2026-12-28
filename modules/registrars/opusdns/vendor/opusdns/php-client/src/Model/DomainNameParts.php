@@ -38,11 +38,14 @@ final class DomainNameParts implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'domain' => $this->domain,
-            'subdomain' => $this->subdomain,
-            'suffix' => $this->suffix,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'domain' => $this->domain,
+                'subdomain' => $this->subdomain,
+                'suffix' => $this->suffix,
+            ],
+        );
     }
 
     /**

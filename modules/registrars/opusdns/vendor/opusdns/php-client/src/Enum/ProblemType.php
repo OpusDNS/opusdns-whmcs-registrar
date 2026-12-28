@@ -121,6 +121,7 @@ enum ProblemType: string
     case DNS_ZONE_ALREADY_EXISTS = 'dns-zone-already-exists';
     case DNS_ZONE_NOT_FOUND = 'dns-zone-not-found';
     case DNS_ZONE_OWNER_MISMATCH = 'dns-zone-owner-mismatch';
+    case DNS_ZONE_PARENT_NOT_OWNED = 'dns-zone-parent-not-owned';
     case DNS_ZONE_VALIDATION = 'dns-zone-validation';
     case DNS_ZONE_WORKFLOW_IN_PROGRESS = 'dns-zone-workflow-in-progress';
     case DNS_ZONE_WRITE_BUSY = 'dns-zone-write-busy';
@@ -128,6 +129,7 @@ enum ProblemType: string
     case DOMAIN_ATTRIBUTE_NOT_FOUND = 'domain-attribute-not-found';
     case DOMAIN_AUTH_CODE_NOT_SUPPORTED = 'domain-auth-code-not-supported';
     case DOMAIN_AUTH_CODE_UNAVAILABLE = 'domain-auth-code-unavailable';
+    case DOMAIN_AUTH_INFO2_NOT_APPLICABLE = 'domain-auth-info2-not-applicable';
     case DOMAIN_CLEANUP_NOT_ALLOWED = 'domain-cleanup-not-allowed';
     case DOMAIN_CONNECTED_RELEASE_REFUSED = 'domain-connected-release-refused';
     case DOMAIN_CONTACT_NOT_FOUND = 'domain-contact-not-found';
@@ -138,6 +140,7 @@ enum ProblemType: string
     case DOMAIN_DELETE = 'domain-delete';
     case DOMAIN_DELETE_PROHIBITED = 'domain-delete-prohibited';
     case DOMAIN_DELETE_RECOVERY_NOT_SUPPORTED = 'domain-delete-recovery-not-supported';
+    case DOMAIN_DELETED = 'domain-deleted';
     case DOMAIN_DISPUTE_LOCK_CONFLICT = 'domain-dispute-lock-conflict';
     case DOMAIN_DISPUTE_LOCK_UNSUPPORTED = 'domain-dispute-lock-unsupported';
     case DOMAIN_DNSSEC_CONFIGURATION = 'domain-dnssec-configuration';
@@ -192,6 +195,7 @@ enum ProblemType: string
     case DOMAIN_REGISTRAR_CREDENTIAL_REJECTED = 'domain-registrar-credential-rejected';
     case DOMAIN_REGISTRAR_UNAVAILABLE = 'domain-registrar-unavailable';
     case DOMAIN_REGISTRAR_UPDATE_FAILED = 'domain-registrar-update-failed';
+    case DOMAIN_REGISTRAR_UPDATE_REJECTED = 'domain-registrar-update-rejected';
     case DOMAIN_REGISTRATION_PENDING = 'domain-registration-pending';
     case DOMAIN_REGISTRY_ACCOUNT_MISMATCH = 'domain-registry-account-mismatch';
     case DOMAIN_REGISTRY_DISPUTE = 'domain-registry-dispute';
@@ -201,6 +205,7 @@ enum ProblemType: string
     case DOMAIN_RENEWAL_PRICE_UNAVAILABLE = 'domain-renewal-price-unavailable';
     case DOMAIN_RESTORE_IN_PROGRESS = 'domain-restore-in-progress';
     case DOMAIN_RESTORE_NOT_ALLOWED = 'domain-restore-not-allowed';
+    case DOMAIN_RESTORE_RENEWAL_REFUSED = 'domain-restore-renewal-refused';
     case DOMAIN_SEARCH = 'domain-search';
     case DOMAIN_SEARCH_PROVIDER = 'domain-search-provider';
     case DOMAIN_SPONSOR_MISMATCH = 'domain-sponsor-mismatch';
@@ -225,6 +230,7 @@ enum ProblemType: string
     case DOMAIN_UPDATE = 'domain-update';
     case DOMAIN_UPDATE_NOT_ALLOWED = 'domain-update-not-allowed';
     case DOMAIN_UPDATE_NOT_SUPPORTED_BY_REGISTRAR = 'domain-update-not-supported-by-registrar';
+    case DOMAIN_UPDATE_OF_DELETED_DOMAIN = 'domain-update-of-deleted-domain';
     case DOMAIN_UPDATE_PENDING = 'domain-update-pending';
     case DOMAIN_UPDATE_PROHIBITED = 'domain-update-prohibited';
     case DOMAIN_VERIFICATION_BUSY = 'domain-verification-busy';
@@ -291,6 +297,7 @@ enum ProblemType: string
     case INVALID_API_KEY = 'invalid-api-key';
     case INVALID_CONTEXT = 'invalid-context';
     case INVALID_CREDENTIALS = 'invalid-credentials';
+    case INVALID_LOGOUT_TOKEN = 'invalid-logout-token';
     case INVALID_ORGANIZATION_CONTEXT = 'invalid-organization-context';
     case INVALID_ORGANIZATION_CREDENTIALS = 'invalid-organization-credentials';
     case INVALID_TOKEN_AUTHENTICATION = 'invalid-token-authentication';
@@ -300,6 +307,8 @@ enum ProblemType: string
     case JOB_SERVICE_UNAVAILABLE = 'job-service-unavailable';
     case JOB_STATUS_CONFLICT = 'job-status-conflict';
     case KEYCLOAK_CLIENT_NOT_ALLOWED = 'keycloak-client-not-allowed';
+    case KEYCLOAK_KEYS_UNAVAILABLE = 'keycloak-keys-unavailable';
+    case KEYCLOAK_SESSION_ENDED = 'keycloak-session-ended';
     case MARKETPLACE = 'marketplace';
     case MARKETPLACE_ALREADY_LISTED = 'marketplace-already-listed';
     case MARKETPLACE_DOMAIN_MISMATCH = 'marketplace-domain-mismatch';
@@ -310,7 +319,10 @@ enum ProblemType: string
     case MARKETPLACE_ITEMS_UNAVAILABLE = 'marketplace-items-unavailable';
     case MARKETPLACE_LISTING_LIMIT_REACHED = 'marketplace-listing-limit-reached';
     case MARKETPLACE_LISTING_NOT_FOUND = 'marketplace-listing-not-found';
+    case MARKETPLACE_LISTING_SOLD = 'marketplace-listing-sold';
+    case MARKETPLACE_LISTINGS_FEATURE_DISABLED = 'marketplace-listings-feature-disabled';
     case MARKETPLACE_PRICE_TOO_LOW = 'marketplace-price-too-low';
+    case MARKETPLACE_SALE_NOT_FOUND = 'marketplace-sale-not-found';
     case MARKETPLACE_SELLER_CONSOLIDATED = 'marketplace-seller-consolidated';
     case MARKETPLACE_SELLER_CURRENCY_UNKNOWN = 'marketplace-seller-currency-unknown';
     case MARKETPLACE_SERVICE_UNAVAILABLE = 'marketplace-service-unavailable';
@@ -321,6 +333,7 @@ enum ProblemType: string
     case NOR_ID_DECLARATION_NOT_FOUND = 'nor-id-declaration-not-found';
     case NOR_ID_DECLARATION_STATE = 'nor-id-declaration-state';
     case NOT_A_SUB_ORGANIZATION = 'not-a-sub-organization';
+    case NOTIFICATION_DISPATCHER_UNAVAILABLE = 'notification-dispatcher-unavailable';
     case OBJECT_CUSTOM_FIELD_PRUNE = 'object-custom-field-prune';
     case OBJECT_LOG_QUERY_REJECTED = 'object-log-query-rejected';
     case OBJECT_LOG_UNAVAILABLE = 'object-log-unavailable';
@@ -405,7 +418,10 @@ enum ProblemType: string
     case PREMIUM_QUOTE_CURRENCY_UNSUPPORTED = 'premium-quote-currency-unsupported';
     case PRODUCT_NOT_FOUND = 'product-not-found';
     case PROXY_COMMUNICATION = 'proxy-communication';
+    case PROXY_FAILURE = 'proxy-failure';
     case PROXY_REQUEST = 'proxy-request';
+    case PUSH_SUBSCRIPTION_IMPERSONATED = 'push-subscription-impersonated';
+    case PUSH_SUBSCRIPTION_INVALID = 'push-subscription-invalid';
     case QUOTE = 'quote';
     case QUOTE_ACCEPTANCE_FAILED = 'quote-acceptance-failed';
     case QUOTE_ALREADY_ACCEPTED = 'quote-already-accepted';
@@ -469,6 +485,7 @@ enum ProblemType: string
     case SCIM_UNAUTHORIZED = 'scim-unauthorized';
     case SCIM_USER_CONFLICT = 'scim-user-conflict';
     case SCIM_USER_NOT_FOUND = 'scim-user-not-found';
+    case SESSION_REVOCATION_UNAVAILABLE = 'session-revocation-unavailable';
     case SIGNUP_NOT_ALLOWED = 'signup-not-allowed';
     case SSO = 'sso';
     case SSO_BAD_GATEWAY = 'sso-bad-gateway';
@@ -603,6 +620,7 @@ enum ProblemType: string
     case WHITELABEL_CLIENT_PROVISIONING = 'whitelabel-client-provisioning';
     case WHITELABEL_LOGIN_DOMAIN_FORBIDDEN = 'whitelabel-login-domain-forbidden';
     case WHITELABEL_ONBOARDING_TRANSIENT = 'whitelabel-onboarding-transient';
+    case ZONE_OF_OTHER_ORGANIZATION = 'zone-of-other-organization';
     case ZONE_STATS_INVALID_WINDOW = 'zone-stats-invalid-window';
     case ZONE_STATS_NOT_AVAILABLE = 'zone-stats-not-available';
     case ZONE_STATS_QUERY_REJECTED = 'zone-stats-query-rejected';

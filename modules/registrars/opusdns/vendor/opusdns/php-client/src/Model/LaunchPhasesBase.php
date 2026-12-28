@@ -41,11 +41,15 @@ final class LaunchPhasesBase implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'general_availability' => $this->generalAvailability,
-            'phases' => $this->phases,
-            'trademark_claims' => $this->trademarkClaims,
-        ]);
+        return Serializer::object(
+            required: [
+                'general_availability' => $this->generalAvailability,
+            ],
+            optional: [
+                'phases' => $this->phases,
+                'trademark_claims' => $this->trademarkClaims,
+            ],
+        );
     }
 
     /**

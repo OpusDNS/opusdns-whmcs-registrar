@@ -86,24 +86,28 @@ final class SignupOrganizationCreate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'country_code' => $this->countryCode,
-            'name' => $this->name,
-            'address_1' => $this->address1,
-            'address_2' => $this->address2,
-            'attributes' => $this->attributes,
-            'billing_mode' => $this->billingMode,
-            'business_number' => $this->businessNumber,
-            'city' => $this->city,
-            'currency' => $this->currency,
-            'default_locale' => $this->defaultLocale,
-            'parent_organization_id' => $this->parentOrganizationId,
-            'postal_code' => $this->postalCode,
-            'state' => $this->state,
-            'tax_id' => $this->taxId,
-            'tax_id_type' => $this->taxIdType,
-            'users' => $this->users,
-        ]);
+        return Serializer::object(
+            required: [
+                'country_code' => $this->countryCode,
+                'name' => $this->name,
+            ],
+            optional: [
+                'address_1' => $this->address1,
+                'address_2' => $this->address2,
+                'attributes' => $this->attributes,
+                'billing_mode' => $this->billingMode,
+                'business_number' => $this->businessNumber,
+                'city' => $this->city,
+                'currency' => $this->currency,
+                'default_locale' => $this->defaultLocale,
+                'parent_organization_id' => $this->parentOrganizationId,
+                'postal_code' => $this->postalCode,
+                'state' => $this->state,
+                'tax_id' => $this->taxId,
+                'tax_id_type' => $this->taxIdType,
+                'users' => $this->users,
+            ],
+        );
     }
 
     /**

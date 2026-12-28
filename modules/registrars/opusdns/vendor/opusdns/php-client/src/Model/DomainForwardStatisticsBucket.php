@@ -72,17 +72,20 @@ final class DomainForwardStatisticsBucket implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'end' => $this->end,
-            'partial' => $this->partial,
-            'period_end' => $this->periodEnd->format('Y-m-d'),
-            'period_start' => $this->periodStart->format('Y-m-d'),
-            'start' => $this->start,
-            'covered_from' => $this->coveredFrom === null ? null : $this->coveredFrom->format('Y-m-d'),
-            'covered_to' => $this->coveredTo === null ? null : $this->coveredTo->format('Y-m-d'),
-            'total_visits' => $this->totalVisits,
-            'unique_visits' => $this->uniqueVisits,
-        ]);
+        return Serializer::object(
+            required: [
+                'end' => $this->end,
+                'partial' => $this->partial,
+                'period_end' => $this->periodEnd->format('Y-m-d'),
+                'period_start' => $this->periodStart->format('Y-m-d'),
+                'start' => $this->start,
+                'covered_from' => $this->coveredFrom === null ? null : $this->coveredFrom->format('Y-m-d'),
+                'covered_to' => $this->coveredTo === null ? null : $this->coveredTo->format('Y-m-d'),
+                'total_visits' => $this->totalVisits,
+                'unique_visits' => $this->uniqueVisits,
+            ],
+            optional: [],
+        );
     }
 
     /**

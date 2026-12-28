@@ -42,13 +42,16 @@ final class BrandingDocument implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'auth' => $this->auth,
-            'brand' => $this->brand,
-            'content' => $this->content,
-            'theme' => $this->theme,
-            'version' => $this->version,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'auth' => $this->auth,
+                'brand' => $this->brand,
+                'content' => $this->content,
+                'theme' => $this->theme,
+                'version' => $this->version,
+            ],
+        );
     }
 
     /**

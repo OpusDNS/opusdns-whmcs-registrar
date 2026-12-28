@@ -40,10 +40,13 @@ final class DomainTransitResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'name' => $this->name,
-            'success' => $this->success,
-        ]);
+        return Serializer::object(
+            required: [
+                'name' => $this->name,
+                'success' => $this->success,
+            ],
+            optional: [],
+        );
     }
 
     /**

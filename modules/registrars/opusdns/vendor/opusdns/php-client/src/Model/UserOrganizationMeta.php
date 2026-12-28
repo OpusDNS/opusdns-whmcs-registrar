@@ -41,10 +41,13 @@ final class UserOrganizationMeta implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'currency' => $this->currency,
-            'parent_organization_id' => $this->parentOrganizationId,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'currency' => $this->currency,
+                'parent_organization_id' => $this->parentOrganizationId,
+            ],
+        );
     }
 
     /**

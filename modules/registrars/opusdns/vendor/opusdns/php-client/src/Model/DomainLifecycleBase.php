@@ -99,25 +99,29 @@ final class DomainLifecycleBase implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'add_grace_period' => $this->addGracePeriod,
-            'auto_renew_before_expiration' => $this->autoRenewBeforeExpiration,
-            'default_transfer_renewal_period' => $this->defaultTransferRenewalPeriod,
-            'delete_before_expiration' => $this->deleteBeforeExpiration,
-            'delete_policy' => $this->deletePolicy,
-            'explicit_renew' => $this->explicitRenew,
-            'grace_period' => $this->gracePeriod,
-            'pending_delete' => $this->pendingDelete,
-            'redemption_period' => $this->redemptionPeriod,
-            'registration_periods' => $this->registrationPeriods,
-            'registry_auto_renew' => $this->registryAutoRenew,
-            'renewal_periods' => $this->renewalPeriods,
-            'restore_triggers_renewal' => $this->restoreTriggersRenewal,
-            'rgp_operations' => $this->rgpOperations,
-            'sync_after_operations' => $this->syncAfterOperations,
-            'transfer_grace_period' => $this->transferGracePeriod,
-            'transfer_renewal_periods' => $this->transferRenewalPeriods,
-        ]);
+        return Serializer::object(
+            required: [
+                'default_transfer_renewal_period' => $this->defaultTransferRenewalPeriod,
+            ],
+            optional: [
+                'add_grace_period' => $this->addGracePeriod,
+                'auto_renew_before_expiration' => $this->autoRenewBeforeExpiration,
+                'delete_before_expiration' => $this->deleteBeforeExpiration,
+                'delete_policy' => $this->deletePolicy,
+                'explicit_renew' => $this->explicitRenew,
+                'grace_period' => $this->gracePeriod,
+                'pending_delete' => $this->pendingDelete,
+                'redemption_period' => $this->redemptionPeriod,
+                'registration_periods' => $this->registrationPeriods,
+                'registry_auto_renew' => $this->registryAutoRenew,
+                'renewal_periods' => $this->renewalPeriods,
+                'restore_triggers_renewal' => $this->restoreTriggersRenewal,
+                'rgp_operations' => $this->rgpOperations,
+                'sync_after_operations' => $this->syncAfterOperations,
+                'transfer_grace_period' => $this->transferGracePeriod,
+                'transfer_renewal_periods' => $this->transferRenewalPeriods,
+            ],
+        );
     }
 
     /**

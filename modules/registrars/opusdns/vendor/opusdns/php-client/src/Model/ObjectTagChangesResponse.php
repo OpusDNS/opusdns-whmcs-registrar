@@ -43,11 +43,15 @@ final class ObjectTagChangesResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'added' => $this->added,
-            'removed' => $this->removed,
-            'unresolved' => $this->unresolved,
-        ]);
+        return Serializer::object(
+            required: [
+                'added' => $this->added,
+                'removed' => $this->removed,
+            ],
+            optional: [
+                'unresolved' => $this->unresolved,
+            ],
+        );
     }
 
     /**

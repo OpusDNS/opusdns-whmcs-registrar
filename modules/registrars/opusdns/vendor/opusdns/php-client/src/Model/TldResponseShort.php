@@ -37,10 +37,13 @@ final class TldResponseShort implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'tld' => $this->tld,
-            'type' => $this->type,
-        ]);
+        return Serializer::object(
+            required: [
+                'tld' => $this->tld,
+                'type' => $this->type,
+            ],
+            optional: [],
+        );
     }
 
     /**

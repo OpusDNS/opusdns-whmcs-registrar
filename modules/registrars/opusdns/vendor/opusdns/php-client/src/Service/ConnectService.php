@@ -37,6 +37,7 @@ use OpusDNS\Client\Model\PaginationSyncFailure;
 use OpusDNS\Client\Model\RealtimeRegisterCredentialCreate;
 use OpusDNS\Client\Model\RealtimeRegisterCredentialUpdate;
 use OpusDNS\Client\Model\RegistrarCredential;
+use OpusDNS\Client\Model\RegistrarCredentialSettingsUpdate;
 use OpusDNS\Client\Model\SyncStatus;
 use OpusDNS\Client\Union;
 
@@ -148,6 +149,35 @@ final class ConnectService
     ): RegistrarCredential {
         $response = $this->client->request(
             'PUT',
+            Endpoint::CONNECT_REGISTRARS_BY_REGISTRAR_CREDENTIAL_ID,
+            path: ['registrar_credential_id' => $registrarCredentialId],
+            body: $body,
+            headers: ['X-Datetime-Format' => $xDatetimeFormat],
+        );
+
+        return $this->client->hydrate($response, static fn (array $data): RegistrarCredential => RegistrarCredential::fromArray($data));
+    }
+
+    /**
+     * Update account settings
+     *
+     * Changes the account's settings; its login details stay as they are.
+     *
+     * Required permissions: ai_concierge:manage, registrar_credentials:manage
+     *
+     * @param string $registrarCredentialId ID of the connected registrar account
+     * @param RegistrarCredentialSettingsUpdate|array<string, mixed> $body
+     * @param string|null $xDatetimeFormat Deprecated: has no effect and will be removed from this specification on
+     *     2026-11-12; the API keeps ignoring it if sent. Response datetimes are always normalized to UTC and
+     *     serialized as RFC 3339 with a `Z` suffix.
+     */
+    public function updateCredentialSettings(
+        string $registrarCredentialId,
+        RegistrarCredentialSettingsUpdate|array $body,
+        ?string $xDatetimeFormat = null,
+    ): RegistrarCredential {
+        $response = $this->client->request(
+            'PATCH',
             Endpoint::CONNECT_REGISTRARS_BY_REGISTRAR_CREDENTIAL_ID,
             path: ['registrar_credential_id' => $registrarCredentialId],
             body: $body,

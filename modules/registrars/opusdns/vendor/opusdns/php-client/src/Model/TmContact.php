@@ -50,15 +50,19 @@ final class TmContact implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'addr' => $this->addr,
-            'email' => $this->email,
-            'name' => $this->name,
-            'type' => $this->type,
-            'voice' => $this->voice,
-            'fax' => $this->fax,
-            'org' => $this->org,
-        ]);
+        return Serializer::object(
+            required: [
+                'addr' => $this->addr,
+                'email' => $this->email,
+                'name' => $this->name,
+                'type' => $this->type,
+                'voice' => $this->voice,
+            ],
+            optional: [
+                'fax' => $this->fax,
+                'org' => $this->org,
+            ],
+        );
     }
 
     /**

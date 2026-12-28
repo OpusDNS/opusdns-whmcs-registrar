@@ -47,11 +47,15 @@ final class BulkObjectCustomFieldChanges implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'objects' => $this->objects,
-            'add' => $this->add,
-            'remove' => $this->remove,
-        ]);
+        return Serializer::object(
+            required: [
+                'objects' => $this->objects,
+            ],
+            optional: [
+                'add' => $this->add,
+                'remove' => $this->remove,
+            ],
+        );
     }
 
     /**

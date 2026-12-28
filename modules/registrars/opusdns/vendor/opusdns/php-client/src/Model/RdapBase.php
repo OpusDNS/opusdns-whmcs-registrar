@@ -37,9 +37,12 @@ final class RdapBase implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'rdap_server' => $this->rdapServer,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'rdap_server' => $this->rdapServer,
+            ],
+        );
     }
 
     /**

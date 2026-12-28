@@ -71,17 +71,21 @@ final class CommonModelsDomainDomainDomainAvailabilityResponse implements ApiMod
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'available' => $this->available,
-            'domain' => $this->domain,
-            'domain_ace' => $this->domainAce,
-            'domain_unicode' => $this->domainUnicode,
-            'claims_key' => $this->claimsKey,
-            'error' => $this->error,
-            'is_premium' => $this->isPremium,
-            'premium_pricing' => $this->premiumPricing,
-            'reason' => $this->reason,
-        ]);
+        return Serializer::object(
+            required: [
+                'available' => $this->available,
+                'domain' => $this->domain,
+                'domain_ace' => $this->domainAce,
+                'domain_unicode' => $this->domainUnicode,
+                'reason' => $this->reason,
+            ],
+            optional: [
+                'claims_key' => $this->claimsKey,
+                'error' => $this->error,
+                'is_premium' => $this->isPremium,
+                'premium_pricing' => $this->premiumPricing,
+            ],
+        );
     }
 
     /**

@@ -37,9 +37,12 @@ final class TermsOfServiceAccept implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'accepted' => $this->accepted,
-        ]);
+        return Serializer::object(
+            required: [
+                'accepted' => $this->accepted,
+            ],
+            optional: [],
+        );
     }
 
     /**

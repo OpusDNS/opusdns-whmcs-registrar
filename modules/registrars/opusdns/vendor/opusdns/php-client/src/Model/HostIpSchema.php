@@ -53,14 +53,18 @@ final class HostIpSchema implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'address' => $this->address,
-            'type' => $this->type,
-            'created_on' => $this->createdOn,
-            'host_id' => $this->hostId,
-            'host_ip_id' => $this->hostIpId,
-            'updated_on' => $this->updatedOn,
-        ]);
+        return Serializer::object(
+            required: [
+                'address' => $this->address,
+                'type' => $this->type,
+            ],
+            optional: [
+                'created_on' => $this->createdOn,
+                'host_id' => $this->hostId,
+                'host_ip_id' => $this->hostIpId,
+                'updated_on' => $this->updatedOn,
+            ],
+        );
     }
 
     /**

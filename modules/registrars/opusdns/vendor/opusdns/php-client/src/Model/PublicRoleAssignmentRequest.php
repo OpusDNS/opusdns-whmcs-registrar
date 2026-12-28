@@ -38,9 +38,12 @@ final class PublicRoleAssignmentRequest implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'role' => $this->role,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'role' => $this->role,
+            ],
+        );
     }
 
     /**

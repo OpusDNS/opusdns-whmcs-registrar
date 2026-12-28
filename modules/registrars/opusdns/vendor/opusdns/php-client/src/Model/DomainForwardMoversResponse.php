@@ -71,18 +71,21 @@ final class DomainForwardMoversResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'complete' => $this->complete,
-            'direction' => $this->direction,
-            'period' => $this->period,
-            'period_end' => $this->periodEnd->format('Y-m-d'),
-            'period_start' => $this->periodStart->format('Y-m-d'),
-            'previous_period_end' => $this->previousPeriodEnd->format('Y-m-d'),
-            'previous_period_start' => $this->previousPeriodStart->format('Y-m-d'),
-            'results' => $this->results,
-            'data_available_from' => $this->dataAvailableFrom,
-            'data_available_to' => $this->dataAvailableTo,
-        ]);
+        return Serializer::object(
+            required: [
+                'complete' => $this->complete,
+                'direction' => $this->direction,
+                'period' => $this->period,
+                'period_end' => $this->periodEnd->format('Y-m-d'),
+                'period_start' => $this->periodStart->format('Y-m-d'),
+                'previous_period_end' => $this->previousPeriodEnd->format('Y-m-d'),
+                'previous_period_start' => $this->previousPeriodStart->format('Y-m-d'),
+                'results' => $this->results,
+                'data_available_from' => $this->dataAvailableFrom,
+                'data_available_to' => $this->dataAvailableTo,
+            ],
+            optional: [],
+        );
     }
 
     /**

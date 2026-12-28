@@ -41,10 +41,14 @@ final class DnsZoneRestampVanityNsBulkInstance implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'name' => $this->name,
-            'vanity_nameserver_set_id' => $this->vanityNameserverSetId,
-        ]);
+        return Serializer::object(
+            required: [
+                'name' => $this->name,
+            ],
+            optional: [
+                'vanity_nameserver_set_id' => $this->vanityNameserverSetId,
+            ],
+        );
     }
 
     /**

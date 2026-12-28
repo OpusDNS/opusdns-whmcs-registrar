@@ -49,6 +49,20 @@ final class Serializer
         return $value;
     }
 
+    /**
+     * Builds the array for a model. Optional properties that are null are left out, required ones are always included.
+     *
+     * @param array<string, mixed> $required
+     * @param array<string, mixed> $optional
+     * @return array<string, mixed>
+     */
+    public static function object(array $required, array $optional): array
+    {
+        $set = array_filter($optional, static fn (mixed $value): bool => $value !== null);
+
+        return array_map(self::normalize(...), $required + $set);
+    }
+
     /** UTC RFC 3339 timestamp with a Z suffix. */
     public static function dateTime(\DateTimeInterface $value): string
     {
@@ -107,7 +121,7 @@ final class Serializer
     }
 
     /**
-     * Encodes multipart/form-data. Stream and resource values become file parts.
+     * Encodes multipart/form-data. Stream and resource values become file parts. Null values are omitted.
      *
      * @param array<string, mixed> $fields
      * @return array{string, string} Body and Content-Type header value
@@ -117,6 +131,9 @@ final class Serializer
         $boundary = bin2hex(random_bytes(16));
         $body = '';
         foreach ($fields as $name => $value) {
+            if ($value === null) {
+                continue;
+            }
             $body .= "--{$boundary}\r\n";
             $fieldName = self::multipartQuoted((string) $name);
             if ($value instanceof StreamInterface || is_resource($value)) {

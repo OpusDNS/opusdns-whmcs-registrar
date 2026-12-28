@@ -40,10 +40,14 @@ final class UserAttributeBase implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'key' => $this->key,
-            'value' => $this->value,
-        ]);
+        return Serializer::object(
+            required: [
+                'key' => $this->key,
+            ],
+            optional: [
+                'value' => $this->value,
+            ],
+        );
     }
 
     /**

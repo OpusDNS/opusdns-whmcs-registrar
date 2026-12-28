@@ -41,10 +41,13 @@ final class BulkObjectCustomFieldChangesResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'results' => $this->results,
-            'unresolved' => $this->unresolved,
-        ]);
+        return Serializer::object(
+            required: [
+                'results' => $this->results,
+                'unresolved' => $this->unresolved,
+            ],
+            optional: [],
+        );
     }
 
     /**

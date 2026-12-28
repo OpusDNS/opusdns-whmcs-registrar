@@ -51,12 +51,16 @@ final class WaitlistEntryResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'applied_on' => $this->appliedOn,
-            'product' => $this->product,
-            'status' => $this->status,
-            'decided_on' => $this->decidedOn,
-        ]);
+        return Serializer::object(
+            required: [
+                'applied_on' => $this->appliedOn,
+                'product' => $this->product,
+                'status' => $this->status,
+            ],
+            optional: [
+                'decided_on' => $this->decidedOn,
+            ],
+        );
     }
 
     /**

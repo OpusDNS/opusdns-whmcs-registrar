@@ -46,12 +46,15 @@ final class MailTemplateBlock implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'default' => $this->default === null ? null : ($this->default === [] ? new \stdClass() : $this->default),
-            'label' => $this->label,
-            'max_len' => $this->maxLen,
-            'multiline' => $this->multiline,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'default' => $this->default === null ? null : ($this->default === [] ? new \stdClass() : $this->default),
+                'label' => $this->label,
+                'max_len' => $this->maxLen,
+                'multiline' => $this->multiline,
+            ],
+        );
     }
 
     /**

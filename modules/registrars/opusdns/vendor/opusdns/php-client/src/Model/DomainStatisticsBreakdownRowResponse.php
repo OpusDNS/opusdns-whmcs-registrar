@@ -58,18 +58,21 @@ final class DomainStatisticsBreakdownRowResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'create' => $this->create,
-            'delete' => $this->delete,
-            'key' => $this->key,
-            'net' => $this->net,
-            'renew' => $this->renew,
-            'restore' => $this->restore,
-            'total' => $this->total,
-            'transfer' => $this->transfer,
-            'transfer_out' => $this->transferOut,
-            'label' => $this->label,
-        ]);
+        return Serializer::object(
+            required: [
+                'create' => $this->create,
+                'delete' => $this->delete,
+                'key' => $this->key,
+                'net' => $this->net,
+                'renew' => $this->renew,
+                'restore' => $this->restore,
+                'total' => $this->total,
+                'transfer' => $this->transfer,
+                'transfer_out' => $this->transferOut,
+                'label' => $this->label,
+            ],
+            optional: [],
+        );
     }
 
     /**

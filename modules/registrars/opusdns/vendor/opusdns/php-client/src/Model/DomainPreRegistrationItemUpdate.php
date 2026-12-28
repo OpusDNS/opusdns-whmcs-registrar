@@ -58,13 +58,17 @@ final class DomainPreRegistrationItemUpdate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'expected_price' => $this->expectedPrice,
-            'phase' => $this->phase,
-            'registration' => $this->registration,
-            'signed_mark' => $this->signedMark,
-            'type' => $this->type,
-        ]);
+        return Serializer::object(
+            required: [
+                'type' => $this->type,
+            ],
+            optional: [
+                'expected_price' => $this->expectedPrice,
+                'phase' => $this->phase,
+                'registration' => $this->registration,
+                'signed_mark' => $this->signedMark,
+            ],
+        );
     }
 
     /**

@@ -45,10 +45,13 @@ final class ZoneNxdomainTotalsResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'listed_nxdomain_count' => $this->listedNxdomainCount,
-            'nxdomain_count' => $this->nxdomainCount,
-        ]);
+        return Serializer::object(
+            required: [
+                'listed_nxdomain_count' => $this->listedNxdomainCount,
+                'nxdomain_count' => $this->nxdomainCount,
+            ],
+            optional: [],
+        );
     }
 
     /**

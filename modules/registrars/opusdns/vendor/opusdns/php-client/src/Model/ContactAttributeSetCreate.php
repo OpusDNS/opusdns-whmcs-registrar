@@ -43,11 +43,14 @@ final class ContactAttributeSetCreate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'attributes' => ($this->attributes === [] ? new \stdClass() : $this->attributes),
-            'label' => $this->label,
-            'tld' => $this->tld,
-        ]);
+        return Serializer::object(
+            required: [
+                'attributes' => ($this->attributes === [] ? new \stdClass() : $this->attributes),
+                'label' => $this->label,
+                'tld' => $this->tld,
+            ],
+            optional: [],
+        );
     }
 
     /**

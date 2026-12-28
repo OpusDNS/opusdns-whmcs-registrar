@@ -39,10 +39,13 @@ final class AiInferenceUsageBucket implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'groups' => $this->groups,
-            'period_start' => $this->periodStart->format('Y-m-d'),
-        ]);
+        return Serializer::object(
+            required: [
+                'groups' => $this->groups,
+                'period_start' => $this->periodStart->format('Y-m-d'),
+            ],
+            optional: [],
+        );
     }
 
     /**

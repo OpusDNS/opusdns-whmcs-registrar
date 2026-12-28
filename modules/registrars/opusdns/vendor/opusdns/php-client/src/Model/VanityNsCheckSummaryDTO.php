@@ -41,10 +41,13 @@ final class VanityNsCheckSummaryDTO implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'detail' => $this->detail,
-            'state' => $this->state,
-        ]);
+        return Serializer::object(
+            required: [
+                'detail' => $this->detail,
+                'state' => $this->state,
+            ],
+            optional: [],
+        );
     }
 
     /**

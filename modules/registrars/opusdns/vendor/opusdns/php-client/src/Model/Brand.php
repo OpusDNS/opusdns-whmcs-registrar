@@ -36,10 +36,13 @@ final class Brand implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'logo' => $this->logo,
-            'name' => $this->name,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'logo' => $this->logo,
+                'name' => $this->name,
+            ],
+        );
     }
 
     /**

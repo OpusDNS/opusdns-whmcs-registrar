@@ -47,12 +47,15 @@ final class ContactAttributeLinkDetail implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'attributes' => ($this->attributes === [] ? new \stdClass() : $this->attributes),
-            'contact_attribute_set_id' => $this->contactAttributeSetId,
-            'label' => $this->label,
-            'tld' => $this->tld,
-        ]);
+        return Serializer::object(
+            required: [
+                'attributes' => ($this->attributes === [] ? new \stdClass() : $this->attributes),
+                'contact_attribute_set_id' => $this->contactAttributeSetId,
+                'label' => $this->label,
+                'tld' => $this->tld,
+            ],
+            optional: [],
+        );
     }
 
     /**

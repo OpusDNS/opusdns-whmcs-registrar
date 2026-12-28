@@ -38,11 +38,14 @@ final class ContactCreateWorkerPayload implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'contact' => $this->contact,
-            'operation' => $this->operation,
-            'type' => $this->type,
-        ]);
+        return Serializer::object(
+            required: [
+                'contact' => $this->contact,
+                'operation' => $this->operation,
+                'type' => $this->type,
+            ],
+            optional: [],
+        );
     }
 
     /**

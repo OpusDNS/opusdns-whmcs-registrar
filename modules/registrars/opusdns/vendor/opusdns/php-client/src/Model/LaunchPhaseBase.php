@@ -64,16 +64,20 @@ final class LaunchPhaseBase implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'supported' => $this->supported,
-            'type' => $this->type,
-            'allocation' => $this->allocation,
-            'end_date' => $this->endDate,
-            'smd_required' => $this->smdRequired,
-            'start_date' => $this->startDate,
-            'submit_mode' => $this->submitMode,
-            'supported_roles' => $this->supportedRoles,
-        ]);
+        return Serializer::object(
+            required: [
+                'supported' => $this->supported,
+                'type' => $this->type,
+            ],
+            optional: [
+                'allocation' => $this->allocation,
+                'end_date' => $this->endDate,
+                'smd_required' => $this->smdRequired,
+                'start_date' => $this->startDate,
+                'submit_mode' => $this->submitMode,
+                'supported_roles' => $this->supportedRoles,
+            ],
+        );
     }
 
     /**

@@ -46,12 +46,15 @@ final class SupportTicketReferences implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'batch_ids' => $this->batchIds,
-            'domains' => $this->domains,
-            'job_ids' => $this->jobIds,
-            'request_ids' => $this->requestIds,
-        ]);
+        return Serializer::object(
+            required: [
+                'batch_ids' => $this->batchIds,
+                'domains' => $this->domains,
+                'job_ids' => $this->jobIds,
+                'request_ids' => $this->requestIds,
+            ],
+            optional: [],
+        );
     }
 
     /**

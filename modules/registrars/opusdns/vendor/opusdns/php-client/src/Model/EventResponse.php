@@ -62,16 +62,20 @@ final class EventResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'created_on' => $this->createdOn,
-            'event_data' => $this->eventData,
-            'acknowledged_on' => $this->acknowledgedOn,
-            'event_id' => $this->eventId,
-            'object_id' => $this->objectId,
-            'object_type' => $this->objectType,
-            'subtype' => $this->subtype,
-            'type' => $this->type,
-        ]);
+        return Serializer::object(
+            required: [
+                'created_on' => $this->createdOn,
+                'event_data' => $this->eventData,
+            ],
+            optional: [
+                'acknowledged_on' => $this->acknowledgedOn,
+                'event_id' => $this->eventId,
+                'object_id' => $this->objectId,
+                'object_type' => $this->objectType,
+                'subtype' => $this->subtype,
+                'type' => $this->type,
+            ],
+        );
     }
 
     /**

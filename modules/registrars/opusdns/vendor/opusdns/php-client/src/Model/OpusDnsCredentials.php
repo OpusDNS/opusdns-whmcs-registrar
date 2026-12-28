@@ -37,9 +37,12 @@ final class OpusDnsCredentials implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'api_key' => $this->apiKey,
-        ]);
+        return Serializer::object(
+            required: [
+                'api_key' => $this->apiKey,
+            ],
+            optional: [],
+        );
     }
 
     /**

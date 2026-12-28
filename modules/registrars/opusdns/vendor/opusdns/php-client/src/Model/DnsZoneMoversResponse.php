@@ -62,16 +62,19 @@ final class DnsZoneMoversResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'direction' => $this->direction,
-            'period' => $this->period,
-            'period_end' => $this->periodEnd->format('Y-m-d'),
-            'period_start' => $this->periodStart->format('Y-m-d'),
-            'previous_period_end' => $this->previousPeriodEnd->format('Y-m-d'),
-            'previous_period_start' => $this->previousPeriodStart->format('Y-m-d'),
-            'results' => $this->results,
-            'statistics_updated_at' => $this->statisticsUpdatedAt,
-        ]);
+        return Serializer::object(
+            required: [
+                'direction' => $this->direction,
+                'period' => $this->period,
+                'period_end' => $this->periodEnd->format('Y-m-d'),
+                'period_start' => $this->periodStart->format('Y-m-d'),
+                'previous_period_end' => $this->previousPeriodEnd->format('Y-m-d'),
+                'previous_period_start' => $this->previousPeriodStart->format('Y-m-d'),
+                'results' => $this->results,
+                'statistics_updated_at' => $this->statisticsUpdatedAt,
+            ],
+            optional: [],
+        );
     }
 
     /**

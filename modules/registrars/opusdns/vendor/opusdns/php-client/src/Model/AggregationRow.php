@@ -36,10 +36,13 @@ final class AggregationRow implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'count' => $this->count,
-            'key' => $this->key,
-        ]);
+        return Serializer::object(
+            required: [
+                'count' => $this->count,
+                'key' => $this->key,
+            ],
+            optional: [],
+        );
     }
 
     /**

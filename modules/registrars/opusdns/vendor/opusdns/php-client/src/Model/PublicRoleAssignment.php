@@ -41,10 +41,13 @@ final class PublicRoleAssignment implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'managed_by_sso' => $this->managedBySso,
-            'role' => $this->role,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'managed_by_sso' => $this->managedBySso,
+                'role' => $this->role,
+            ],
+        );
     }
 
     /**

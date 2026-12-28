@@ -34,9 +34,12 @@ final class ParkingActionPayloadData implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'parking_reference' => $this->parkingReference,
-        ]);
+        return Serializer::object(
+            required: [
+                'parking_reference' => $this->parkingReference,
+            ],
+            optional: [],
+        );
     }
 
     /**

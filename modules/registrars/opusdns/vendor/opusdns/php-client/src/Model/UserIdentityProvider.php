@@ -40,10 +40,13 @@ final class UserIdentityProvider implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'display_name' => $this->displayName,
-            'identity_provider_id' => $this->identityProviderId,
-        ]);
+        return Serializer::object(
+            required: [
+                'display_name' => $this->displayName,
+                'identity_provider_id' => $this->identityProviderId,
+            ],
+            optional: [],
+        );
     }
 
     /**

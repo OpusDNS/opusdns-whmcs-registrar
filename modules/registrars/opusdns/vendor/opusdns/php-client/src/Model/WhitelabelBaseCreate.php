@@ -47,11 +47,14 @@ final class WhitelabelBaseCreate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'label' => $this->label,
-            'period' => $this->period,
-            'tier' => $this->tier,
-        ]);
+        return Serializer::object(
+            required: [
+                'label' => $this->label,
+                'period' => $this->period,
+                'tier' => $this->tier,
+            ],
+            optional: [],
+        );
     }
 
     /**

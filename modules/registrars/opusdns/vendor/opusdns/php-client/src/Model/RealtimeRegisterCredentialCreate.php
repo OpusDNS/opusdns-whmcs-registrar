@@ -44,11 +44,14 @@ final class RealtimeRegisterCredentialCreate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'credentials' => $this->credentials,
-            'name' => $this->name,
-            'registrar' => $this->registrar,
-        ]);
+        return Serializer::object(
+            required: [
+                'credentials' => $this->credentials,
+                'name' => $this->name,
+                'registrar' => $this->registrar,
+            ],
+            optional: [],
+        );
     }
 
     /**

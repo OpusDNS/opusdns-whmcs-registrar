@@ -64,17 +64,20 @@ final class SupportTicketContextPayload implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'checks' => $this->checks,
-            'references' => $this->references,
-            'category' => $this->category,
-            'content' => $this->content,
-            'outcome' => $this->outcome,
-            'replaces' => $this->replaces,
-            'schema' => $this->schema,
-            'subject' => $this->subject,
-            'summary' => $this->summary,
-        ]);
+        return Serializer::object(
+            required: [
+                'checks' => $this->checks,
+                'references' => $this->references,
+                'category' => $this->category,
+                'content' => $this->content,
+                'outcome' => $this->outcome,
+                'replaces' => $this->replaces,
+                'schema' => $this->schema,
+                'subject' => $this->subject,
+                'summary' => $this->summary,
+            ],
+            optional: [],
+        );
     }
 
     /**

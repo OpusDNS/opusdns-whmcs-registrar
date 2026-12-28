@@ -56,15 +56,18 @@ final class DnsZoneActivityResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'nxdomain_count' => $this->nxdomainCount,
-            'nxdomain_ratio' => $this->nxdomainRatio,
-            'organization_id' => $this->organizationId,
-            'query_count' => $this->queryCount,
-            'zone_name' => $this->zoneName,
-            'last_query_date' => $this->lastQueryDate === null ? null : $this->lastQueryDate->format('Y-m-d'),
-            'zone_created_on' => $this->zoneCreatedOn === null ? null : $this->zoneCreatedOn->format('Y-m-d'),
-        ]);
+        return Serializer::object(
+            required: [
+                'nxdomain_count' => $this->nxdomainCount,
+                'nxdomain_ratio' => $this->nxdomainRatio,
+                'organization_id' => $this->organizationId,
+                'query_count' => $this->queryCount,
+                'zone_name' => $this->zoneName,
+                'last_query_date' => $this->lastQueryDate === null ? null : $this->lastQueryDate->format('Y-m-d'),
+                'zone_created_on' => $this->zoneCreatedOn === null ? null : $this->zoneCreatedOn->format('Y-m-d'),
+            ],
+            optional: [],
+        );
     }
 
     /**

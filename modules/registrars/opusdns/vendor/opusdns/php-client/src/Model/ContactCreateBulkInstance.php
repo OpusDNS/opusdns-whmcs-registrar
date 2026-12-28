@@ -73,21 +73,25 @@ final class ContactCreateBulkInstance implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'city' => $this->city,
-            'email' => $this->email,
-            'first_name' => $this->firstName,
-            'last_name' => $this->lastName,
-            'phone' => $this->phone,
-            'postal_code' => $this->postalCode,
-            'street' => $this->street,
-            'country' => $this->country,
-            'disclose' => $this->disclose,
-            'fax' => $this->fax,
-            'org' => $this->org,
-            'state' => $this->state,
-            'title' => $this->title,
-        ]);
+        return Serializer::object(
+            required: [
+                'city' => $this->city,
+                'email' => $this->email,
+                'first_name' => $this->firstName,
+                'last_name' => $this->lastName,
+                'phone' => $this->phone,
+                'postal_code' => $this->postalCode,
+                'street' => $this->street,
+            ],
+            optional: [
+                'country' => $this->country,
+                'disclose' => $this->disclose,
+                'fax' => $this->fax,
+                'org' => $this->org,
+                'state' => $this->state,
+                'title' => $this->title,
+            ],
+        );
     }
 
     /**

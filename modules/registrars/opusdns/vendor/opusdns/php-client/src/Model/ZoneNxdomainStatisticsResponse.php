@@ -67,18 +67,21 @@ final class ZoneNxdomainStatisticsResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'end_date' => $this->endDate->format('Y-m-d'),
-            'pagination' => $this->pagination,
-            'results' => $this->results,
-            'start_date' => $this->startDate->format('Y-m-d'),
-            'totals' => $this->totals,
-            'zone_name' => $this->zoneName,
-            'data_available_from' => $this->dataAvailableFrom === null ? null : $this->dataAvailableFrom->format('Y-m-d'),
-            'data_available_to' => $this->dataAvailableTo === null ? null : $this->dataAvailableTo->format('Y-m-d'),
-            'data_complete_to' => $this->dataCompleteTo === null ? null : $this->dataCompleteTo->format('Y-m-d'),
-            'qtype' => $this->qtype,
-        ]);
+        return Serializer::object(
+            required: [
+                'end_date' => $this->endDate->format('Y-m-d'),
+                'pagination' => $this->pagination,
+                'results' => $this->results,
+                'start_date' => $this->startDate->format('Y-m-d'),
+                'totals' => $this->totals,
+                'zone_name' => $this->zoneName,
+                'data_available_from' => $this->dataAvailableFrom === null ? null : $this->dataAvailableFrom->format('Y-m-d'),
+                'data_available_to' => $this->dataAvailableTo === null ? null : $this->dataAvailableTo->format('Y-m-d'),
+                'data_complete_to' => $this->dataCompleteTo === null ? null : $this->dataCompleteTo->format('Y-m-d'),
+                'qtype' => $this->qtype,
+            ],
+            optional: [],
+        );
     }
 
     /**

@@ -49,13 +49,17 @@ final class ContactCreateBulkTemplate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'country' => $this->country,
-            'disclose' => $this->disclose,
-            'org' => $this->org,
-            'state' => $this->state,
-            'title' => $this->title,
-        ]);
+        return Serializer::object(
+            required: [
+                'country' => $this->country,
+                'disclose' => $this->disclose,
+            ],
+            optional: [
+                'org' => $this->org,
+                'state' => $this->state,
+                'title' => $this->title,
+            ],
+        );
     }
 
     /**

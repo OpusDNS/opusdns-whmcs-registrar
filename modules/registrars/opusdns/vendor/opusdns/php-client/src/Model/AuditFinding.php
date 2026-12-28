@@ -57,16 +57,20 @@ final class AuditFinding implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'rule' => $this->rule,
-            'downgraded_from' => $this->downgradedFrom,
-            'entity' => $this->entity,
-            'evidence' => $this->evidence,
-            'managed' => $this->managed,
-            'name' => $this->name,
-            'registrar' => $this->registrar,
-            'severity' => $this->severity,
-        ]);
+        return Serializer::object(
+            required: [
+                'rule' => $this->rule,
+                'entity' => $this->entity,
+                'managed' => $this->managed,
+                'name' => $this->name,
+                'severity' => $this->severity,
+            ],
+            optional: [
+                'downgraded_from' => $this->downgradedFrom,
+                'evidence' => $this->evidence,
+                'registrar' => $this->registrar,
+            ],
+        );
     }
 
     /**

@@ -63,16 +63,20 @@ final class DomainAvailabilityError implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'message' => $this->message,
-            'status' => $this->status,
-            'title' => $this->title,
-            'type' => $this->type,
-            'code' => $this->code,
-            'detail' => $this->detail,
-            'errors' => $this->errors,
-            'tld' => $this->tld,
-        ]);
+        return Serializer::object(
+            required: [
+                'message' => $this->message,
+                'status' => $this->status,
+                'title' => $this->title,
+                'type' => $this->type,
+            ],
+            optional: [
+                'code' => $this->code,
+                'detail' => $this->detail,
+                'errors' => $this->errors,
+                'tld' => $this->tld,
+            ],
+        );
     }
 
     /**

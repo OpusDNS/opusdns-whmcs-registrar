@@ -23,4 +23,5 @@ enum DomainListIncludeField: string
     case TAGS = 'tags';
     case CONNECTED_ACCOUNT = 'connected_account';
     case CUSTOM_FIELDS = 'custom_fields';
+    case MARKETPLACE_LISTINGS = 'marketplace_listings';
 }

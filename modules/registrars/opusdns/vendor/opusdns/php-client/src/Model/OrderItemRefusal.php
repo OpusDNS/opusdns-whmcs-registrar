@@ -52,12 +52,15 @@ final class OrderItemRefusal implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'domain' => $this->domain,
-            'error' => $this->error,
-            'index' => $this->index,
-            'type' => $this->type,
-        ]);
+        return Serializer::object(
+            required: [
+                'domain' => $this->domain,
+                'error' => $this->error,
+                'index' => $this->index,
+                'type' => $this->type,
+            ],
+            optional: [],
+        );
     }
 
     /**

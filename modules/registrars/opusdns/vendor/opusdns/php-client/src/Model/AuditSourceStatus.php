@@ -39,10 +39,14 @@ final class AuditSourceStatus implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'detail' => $this->detail,
-            'status' => $this->status,
-        ]);
+        return Serializer::object(
+            required: [
+                'status' => $this->status,
+            ],
+            optional: [
+                'detail' => $this->detail,
+            ],
+        );
     }
 
     /**

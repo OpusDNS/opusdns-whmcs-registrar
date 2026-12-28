@@ -54,13 +54,16 @@ final class HttpRedirectRequest implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'redirect_code' => $this->redirectCode,
-            'request_path' => $this->requestPath,
-            'target_hostname' => $this->targetHostname,
-            'target_path' => $this->targetPath,
-            'target_protocol' => $this->targetProtocol,
-        ]);
+        return Serializer::object(
+            required: [
+                'redirect_code' => $this->redirectCode,
+                'request_path' => $this->requestPath,
+                'target_hostname' => $this->targetHostname,
+                'target_path' => $this->targetPath,
+                'target_protocol' => $this->targetProtocol,
+            ],
+            optional: [],
+        );
     }
 
     /**

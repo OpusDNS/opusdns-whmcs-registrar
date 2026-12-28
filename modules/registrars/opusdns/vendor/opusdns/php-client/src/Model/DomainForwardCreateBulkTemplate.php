@@ -46,12 +46,15 @@ final class DomainForwardCreateBulkTemplate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'auto_create_zone' => $this->autoCreateZone,
-            'enabled' => $this->enabled,
-            'http' => $this->http,
-            'https' => $this->https,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'auto_create_zone' => $this->autoCreateZone,
+                'enabled' => $this->enabled,
+                'http' => $this->http,
+                'https' => $this->https,
+            ],
+        );
     }
 
     /**

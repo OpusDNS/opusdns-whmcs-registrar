@@ -49,12 +49,16 @@ final class ApiDomainTldSpecificCymruModelsRequestAuthcodeResponse implements Ap
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'name' => $this->name,
-            'success' => $this->success,
-            'auth_code' => $this->authCode,
-            'detail' => $this->detail,
-        ]);
+        return Serializer::object(
+            required: [
+                'name' => $this->name,
+                'success' => $this->success,
+            ],
+            optional: [
+                'auth_code' => $this->authCode,
+                'detail' => $this->detail,
+            ],
+        );
     }
 
     /**

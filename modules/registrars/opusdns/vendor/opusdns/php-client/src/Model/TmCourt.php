@@ -49,12 +49,16 @@ final class TmCourt implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'cc' => $this->cc,
-            'court_name' => $this->courtName,
-            'ref_num' => $this->refNum,
-            'region' => $this->region,
-        ]);
+        return Serializer::object(
+            required: [
+                'cc' => $this->cc,
+                'court_name' => $this->courtName,
+                'ref_num' => $this->refNum,
+            ],
+            optional: [
+                'region' => $this->region,
+            ],
+        );
     }
 
     /**

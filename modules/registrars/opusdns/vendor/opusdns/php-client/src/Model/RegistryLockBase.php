@@ -46,12 +46,16 @@ final class RegistryLockBase implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'supported' => $this->supported,
-            'prevents' => $this->prevents,
-            'removal_process' => $this->removalProcess,
-            'requires_manual_request' => $this->requiresManualRequest,
-        ]);
+        return Serializer::object(
+            required: [
+                'supported' => $this->supported,
+            ],
+            optional: [
+                'prevents' => $this->prevents,
+                'removal_process' => $this->removalProcess,
+                'requires_manual_request' => $this->requiresManualRequest,
+            ],
+        );
     }
 
     /**

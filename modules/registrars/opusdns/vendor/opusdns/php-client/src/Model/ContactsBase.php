@@ -83,22 +83,25 @@ final class ContactsBase implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'authinfo_required' => $this->authinfoRequired,
-            'authinfo_supported' => $this->authinfoSupported,
-            'is_thick' => $this->isThick,
-            'possible_attributes' => $this->possibleAttributes,
-            'privacy_proxy' => $this->privacyProxy,
-            'registrant_change' => $this->registrantChange,
-            'registrant_change_policy' => $this->registrantChangePolicy,
-            'support_check' => $this->supportCheck,
-            'support_client_contact_id' => $this->supportClientContactId,
-            'support_transfer' => $this->supportTransfer,
-            'supported_postal_types' => $this->supportedPostalTypes,
-            'supported_roles' => $this->supportedRoles,
-            'transfer_supported_roles' => $this->transferSupportedRoles,
-            'update_supported_roles' => $this->updateSupportedRoles,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'authinfo_required' => $this->authinfoRequired,
+                'authinfo_supported' => $this->authinfoSupported,
+                'is_thick' => $this->isThick,
+                'possible_attributes' => $this->possibleAttributes,
+                'privacy_proxy' => $this->privacyProxy,
+                'registrant_change' => $this->registrantChange,
+                'registrant_change_policy' => $this->registrantChangePolicy,
+                'support_check' => $this->supportCheck,
+                'support_client_contact_id' => $this->supportClientContactId,
+                'support_transfer' => $this->supportTransfer,
+                'supported_postal_types' => $this->supportedPostalTypes,
+                'supported_roles' => $this->supportedRoles,
+                'transfer_supported_roles' => $this->transferSupportedRoles,
+                'update_supported_roles' => $this->updateSupportedRoles,
+            ],
+        );
     }
 
     /**

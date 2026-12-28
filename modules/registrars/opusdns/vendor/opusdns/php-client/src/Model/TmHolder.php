@@ -50,15 +50,19 @@ final class TmHolder implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'addr' => $this->addr,
-            'entitlement' => $this->entitlement,
-            'email' => $this->email,
-            'fax' => $this->fax,
-            'name' => $this->name,
-            'org' => $this->org,
-            'voice' => $this->voice,
-        ]);
+        return Serializer::object(
+            required: [
+                'addr' => $this->addr,
+                'entitlement' => $this->entitlement,
+            ],
+            optional: [
+                'email' => $this->email,
+                'fax' => $this->fax,
+                'name' => $this->name,
+                'org' => $this->org,
+                'voice' => $this->voice,
+            ],
+        );
     }
 
     /**

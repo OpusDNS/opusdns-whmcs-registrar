@@ -110,32 +110,36 @@ final class OrganizationWithBillingData implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'name' => $this->name,
-            'account_balance' => $this->accountBalance,
-            'address_1' => $this->address1,
-            'address_2' => $this->address2,
-            'attributes' => $this->attributes,
-            'billing_metadata' => $this->billingMetadata,
-            'billing_mode' => $this->billingMode,
-            'business_number' => $this->businessNumber,
-            'city' => $this->city,
-            'country_code' => $this->countryCode,
-            'created_on' => $this->createdOn,
-            'currency' => $this->currency,
-            'custom_fields' => $this->customFields,
-            'default_locale' => $this->defaultLocale,
-            'deleted_on' => $this->deletedOn,
-            'keycloak_organization_id' => $this->keycloakOrganizationId,
-            'organization_id' => $this->organizationId,
-            'parent_organization_id' => $this->parentOrganizationId,
-            'postal_code' => $this->postalCode,
-            'state' => $this->state,
-            'status' => $this->status,
-            'tax_id' => $this->taxId,
-            'tax_id_type' => $this->taxIdType,
-            'users' => $this->users,
-        ]);
+        return Serializer::object(
+            required: [
+                'name' => $this->name,
+            ],
+            optional: [
+                'account_balance' => $this->accountBalance,
+                'address_1' => $this->address1,
+                'address_2' => $this->address2,
+                'attributes' => $this->attributes,
+                'billing_metadata' => $this->billingMetadata,
+                'billing_mode' => $this->billingMode,
+                'business_number' => $this->businessNumber,
+                'city' => $this->city,
+                'country_code' => $this->countryCode,
+                'created_on' => $this->createdOn,
+                'currency' => $this->currency,
+                'custom_fields' => $this->customFields,
+                'default_locale' => $this->defaultLocale,
+                'deleted_on' => $this->deletedOn,
+                'keycloak_organization_id' => $this->keycloakOrganizationId,
+                'organization_id' => $this->organizationId,
+                'parent_organization_id' => $this->parentOrganizationId,
+                'postal_code' => $this->postalCode,
+                'state' => $this->state,
+                'status' => $this->status,
+                'tax_id' => $this->taxId,
+                'tax_id_type' => $this->taxIdType,
+                'users' => $this->users,
+            ],
+        );
     }
 
     /**

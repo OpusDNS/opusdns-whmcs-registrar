@@ -65,15 +65,18 @@ final class IdentityVerificationPolicy implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'contact_roles' => $this->contactRoles,
-            'enabled' => $this->enabled,
-            'required_claims' => $this->requiredClaims,
-            'suspension_delay' => $this->suspensionDelay,
-            'suspension_on_failure' => $this->suspensionOnFailure,
-            'trigger' => $this->trigger,
-            'validity_period' => $this->validityPeriod,
-        ]);
+        return Serializer::object(
+            required: [
+                'contact_roles' => $this->contactRoles,
+                'enabled' => $this->enabled,
+                'required_claims' => $this->requiredClaims,
+                'suspension_delay' => $this->suspensionDelay,
+                'suspension_on_failure' => $this->suspensionOnFailure,
+                'trigger' => $this->trigger,
+                'validity_period' => $this->validityPeriod,
+            ],
+            optional: [],
+        );
     }
 
     /**

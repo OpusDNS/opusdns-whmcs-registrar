@@ -40,10 +40,13 @@ final class HostCreate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'hostname' => $this->hostname,
-            'ip_addresses' => $this->ipAddresses,
-        ]);
+        return Serializer::object(
+            required: [
+                'hostname' => $this->hostname,
+                'ip_addresses' => $this->ipAddresses,
+            ],
+            optional: [],
+        );
     }
 
     /**

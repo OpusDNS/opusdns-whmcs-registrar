@@ -68,17 +68,20 @@ final class DomainStatisticsResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'breakdown' => $this->breakdown,
-            'buckets' => $this->buckets,
-            'data_available_to' => $this->dataAvailableTo,
-            'end_date' => $this->endDate->format('Y-m-d'),
-            'granularity' => $this->granularity,
-            'organization_id' => $this->organizationId,
-            'start_date' => $this->startDate->format('Y-m-d'),
-            'totals' => $this->totals,
-            'data_available_from' => $this->dataAvailableFrom,
-        ]);
+        return Serializer::object(
+            required: [
+                'breakdown' => $this->breakdown,
+                'buckets' => $this->buckets,
+                'data_available_to' => $this->dataAvailableTo,
+                'end_date' => $this->endDate->format('Y-m-d'),
+                'granularity' => $this->granularity,
+                'organization_id' => $this->organizationId,
+                'start_date' => $this->startDate->format('Y-m-d'),
+                'totals' => $this->totals,
+                'data_available_from' => $this->dataAvailableFrom,
+            ],
+            optional: [],
+        );
     }
 
     /**

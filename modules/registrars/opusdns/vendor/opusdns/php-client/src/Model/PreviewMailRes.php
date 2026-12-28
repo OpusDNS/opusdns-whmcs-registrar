@@ -38,11 +38,14 @@ final class PreviewMailRes implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'html' => $this->html,
-            'subject' => $this->subject,
-            'text' => $this->text,
-        ]);
+        return Serializer::object(
+            required: [
+                'html' => $this->html,
+                'subject' => $this->subject,
+                'text' => $this->text,
+            ],
+            optional: [],
+        );
     }
 
     /**

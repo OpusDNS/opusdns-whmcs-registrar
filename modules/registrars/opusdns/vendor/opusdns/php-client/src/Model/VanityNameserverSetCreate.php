@@ -52,12 +52,15 @@ final class VanityNameserverSetCreate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'hostnames' => $this->hostnames,
-            'name' => $this->name,
-            'parent_domain_name' => $this->parentDomainName,
-            'soa_rname' => $this->soaRname,
-        ]);
+        return Serializer::object(
+            required: [
+                'hostnames' => $this->hostnames,
+                'name' => $this->name,
+                'parent_domain_name' => $this->parentDomainName,
+                'soa_rname' => $this->soaRname,
+            ],
+            optional: [],
+        );
     }
 
     /**

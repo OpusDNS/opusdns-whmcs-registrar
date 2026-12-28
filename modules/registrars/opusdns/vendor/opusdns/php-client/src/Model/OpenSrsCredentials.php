@@ -43,11 +43,15 @@ final class OpenSrsCredentials implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'api_key' => $this->apiKey,
-            'username' => $this->username,
-            'api_url' => $this->apiUrl,
-        ]);
+        return Serializer::object(
+            required: [
+                'api_key' => $this->apiKey,
+                'username' => $this->username,
+            ],
+            optional: [
+                'api_url' => $this->apiUrl,
+            ],
+        );
     }
 
     /**

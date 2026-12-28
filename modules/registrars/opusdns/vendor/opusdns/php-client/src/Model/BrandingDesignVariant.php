@@ -41,11 +41,15 @@ final class BrandingDesignVariant implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'document' => ($this->document === [] ? new \stdClass() : $this->document),
-            'variant_id' => $this->variantId,
-            'preview' => $this->preview,
-        ]);
+        return Serializer::object(
+            required: [
+                'document' => ($this->document === [] ? new \stdClass() : $this->document),
+                'variant_id' => $this->variantId,
+            ],
+            optional: [
+                'preview' => $this->preview,
+            ],
+        );
     }
 
     /**

@@ -49,11 +49,14 @@ final class MarketplaceDomainPurchaseDetail implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'domain' => $this->domain,
-            'marketplace' => $this->marketplace,
-            'stage' => $this->stage,
-        ]);
+        return Serializer::object(
+            required: [
+                'domain' => $this->domain,
+                'marketplace' => $this->marketplace,
+                'stage' => $this->stage,
+            ],
+            optional: [],
+        );
     }
 
     /**

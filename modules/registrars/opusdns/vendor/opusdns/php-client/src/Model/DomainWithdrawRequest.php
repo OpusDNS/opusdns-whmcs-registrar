@@ -39,9 +39,12 @@ final class DomainWithdrawRequest implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'zone_delete' => $this->zoneDelete,
-        ]);
+        return Serializer::object(
+            required: [
+                'zone_delete' => $this->zoneDelete,
+            ],
+            optional: [],
+        );
     }
 
     /**

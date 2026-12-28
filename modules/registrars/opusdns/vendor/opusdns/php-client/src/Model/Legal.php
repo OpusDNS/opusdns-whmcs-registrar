@@ -36,10 +36,13 @@ final class Legal implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'privacy_url' => $this->privacyUrl,
-            'terms_url' => $this->termsUrl,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'privacy_url' => $this->privacyUrl,
+                'terms_url' => $this->termsUrl,
+            ],
+        );
     }
 
     /**

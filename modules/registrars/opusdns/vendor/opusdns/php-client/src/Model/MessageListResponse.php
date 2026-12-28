@@ -40,10 +40,14 @@ final class MessageListResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'results' => $this->results,
-            'pagination' => $this->pagination,
-        ]);
+        return Serializer::object(
+            required: [
+                'results' => $this->results,
+            ],
+            optional: [
+                'pagination' => $this->pagination,
+            ],
+        );
     }
 
     /**

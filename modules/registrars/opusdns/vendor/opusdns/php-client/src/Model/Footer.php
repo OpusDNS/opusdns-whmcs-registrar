@@ -41,11 +41,14 @@ final class Footer implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'legal_entity' => $this->legalEntity,
-            'lines' => $this->lines,
-            'vat_id' => $this->vatId,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'legal_entity' => $this->legalEntity,
+                'lines' => $this->lines,
+                'vat_id' => $this->vatId,
+            ],
+        );
     }
 
     /**

@@ -64,15 +64,18 @@ final class PriorityAccessDomainResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'domain' => $this->domain,
-            'eligible' => $this->eligible,
-            'matching_domain' => $this->matchingDomain,
-            'eligible_from' => $this->eligibleFrom,
-            'matching_domain_id' => $this->matchingDomainId,
-            'pre_registration_order_id' => $this->preRegistrationOrderId,
-            'reason' => $this->reason,
-        ]);
+        return Serializer::object(
+            required: [
+                'domain' => $this->domain,
+                'eligible' => $this->eligible,
+                'matching_domain' => $this->matchingDomain,
+                'eligible_from' => $this->eligibleFrom,
+                'matching_domain_id' => $this->matchingDomainId,
+                'pre_registration_order_id' => $this->preRegistrationOrderId,
+                'reason' => $this->reason,
+            ],
+            optional: [],
+        );
     }
 
     /**

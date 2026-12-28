@@ -59,15 +59,18 @@ final class MailTemplate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'blocks' => $this->blocks === null ? null : ($this->blocks === [] ? new \stdClass() : $this->blocks),
-            'category' => $this->category,
-            'label' => $this->label,
-            'locales' => $this->locales,
-            'subject' => $this->subject === null ? null : ($this->subject === [] ? new \stdClass() : $this->subject),
-            'variables' => $this->variables === null ? null : ($this->variables === [] ? new \stdClass() : $this->variables),
-            'version' => $this->version,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'blocks' => $this->blocks === null ? null : ($this->blocks === [] ? new \stdClass() : $this->blocks),
+                'category' => $this->category,
+                'label' => $this->label,
+                'locales' => $this->locales,
+                'subject' => $this->subject === null ? null : ($this->subject === [] ? new \stdClass() : $this->subject),
+                'variables' => $this->variables === null ? null : ($this->variables === [] ? new \stdClass() : $this->variables),
+                'version' => $this->version,
+            ],
+        );
     }
 
     /**

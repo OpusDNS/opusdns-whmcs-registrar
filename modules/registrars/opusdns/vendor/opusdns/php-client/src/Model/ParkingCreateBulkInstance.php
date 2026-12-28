@@ -40,10 +40,14 @@ final class ParkingCreateBulkInstance implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'domain' => $this->domain,
-            'enabled' => $this->enabled,
-        ]);
+        return Serializer::object(
+            required: [
+                'domain' => $this->domain,
+            ],
+            optional: [
+                'enabled' => $this->enabled,
+            ],
+        );
     }
 
     /**

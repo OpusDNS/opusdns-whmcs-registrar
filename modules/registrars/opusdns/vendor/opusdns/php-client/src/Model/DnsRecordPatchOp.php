@@ -37,10 +37,13 @@ final class DnsRecordPatchOp implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'op' => $this->op,
-            'record' => $this->record,
-        ]);
+        return Serializer::object(
+            required: [
+                'op' => $this->op,
+                'record' => $this->record,
+            ],
+            optional: [],
+        );
     }
 
     /**

@@ -86,19 +86,22 @@ final class DomainForwardStatisticsResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'breakdown' => $this->breakdown,
-            'breakdown_approximate' => $this->breakdownApproximate,
-            'buckets' => $this->buckets,
-            'end' => $this->end,
-            'end_date' => $this->endDate->format('Y-m-d'),
-            'granularity' => $this->granularity,
-            'start' => $this->start,
-            'start_date' => $this->startDate->format('Y-m-d'),
-            'totals' => $this->totals,
-            'data_available_from' => $this->dataAvailableFrom,
-            'data_available_to' => $this->dataAvailableTo,
-        ]);
+        return Serializer::object(
+            required: [
+                'breakdown' => $this->breakdown,
+                'breakdown_approximate' => $this->breakdownApproximate,
+                'buckets' => $this->buckets,
+                'end' => $this->end,
+                'end_date' => $this->endDate->format('Y-m-d'),
+                'granularity' => $this->granularity,
+                'start' => $this->start,
+                'start_date' => $this->startDate->format('Y-m-d'),
+                'totals' => $this->totals,
+                'data_available_from' => $this->dataAvailableFrom,
+                'data_available_to' => $this->dataAvailableTo,
+            ],
+            optional: [],
+        );
     }
 
     /**

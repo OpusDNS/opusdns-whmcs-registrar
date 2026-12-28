@@ -54,14 +54,17 @@ final class ZoneNxdomainNameResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'first_listed_date' => $this->firstListedDate->format('Y-m-d'),
-            'last_listed_date' => $this->lastListedDate->format('Y-m-d'),
-            'listed_days' => $this->listedDays,
-            'nxdomain_count' => $this->nxdomainCount,
-            'qname' => $this->qname,
-            'qtype' => $this->qtype,
-        ]);
+        return Serializer::object(
+            required: [
+                'first_listed_date' => $this->firstListedDate->format('Y-m-d'),
+                'last_listed_date' => $this->lastListedDate->format('Y-m-d'),
+                'listed_days' => $this->listedDays,
+                'nxdomain_count' => $this->nxdomainCount,
+                'qname' => $this->qname,
+                'qtype' => $this->qtype,
+            ],
+            optional: [],
+        );
     }
 
     /**

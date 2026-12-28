@@ -61,15 +61,19 @@ final class DomainAvailability implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'domain' => $this->domain,
-            'domain_ace' => $this->domainAce,
-            'domain_unicode' => $this->domainUnicode,
-            'status' => $this->status,
-            'error' => $this->error,
-            'is_premium' => $this->isPremium,
-            'marketplace' => $this->marketplace,
-        ]);
+        return Serializer::object(
+            required: [
+                'domain' => $this->domain,
+                'domain_ace' => $this->domainAce,
+                'domain_unicode' => $this->domainUnicode,
+                'status' => $this->status,
+            ],
+            optional: [
+                'error' => $this->error,
+                'is_premium' => $this->isPremium,
+                'marketplace' => $this->marketplace,
+            ],
+        );
     }
 
     /**

@@ -47,13 +47,17 @@ final class IpRestrictionResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'created_on' => $this->createdOn,
-            'ip_network' => $this->ipNetwork,
-            'ip_restriction_id' => $this->ipRestrictionId,
-            'organization_id' => $this->organizationId,
-            'last_used_on' => $this->lastUsedOn,
-        ]);
+        return Serializer::object(
+            required: [
+                'created_on' => $this->createdOn,
+                'ip_network' => $this->ipNetwork,
+                'ip_restriction_id' => $this->ipRestrictionId,
+                'organization_id' => $this->organizationId,
+            ],
+            optional: [
+                'last_used_on' => $this->lastUsedOn,
+            ],
+        );
     }
 
     /**

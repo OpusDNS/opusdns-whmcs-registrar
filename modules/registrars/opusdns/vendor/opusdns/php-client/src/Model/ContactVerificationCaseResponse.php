@@ -12,6 +12,7 @@ namespace OpusDNS\Client\Model;
 use OpusDNS\Client\ApiModel;
 use OpusDNS\Client\Enum\DomainVerificationCloseReason;
 use OpusDNS\Client\Enum\DomainVerificationKind;
+use OpusDNS\Client\Enum\DomainVerificationResolution;
 use OpusDNS\Client\Enum\DomainVerificationStatus;
 use OpusDNS\Client\Enum\DomainVerificationTrigger;
 use OpusDNS\Client\Enum\VerificationClaimType;
@@ -35,6 +36,10 @@ final class ContactVerificationCaseResponse implements ApiModel
      * @param \DateTimeImmutable|null $closedOn When the case was closed, null while it is active
      * @param \DateTimeImmutable|null $lastReminderSentOn When the registrant's email was last reminded, null if
      *     never
+     * @param DomainVerificationResolution|string|null $resolution How the registry case gets resolved: ATTEST the
+     *     claims, the registrant verifies on the REGISTRY_PAGE at verification_url, the registry contacts the
+     *     registrant directly (REGISTRY_DIRECT), a REGISTRANT_CHANGE with correct data, or the registrant's data
+     *     goes to our support (CONTACT_SUPPORT); null for ICANN cases
      * @param string|null $verificationUrl Where the registrant verifies with the registry, null when the registry
      *     handles it otherwise
      */
@@ -53,6 +58,7 @@ final class ContactVerificationCaseResponse implements ApiModel
         public readonly DomainVerificationCloseReason|string|null $closeReason = null,
         public readonly ?\DateTimeImmutable $closedOn = null,
         public readonly ?\DateTimeImmutable $lastReminderSentOn = null,
+        public readonly DomainVerificationResolution|string|null $resolution = null,
         public readonly ?string $verificationUrl = null,
     ) {
     }
@@ -77,6 +83,7 @@ final class ContactVerificationCaseResponse implements ApiModel
             closeReason: isset($data['close_reason']) ? DomainVerificationCloseReason::tryFrom($data['close_reason']) ?? $data['close_reason'] : null,
             closedOn: isset($data['closed_on']) ? new \DateTimeImmutable($data['closed_on']) : null,
             lastReminderSentOn: isset($data['last_reminder_sent_on']) ? new \DateTimeImmutable($data['last_reminder_sent_on']) : null,
+            resolution: isset($data['resolution']) ? DomainVerificationResolution::tryFrom($data['resolution']) ?? $data['resolution'] : null,
             verificationUrl: $data['verification_url'] ?? null,
         );
     }
@@ -86,23 +93,27 @@ final class ContactVerificationCaseResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'claims' => $this->claims,
-            'contact_id' => $this->contactId,
-            'deadlines' => $this->deadlines,
-            'domain_id' => $this->domainId,
-            'domain_name' => $this->domainName,
-            'opened_on' => $this->openedOn,
-            'reminders_sent' => $this->remindersSent,
-            'source' => $this->source,
-            'status' => $this->status,
-            'trigger' => $this->trigger,
-            'verification_id' => $this->verificationId,
-            'close_reason' => $this->closeReason,
-            'closed_on' => $this->closedOn,
-            'last_reminder_sent_on' => $this->lastReminderSentOn,
-            'verification_url' => $this->verificationUrl,
-        ]);
+        return Serializer::object(
+            required: [
+                'claims' => $this->claims,
+                'contact_id' => $this->contactId,
+                'deadlines' => $this->deadlines,
+                'domain_id' => $this->domainId,
+                'domain_name' => $this->domainName,
+                'opened_on' => $this->openedOn,
+                'reminders_sent' => $this->remindersSent,
+                'source' => $this->source,
+                'status' => $this->status,
+                'trigger' => $this->trigger,
+                'verification_id' => $this->verificationId,
+                'close_reason' => $this->closeReason,
+                'closed_on' => $this->closedOn,
+                'last_reminder_sent_on' => $this->lastReminderSentOn,
+                'resolution' => $this->resolution,
+                'verification_url' => $this->verificationUrl,
+            ],
+            optional: [],
+        );
     }
 
     /**

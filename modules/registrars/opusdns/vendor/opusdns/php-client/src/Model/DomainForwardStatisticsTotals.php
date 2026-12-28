@@ -59,12 +59,15 @@ final class DomainForwardStatisticsTotals implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'configured_forwards' => $this->configuredForwards,
-            'invoked_forwards' => $this->invokedForwards,
-            'total_visits' => $this->totalVisits,
-            'unique_visits' => $this->uniqueVisits,
-        ]);
+        return Serializer::object(
+            required: [
+                'configured_forwards' => $this->configuredForwards,
+                'invoked_forwards' => $this->invokedForwards,
+                'total_visits' => $this->totalVisits,
+                'unique_visits' => $this->uniqueVisits,
+            ],
+            optional: [],
+        );
     }
 
     /**

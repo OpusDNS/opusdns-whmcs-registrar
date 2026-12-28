@@ -45,10 +45,13 @@ final class PaginationInvoiceResponse implements ApiModel, Page
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'pagination' => $this->pagination,
-            'results' => $this->results,
-        ]);
+        return Serializer::object(
+            required: [
+                'pagination' => $this->pagination,
+                'results' => $this->results,
+            ],
+            optional: [],
+        );
     }
 
     /**

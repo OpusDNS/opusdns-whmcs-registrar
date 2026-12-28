@@ -61,21 +61,24 @@ final class RegistrarContact implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'city' => $this->city,
-            'country' => $this->country,
-            'email' => $this->email,
-            'fax' => $this->fax,
-            'first_name' => $this->firstName,
-            'id' => $this->id,
-            'last_name' => $this->lastName,
-            'org' => $this->org,
-            'phone' => $this->phone,
-            'postal_code' => $this->postalCode,
-            'state' => $this->state,
-            'street' => $this->street,
-            'title' => $this->title,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'city' => $this->city,
+                'country' => $this->country,
+                'email' => $this->email,
+                'fax' => $this->fax,
+                'first_name' => $this->firstName,
+                'id' => $this->id,
+                'last_name' => $this->lastName,
+                'org' => $this->org,
+                'phone' => $this->phone,
+                'postal_code' => $this->postalCode,
+                'state' => $this->state,
+                'street' => $this->street,
+                'title' => $this->title,
+            ],
+        );
     }
 
     /**

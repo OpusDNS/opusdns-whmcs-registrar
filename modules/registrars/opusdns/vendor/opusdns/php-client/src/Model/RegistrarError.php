@@ -47,11 +47,14 @@ final class RegistrarError implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'code' => $this->code,
-            'message' => $this->message,
-            'reference' => $this->reference,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'code' => $this->code,
+                'message' => $this->message,
+                'reference' => $this->reference,
+            ],
+        );
     }
 
     /**

@@ -48,12 +48,16 @@ final class RegistrarRRSet implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'name' => $this->name,
-            'ttl' => $this->ttl,
-            'type' => $this->type,
-            'records' => $this->records,
-        ]);
+        return Serializer::object(
+            required: [
+                'name' => $this->name,
+                'ttl' => $this->ttl,
+                'type' => $this->type,
+            ],
+            optional: [
+                'records' => $this->records,
+            ],
+        );
     }
 
     /**

@@ -37,9 +37,12 @@ final class DnsZoneVanitySetUpdateRes implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'zone' => $this->zone,
-        ]);
+        return Serializer::object(
+            required: [
+                'zone' => $this->zone,
+            ],
+            optional: [],
+        );
     }
 
     /**

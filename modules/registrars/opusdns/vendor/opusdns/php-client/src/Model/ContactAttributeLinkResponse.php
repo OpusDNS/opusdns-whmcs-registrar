@@ -50,13 +50,16 @@ final class ContactAttributeLinkResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'contact_attribute_link_id' => $this->contactAttributeLinkId,
-            'contact_attribute_set_id' => $this->contactAttributeSetId,
-            'contact_id' => $this->contactId,
-            'created_on' => $this->createdOn,
-            'tld' => $this->tld,
-        ]);
+        return Serializer::object(
+            required: [
+                'contact_attribute_link_id' => $this->contactAttributeLinkId,
+                'contact_attribute_set_id' => $this->contactAttributeSetId,
+                'contact_id' => $this->contactId,
+                'created_on' => $this->createdOn,
+                'tld' => $this->tld,
+            ],
+            optional: [],
+        );
     }
 
     /**

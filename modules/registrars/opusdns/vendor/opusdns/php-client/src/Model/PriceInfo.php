@@ -47,14 +47,18 @@ final class PriceInfo implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'currency' => $this->currency,
-            'price' => $this->price,
-            'product_type' => $this->productType,
-            'period' => $this->period,
-            'product_action' => $this->productAction,
-            'product_class' => $this->productClass,
-        ]);
+        return Serializer::object(
+            required: [
+                'currency' => $this->currency,
+                'price' => $this->price,
+                'product_type' => $this->productType,
+            ],
+            optional: [
+                'period' => $this->period,
+                'product_action' => $this->productAction,
+                'product_class' => $this->productClass,
+            ],
+        );
     }
 
     /**

@@ -43,11 +43,14 @@ final class BillingMetadata implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'billing_model' => $this->billingModel,
-            'credit_limit' => $this->creditLimit,
-            'customer_number' => $this->customerNumber,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'billing_model' => $this->billingModel,
+                'credit_limit' => $this->creditLimit,
+                'customer_number' => $this->customerNumber,
+            ],
+        );
     }
 
     /**

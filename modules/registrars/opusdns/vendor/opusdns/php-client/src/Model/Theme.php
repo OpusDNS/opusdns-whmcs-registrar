@@ -42,13 +42,16 @@ final class Theme implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'dark' => $this->dark,
-            'font_family' => $this->fontFamily,
-            'font_url' => $this->fontUrl,
-            'light' => $this->light,
-            'radius' => $this->radius,
-        ]);
+        return Serializer::object(
+            required: [],
+            optional: [
+                'dark' => $this->dark,
+                'font_family' => $this->fontFamily,
+                'font_url' => $this->fontUrl,
+                'light' => $this->light,
+                'radius' => $this->radius,
+            ],
+        );
     }
 
     /**

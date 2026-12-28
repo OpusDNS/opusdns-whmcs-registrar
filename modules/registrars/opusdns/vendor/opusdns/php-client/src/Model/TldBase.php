@@ -44,11 +44,15 @@ final class TldBase implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'name' => $this->name,
-            'type' => $this->type,
-            'third_level_structure' => $this->thirdLevelStructure,
-        ]);
+        return Serializer::object(
+            required: [
+                'name' => $this->name,
+                'type' => $this->type,
+            ],
+            optional: [
+                'third_level_structure' => $this->thirdLevelStructure,
+            ],
+        );
     }
 
     /**

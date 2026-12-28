@@ -42,10 +42,14 @@ final class RegistrarZone implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'name' => $this->name,
-            'rrsets' => $this->rrsets,
-        ]);
+        return Serializer::object(
+            required: [
+                'name' => $this->name,
+            ],
+            optional: [
+                'rrsets' => $this->rrsets,
+            ],
+        );
     }
 
     /**

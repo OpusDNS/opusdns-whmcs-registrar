@@ -43,10 +43,13 @@ final class OrderCreate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'idempotency_key' => $this->idempotencyKey,
-            'items' => $this->items,
-        ]);
+        return Serializer::object(
+            required: [
+                'idempotency_key' => $this->idempotencyKey,
+                'items' => $this->items,
+            ],
+            optional: [],
+        );
     }
 
     /**

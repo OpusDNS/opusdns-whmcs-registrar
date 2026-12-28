@@ -41,10 +41,14 @@ final class GeneralAvailabilityBase implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'start_date' => $this->startDate,
-            'supported_roles' => $this->supportedRoles,
-        ]);
+        return Serializer::object(
+            required: [
+                'start_date' => $this->startDate,
+            ],
+            optional: [
+                'supported_roles' => $this->supportedRoles,
+            ],
+        );
     }
 
     /**

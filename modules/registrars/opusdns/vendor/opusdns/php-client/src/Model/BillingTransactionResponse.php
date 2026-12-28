@@ -85,23 +85,27 @@ final class BillingTransactionResponse implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'action' => $this->action,
-            'amount' => $this->amount,
-            'price' => $this->price,
-            'product_type' => $this->productType,
-            'tax_amount' => $this->taxAmount,
-            'tax_rate' => $this->taxRate,
-            'volume' => $this->volume,
-            'billing_transaction_id' => $this->billingTransactionId,
-            'completed_on' => $this->completedOn,
-            'created_on' => $this->createdOn,
-            'currency' => $this->currency,
-            'product_reference' => $this->productReference,
-            'status' => $this->status,
-            'unit' => $this->unit,
-            'updated_on' => $this->updatedOn,
-        ]);
+        return Serializer::object(
+            required: [
+                'action' => $this->action,
+                'amount' => $this->amount,
+                'price' => $this->price,
+                'product_type' => $this->productType,
+                'tax_amount' => $this->taxAmount,
+                'tax_rate' => $this->taxRate,
+                'volume' => $this->volume,
+                'product_reference' => $this->productReference,
+            ],
+            optional: [
+                'billing_transaction_id' => $this->billingTransactionId,
+                'completed_on' => $this->completedOn,
+                'created_on' => $this->createdOn,
+                'currency' => $this->currency,
+                'status' => $this->status,
+                'unit' => $this->unit,
+                'updated_on' => $this->updatedOn,
+            ],
+        );
     }
 
     /**

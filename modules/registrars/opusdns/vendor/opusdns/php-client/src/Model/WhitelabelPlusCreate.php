@@ -65,15 +65,19 @@ final class WhitelabelPlusCreate implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'auth_subdomain' => $this->authSubdomain,
-            'hostname' => $this->hostname,
-            'label' => $this->label,
-            'period' => $this->period,
-            'create_zone' => $this->createZone,
-            'dashboard_subdomain' => $this->dashboardSubdomain,
-            'tier' => $this->tier,
-        ]);
+        return Serializer::object(
+            required: [
+                'auth_subdomain' => $this->authSubdomain,
+                'hostname' => $this->hostname,
+                'label' => $this->label,
+                'period' => $this->period,
+                'tier' => $this->tier,
+            ],
+            optional: [
+                'create_zone' => $this->createZone,
+                'dashboard_subdomain' => $this->dashboardSubdomain,
+            ],
+        );
     }
 
     /**

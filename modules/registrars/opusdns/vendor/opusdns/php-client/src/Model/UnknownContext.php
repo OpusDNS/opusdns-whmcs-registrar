@@ -52,15 +52,18 @@ final class UnknownContext implements ApiModel
      */
     public function toArray(): array
     {
-        return Serializer::normalize([
-            'context_id' => $this->contextId,
-            'conversation_id' => $this->conversationId,
-            'created_at' => $this->createdAt,
-            'kind' => $this->kind,
-            'organization_id' => $this->organizationId,
-            'payload' => ($this->payload === [] ? new \stdClass() : $this->payload),
-            'user_id' => $this->userId,
-        ]);
+        return Serializer::object(
+            required: [
+                'context_id' => $this->contextId,
+                'conversation_id' => $this->conversationId,
+                'created_at' => $this->createdAt,
+                'kind' => $this->kind,
+                'organization_id' => $this->organizationId,
+                'payload' => ($this->payload === [] ? new \stdClass() : $this->payload),
+                'user_id' => $this->userId,
+            ],
+            optional: [],
+        );
     }
 
     /**
