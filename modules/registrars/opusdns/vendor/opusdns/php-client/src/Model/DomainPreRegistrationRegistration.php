@@ -28,7 +28,8 @@ final class DomainPreRegistrationRegistration implements ApiModel
      *     `max` of each role the phase supports. A role the phase requires that is missing is listed in
      *     `missing_contacts`. Ignored for Priority Access (`limited_registration`), which takes the matching
      *     domain's contacts.
-     * @param bool $createZone Create a zone for the domain on OpusDNS nameserver infrastructure
+     * @param bool $createZone Create a zone for the domain on OpusDNS nameserver infrastructure. `true` needs
+     *     `dns:manage`.
      * @param list<Nameserver>|null $nameservers The name servers for the domain
      */
     public function __construct(

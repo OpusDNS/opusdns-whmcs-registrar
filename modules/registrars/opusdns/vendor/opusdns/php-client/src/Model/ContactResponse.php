@@ -24,6 +24,9 @@ final class ContactResponse implements ApiModel
      *     filled in.
      * @param list<string> $incompleteFields The fields that fail the contact create validation today; empty when
      *     none do. `contact` stands for a failure that names no single field.
+     * @param ContactAddressScoring|null $addressScoring How the contact's address scores against reference data.
+     *     Only included when ?include=address-scoring is specified, and null for a contact that has not been
+     *     submitted for verification.
      * @param list<ContactAttributeLinkDetail>|null $attributeSets Linked attribute sets for this contact
      * @param string|null $city The city of the contact
      * @param string|null $contactId TypeID prefix: contact.
@@ -48,6 +51,7 @@ final class ContactResponse implements ApiModel
         public readonly ContactCompleteness|string $completeness,
         public readonly bool $disclose,
         public readonly array $incompleteFields,
+        public readonly ?ContactAddressScoring $addressScoring = null,
         public readonly ?array $attributeSets = null,
         public readonly ?string $city = null,
         public readonly ?string $contactId = null,
@@ -78,6 +82,7 @@ final class ContactResponse implements ApiModel
             completeness: ContactCompleteness::tryFrom($data['completeness']) ?? $data['completeness'],
             disclose: $data['disclose'],
             incompleteFields: $data['incomplete_fields'],
+            addressScoring: isset($data['address_scoring']) ? ContactAddressScoring::fromArray($data['address_scoring']) : null,
             attributeSets: isset($data['attribute_sets']) ? array_map(static fn (array $item): ContactAttributeLinkDetail => ContactAttributeLinkDetail::fromArray($item), $data['attribute_sets']) : null,
             city: $data['city'] ?? null,
             contactId: $data['contact_id'] ?? null,
@@ -108,6 +113,7 @@ final class ContactResponse implements ApiModel
             'completeness' => $this->completeness,
             'disclose' => $this->disclose,
             'incomplete_fields' => $this->incompleteFields,
+            'address_scoring' => $this->addressScoring,
             'attribute_sets' => $this->attributeSets,
             'city' => $this->city,
             'contact_id' => $this->contactId,

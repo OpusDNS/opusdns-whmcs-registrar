@@ -16,4 +16,5 @@ enum DomainIncludeField: string
     case CONNECTED_ACCOUNT = 'connected_account';
     case REGISTRANT_CHANGE = 'registrant_change';
     case CUSTOM_FIELDS = 'custom_fields';
+    case MARKETPLACE_LISTINGS = 'marketplace_listings';
 }

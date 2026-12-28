@@ -15,10 +15,14 @@ use OpusDNS\Client\Serializer;
 final class DnsZoneRrsetsCreate implements ApiModel
 {
     /**
-     * @param list<DnsRrsetCreate>|null $rrsets
+     * @param list<DnsRrsetCreate> $rrsets The complete set of user RRsets the zone should hold. Every RRset not
+     *     listed is deleted, except the system-managed apex NS and every SOA, DNSKEY and DS, which must not be
+     *     included (refused with 409). An empty list deletes all user RRsets. Removing or changing a protected RRset
+     *     or record (email forwarding, domain forwarding, whitelabel) is refused with 409. To change single RRsets,
+     *     use PATCH.
      */
     public function __construct(
-        public readonly ?array $rrsets = null,
+        public readonly array $rrsets,
     ) {
     }
 
@@ -28,7 +32,7 @@ final class DnsZoneRrsetsCreate implements ApiModel
     public static function fromArray(array $data): static
     {
         return new self(
-            rrsets: isset($data['rrsets']) ? array_map(static fn (array $item): DnsRrsetCreate => DnsRrsetCreate::fromArray($item), $data['rrsets']) : null,
+            rrsets: array_map(static fn (array $item): DnsRrsetCreate => DnsRrsetCreate::fromArray($item), $data['rrsets']),
         );
     }
 

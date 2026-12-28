@@ -3,7 +3,7 @@
         'name' => 'opusdns/whmcs-registrar-module',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => 'ccaa50e47ad220046e0eefad05276f490039207f',
+        'reference' => 'd9adc6ffd4cce5a0115cc3a20655a735caf40236',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'opusdns/php-client' => array(
-            'pretty_version' => 'v1.3.8',
-            'version' => '1.3.8.0',
-            'reference' => '007f550b8ee194d8a3a71cac8e19a7a26be502a2',
+            'pretty_version' => 'v1.3.10',
+            'version' => '1.3.10.0',
+            'reference' => 'cc77a1d6fdac880f6f6ff3fb626b1e2f80556e97',
             'type' => 'library',
             'install_path' => __DIR__ . '/../opusdns/php-client',
             'aliases' => array(),
@@ -22,7 +22,7 @@
         'opusdns/whmcs-registrar-module' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => 'ccaa50e47ad220046e0eefad05276f490039207f',
+            'reference' => 'd9adc6ffd4cce5a0115cc3a20655a735caf40236',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

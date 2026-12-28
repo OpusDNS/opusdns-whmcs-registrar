@@ -20,6 +20,7 @@ final class HostSchema implements ApiModel
      * @param \DateTimeImmutable|null $createdOn The date/time the entry was created on
      * @param string|null $domainId The domain that the host object belongs to TypeID prefix: domain.
      * @param string|null $hostId TypeID prefix: host.
+     * @param int|null $position The place of this nameserver in the order the customer set.
      * @param string|null $registryAccountId The registry account that the host object belongs to
      * @param HostStatus|string $status Status of the host object
      * @param \DateTimeImmutable|null $updatedOn The date/time the entry was last updated on
@@ -29,6 +30,7 @@ final class HostSchema implements ApiModel
         public readonly ?\DateTimeImmutable $createdOn = null,
         public readonly ?string $domainId = null,
         public readonly ?string $hostId = null,
+        public readonly ?int $position = null,
         public readonly ?string $registryAccountId = null,
         public readonly HostStatus|string $status = HostStatus::INACTIVE,
         public readonly ?\DateTimeImmutable $updatedOn = null,
@@ -45,6 +47,7 @@ final class HostSchema implements ApiModel
             createdOn: isset($data['created_on']) ? new \DateTimeImmutable($data['created_on']) : null,
             domainId: $data['domain_id'] ?? null,
             hostId: $data['host_id'] ?? null,
+            position: $data['position'] ?? null,
             registryAccountId: $data['registry_account_id'] ?? null,
             status: isset($data['status']) ? HostStatus::tryFrom($data['status']) ?? $data['status'] : HostStatus::INACTIVE,
             updatedOn: isset($data['updated_on']) ? new \DateTimeImmutable($data['updated_on']) : null,
@@ -61,6 +64,7 @@ final class HostSchema implements ApiModel
             'created_on' => $this->createdOn,
             'domain_id' => $this->domainId,
             'host_id' => $this->hostId,
+            'position' => $this->position,
             'registry_account_id' => $this->registryAccountId,
             'status' => $this->status,
             'updated_on' => $this->updatedOn,

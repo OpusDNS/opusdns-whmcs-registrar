@@ -49,6 +49,7 @@ final class Permission
         '/v1/connect/registrars/{registrar_credential_id}' => [
             'GET' => ['ai_concierge:manage', 'registrar_credentials:read'],
             'PUT' => ['ai_concierge:manage', 'registrar_credentials:manage'],
+            'PATCH' => ['ai_concierge:manage', 'registrar_credentials:manage'],
             'DELETE' => ['ai_concierge:manage', 'registrar_credentials:delete'],
         ],
         '/v1/connect/registrars/{registrar_credential_id}/sync' => [
@@ -130,7 +131,7 @@ final class Permission
         '/v1/domains/tld-specific/be/{domain_reference}/auth_code/request' => ['POST' => ['domains:manage']],
         '/v1/domains/tld-specific/cymru/{domain_reference}/auth_code/request' => ['POST' => ['domains:manage']],
         '/v1/domains/tld-specific/cz/{domain_reference}/auth_code/request' => ['POST' => ['domains:manage']],
-        '/v1/domains/tld-specific/de/{domain_reference}/authinfo2' => ['POST' => ['domains:manage']],
+        '/v1/domains/tld-specific/de/{domain_name}/authinfo2' => ['POST' => ['domains:manage']],
         '/v1/domains/tld-specific/de/{domain_reference}/transit' => ['POST' => ['domains:manage']],
         '/v1/domains/tld-specific/dk/{domain_reference}/auth_code/request' => ['POST' => ['domains:manage']],
         '/v1/domains/tld-specific/eu/{domain_reference}/auth_code/request' => ['POST' => ['domains:manage']],
@@ -154,6 +155,13 @@ final class Permission
         ],
         '/v1/domains/{domain_reference}/dnssec/disable' => ['POST' => ['domains:manage']],
         '/v1/domains/{domain_reference}/dnssec/enable' => ['POST' => ['domains:manage']],
+        '/v1/domains/{domain_reference}/registrant-change' => [
+            'GET' => ['domains:manage'],
+            'POST' => ['domains:manage'],
+            'DELETE' => ['domains:manage'],
+        ],
+        '/v1/domains/{domain_reference}/registrant-change/confirm' => ['POST' => ['domains:manage']],
+        '/v1/domains/{domain_reference}/registrant-changes' => ['GET' => ['domains:manage']],
         '/v1/domains/{domain_reference}/renew' => ['POST' => ['domains:manage']],
         '/v1/domains/{domain_reference}/restore' => ['POST' => ['domains:manage']],
         '/v1/domains/{domain_reference}/transfer' => ['DELETE' => ['domains:manage']],
@@ -181,17 +189,7 @@ final class Permission
         '/v1/job/{job_id}/pause' => ['POST' => ['jobs:manage']],
         '/v1/job/{job_id}/resume' => ['POST' => ['jobs:manage']],
         '/v1/job/{job_id}/retry' => ['POST' => ['jobs:manage']],
-        '/v1/jobs' => [
-            'GET' => ['jobs:read'],
-            'POST' => [
-                'contacts:manage',
-                'dns:manage',
-                'domains:manage',
-                'jobs:manage',
-                'parking:manage',
-                'vanity_ns:manage',
-            ],
-        ],
+        '/v1/jobs' => ['GET' => ['jobs:read']],
         '/v1/jobs/{batch_id}' => ['GET' => ['jobs:read'], 'DELETE' => ['jobs:manage']],
         '/v1/jobs/{batch_id}/jobs' => ['GET' => ['jobs:read']],
         '/v1/jobs/{batch_id}/pause' => ['POST' => ['jobs:manage']],
@@ -258,8 +256,8 @@ final class Permission
         '/v1/vanity-nameserver-sets/{set_id}/zones' => ['GET' => ['vanity_ns:read']],
         '/v1/whitelabel-branding' => [
             'GET' => ['whitelabel_branding:read'],
-            'POST' => ['whitelabel_branding:manage'],
-            'PATCH' => ['whitelabel_branding:manage'],
+            'POST' => ['dns:manage', 'whitelabel_branding:manage'],
+            'PATCH' => ['dns:manage', 'whitelabel_branding:manage'],
         ],
         '/v1/whitelabel-branding/assets' => [
             'GET' => ['whitelabel_branding:read'],
@@ -273,9 +271,9 @@ final class Permission
         ],
         '/v1/whitelabel-branding/email/preview' => ['POST' => ['whitelabel_branding:manage']],
         '/v1/whitelabel-branding/email/templates' => ['GET' => ['whitelabel_branding:read']],
-        '/v1/whitelabel-branding/recheck' => ['POST' => ['whitelabel_branding:manage']],
-        '/v1/whitelabel-branding/restore' => ['POST' => ['whitelabel_branding:manage']],
-        '/v1/whitelabel-branding/tier' => ['POST' => ['whitelabel_branding:manage']],
+        '/v1/whitelabel-branding/recheck' => ['POST' => ['dns:manage', 'whitelabel_branding:manage']],
+        '/v1/whitelabel-branding/restore' => ['POST' => ['dns:manage', 'whitelabel_branding:manage']],
+        '/v1/whitelabel-branding/tier' => ['POST' => ['dns:manage', 'whitelabel_branding:manage']],
     ];
 
     /**

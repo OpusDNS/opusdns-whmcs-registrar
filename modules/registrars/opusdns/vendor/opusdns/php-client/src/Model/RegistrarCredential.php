@@ -21,6 +21,8 @@ final class RegistrarCredential implements ApiModel
      * @param string $organizationId Organization the account is connected to TypeID prefix: organization.
      * @param Registrar|string $registrar The registrar the account is at
      * @param string $registrarCredentialId ID of the connected account TypeID prefix: registrar_credential.
+     * @param bool $transferOnRenewal Whether renewing a domain of this account transfers it into OpusDNS, where
+     *     OpusDNS offers that
      * @param \DateTimeImmutable $updatedOn When the account last changed
      */
     public function __construct(
@@ -29,6 +31,7 @@ final class RegistrarCredential implements ApiModel
         public readonly string $organizationId,
         public readonly Registrar|string $registrar,
         public readonly string $registrarCredentialId,
+        public readonly bool $transferOnRenewal,
         public readonly \DateTimeImmutable $updatedOn,
     ) {
     }
@@ -44,6 +47,7 @@ final class RegistrarCredential implements ApiModel
             organizationId: $data['organization_id'],
             registrar: Registrar::tryFrom($data['registrar']) ?? $data['registrar'],
             registrarCredentialId: $data['registrar_credential_id'],
+            transferOnRenewal: $data['transfer_on_renewal'],
             updatedOn: new \DateTimeImmutable($data['updated_on']),
         );
     }
@@ -59,6 +63,7 @@ final class RegistrarCredential implements ApiModel
             'organization_id' => $this->organizationId,
             'registrar' => $this->registrar,
             'registrar_credential_id' => $this->registrarCredentialId,
+            'transfer_on_renewal' => $this->transferOnRenewal,
             'updated_on' => $this->updatedOn,
         ]);
     }

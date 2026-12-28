@@ -8,16 +8,16 @@
     "packages": [
         {
             "name": "opusdns/php-client",
-            "version": "v1.3.8",
+            "version": "v1.3.10",
             "source": {
                 "type": "git",
                 "url": "https://github.com/OpusDNS/opusdns-php-client.git",
-                "reference": "007f550b8ee194d8a3a71cac8e19a7a26be502a2"
+                "reference": "cc77a1d6fdac880f6f6ff3fb626b1e2f80556e97"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/OpusDNS/opusdns-php-client/zipball/007f550b8ee194d8a3a71cac8e19a7a26be502a2",
-                "reference": "007f550b8ee194d8a3a71cac8e19a7a26be502a2",
+                "url": "https://api.github.com/repos/OpusDNS/opusdns-php-client/zipball/cc77a1d6fdac880f6f6ff3fb626b1e2f80556e97",
+                "reference": "cc77a1d6fdac880f6f6ff3fb626b1e2f80556e97",
                 "shasum": ""
             },
             "require": {
@@ -53,10 +53,10 @@
                 "docs": "https://developers.opusdns.com/",
                 "email": "support@opusdns.com",
                 "issues": "https://github.com/OpusDNS/opusdns-php-client/issues",
-                "source": "https://github.com/OpusDNS/opusdns-php-client/tree/v1.3.8"
+                "source": "https://github.com/OpusDNS/opusdns-php-client/tree/v1.3.10"
             },
-            "time": "2026-12-16T07:18:05+00:00",
-            "published-time": "2026-12-16T07:18:31+00:00"
+            "time": "2026-12-28T07:31:26+00:00",
+            "published-time": "2026-12-28T07:31:54+00:00"
         },
         {
             "name": "psr/http-client",

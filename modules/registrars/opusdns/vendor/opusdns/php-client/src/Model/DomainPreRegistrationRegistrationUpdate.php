@@ -25,7 +25,8 @@ final class DomainPreRegistrationRegistrationUpdate implements ApiModel
      *     replacing the stored ones. Carries the confirmations the TLD's `legal_requirements` ask for.
      * @param array<string, list<ContactHandle>>|null $contacts The contacts of the domain, replacing the stored
      *     ones. Ignored for Priority Access (`limited_registration`), which takes the matching domain's contacts.
-     * @param bool|null $createZone Create a zone for the domain on OpusDNS nameserver infrastructure
+     * @param bool|null $createZone Create a zone for the domain on OpusDNS nameserver infrastructure. `true` needs
+     *     `dns:manage`.
      * @param list<Nameserver>|null $nameservers The name servers for the domain, replacing the stored ones; `[]`
      *     removes them
      * @param DomainPeriod|null $period The registration period of the domain

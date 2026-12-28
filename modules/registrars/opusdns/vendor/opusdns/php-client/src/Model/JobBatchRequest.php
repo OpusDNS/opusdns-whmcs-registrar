@@ -16,7 +16,7 @@ use OpusDNS\Client\Union;
 final class JobBatchRequest implements ApiModel
 {
     /**
-     * @param list<DomainCreateCommand|DomainUpdateCommand|DomainTransferCommand|DnsZoneCreateCommand|DnsZoneUpdateCommand|DomainCreateBulkCommand|DomainTransferBulkCommand|DomainUpdateBulkCommand|DnsZoneCreateBulkCommand|DnsZoneUpdateBulkCommand|DnsZonePatchRrsetsBulkCommand|DnsZonePatchRecordsBulkCommand|DnsZoneRestampVanityNsBulkCommand|ContactCreateBulkCommand|ContactCreateCommand|ParkingCreateBulkCommand|ParkingEnableBulkCommand|ParkingDisableBulkCommand|ParkingDeleteBulkCommand|EmailForwardCreateBulkCommand|EmailForwardEnableBulkCommand|EmailForwardDisableBulkCommand|EmailForwardDeleteBulkCommand|EmailForwardUpdateBulkCommand|DomainForwardCreateBulkCommand|DomainForwardUpdateBulkCommand|DomainForwardEnableBulkCommand|DomainForwardDisableBulkCommand|DomainForwardDeleteBulkCommand> $commands List of commands to execute
+     * @param list<DomainCreateCommand|DomainUpdateCommand|DomainTransferCommand|DnsZoneCreateCommand|DnsZoneUpdateCommand|DomainCreateBulkCommand|DomainTransferBulkCommand|DomainUpdateBulkCommand|DomainRegistrantChangeBulkCommand|DnsZoneCreateBulkCommand|DnsZoneUpdateBulkCommand|DnsZonePatchRrsetsBulkCommand|DnsZonePatchRecordsBulkCommand|DnsZoneRestampVanityNsBulkCommand|ContactCreateBulkCommand|ContactCreateCommand|ParkingCreateBulkCommand|ParkingEnableBulkCommand|ParkingDisableBulkCommand|ParkingDeleteBulkCommand|EmailForwardCreateBulkCommand|EmailForwardEnableBulkCommand|EmailForwardDisableBulkCommand|EmailForwardDeleteBulkCommand|EmailForwardUpdateBulkCommand|DomainForwardCreateBulkCommand|DomainForwardUpdateBulkCommand|DomainForwardEnableBulkCommand|DomainForwardDisableBulkCommand|DomainForwardDeleteBulkCommand> $commands List of commands to execute
      * @param string|null $label Human-readable label for this batch
      * @param \DateTimeImmutable|null $notBefore Earliest time jobs can execute (UTC). If not provided, jobs run
      *     immediately.
@@ -53,6 +53,7 @@ final class JobBatchRequest implements ApiModel
                 'domain_forward_disable_bulk' => DomainForwardDisableBulkCommand::class,
                 'domain_forward_enable_bulk' => DomainForwardEnableBulkCommand::class,
                 'domain_forward_update_bulk' => DomainForwardUpdateBulkCommand::class,
+                'domain_registrant_change_bulk' => DomainRegistrantChangeBulkCommand::class,
                 'domain_transfer' => DomainTransferCommand::class,
                 'domain_transfer_bulk' => DomainTransferBulkCommand::class,
                 'domain_update' => DomainUpdateCommand::class,

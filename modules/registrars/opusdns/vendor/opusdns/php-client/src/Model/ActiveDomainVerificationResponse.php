@@ -11,6 +11,7 @@ namespace OpusDNS\Client\Model;
 
 use OpusDNS\Client\ApiModel;
 use OpusDNS\Client\Enum\DomainVerificationKind;
+use OpusDNS\Client\Enum\DomainVerificationResolution;
 use OpusDNS\Client\Enum\DomainVerificationStatus;
 use OpusDNS\Client\Enum\DomainVerificationTrigger;
 use OpusDNS\Client\Enum\VerificationClaimType;
@@ -27,6 +28,10 @@ final class ActiveDomainVerificationResponse implements ApiModel
      * @param DomainVerificationStatus|string $status The status of the case
      * @param DomainVerificationTrigger|string $trigger What opened the case
      * @param string $verificationId The ID of the verification case TypeID prefix: domain_verification.
+     * @param DomainVerificationResolution|string|null $resolution How the registry case gets resolved: ATTEST the
+     *     claims, the registrant verifies on the REGISTRY_PAGE at verification_url, the registry contacts the
+     *     registrant directly (REGISTRY_DIRECT), a REGISTRANT_CHANGE with correct data, or the registrant's data
+     *     goes to our support (CONTACT_SUPPORT); null for ICANN cases
      * @param string|null $verificationUrl Where the registrant verifies with the registry, null when the registry
      *     handles it otherwise
      */
@@ -39,6 +44,7 @@ final class ActiveDomainVerificationResponse implements ApiModel
         public readonly DomainVerificationStatus|string $status,
         public readonly DomainVerificationTrigger|string $trigger,
         public readonly string $verificationId,
+        public readonly DomainVerificationResolution|string|null $resolution = null,
         public readonly ?string $verificationUrl = null,
     ) {
     }
@@ -57,6 +63,7 @@ final class ActiveDomainVerificationResponse implements ApiModel
             status: DomainVerificationStatus::tryFrom($data['status']) ?? $data['status'],
             trigger: DomainVerificationTrigger::tryFrom($data['trigger']) ?? $data['trigger'],
             verificationId: $data['verification_id'],
+            resolution: isset($data['resolution']) ? DomainVerificationResolution::tryFrom($data['resolution']) ?? $data['resolution'] : null,
             verificationUrl: $data['verification_url'] ?? null,
         );
     }
@@ -75,6 +82,7 @@ final class ActiveDomainVerificationResponse implements ApiModel
             'status' => $this->status,
             'trigger' => $this->trigger,
             'verification_id' => $this->verificationId,
+            'resolution' => $this->resolution,
             'verification_url' => $this->verificationUrl,
         ]);
     }
