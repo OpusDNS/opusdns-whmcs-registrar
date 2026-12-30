@@ -13,7 +13,7 @@ jobs:
     # Each host runs several runners, so PHP comes from the official image rather
     # than from setup-php, which would install PHP on the host itself. 8.1 is the
     # lowest version the module supports, so newer syntax fails here.
-    container: php:8.1-cli
+    container: php:8.6-cli
 
     env:
       # Keeps Composer's cache in the container instead of the runner's home.
